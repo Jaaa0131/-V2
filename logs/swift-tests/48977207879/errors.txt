@@ -1,0 +1,29 @@
+279:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/App/AppState.swift:12:28: error: cannot find type 'CoachReport' in scope
+282:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/App/AppState.swift:17:30: error: cannot find type 'CoachReport' in scope
+285:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/App/AppState.swift:37:32: error: cannot find type 'Turn' in scope
+288:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/CaseRetriever.swift:51:37: error: cannot find type 'Turn' in scope
+291:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/CaseStore.swift:8:39: error: cannot find type 'Turn' in scope
+294:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/CaseStore.swift:32:35: error: cannot find type 'Turn' in scope
+297:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/ChatParser.swift:22:42: error: cannot find type 'Turn' in scope
+300:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/CoachEngine.swift:7:19: error: cannot find type 'Intent' in scope
+303:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/CoachEngine.swift:8:18: error: cannot find type 'Stage' in scope
+306:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/CoachEngine.swift:9:17: error: cannot find type 'FailureMode' in scope
+309:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/Scorer.swift:58:17: error: cannot find type 'ScoreBand' in scope
+312:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/CoachEngine.swift:58:80: error: cannot find type 'CoachReport' in scope
+315:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/FeatureExtractor.swift:32:35: error: cannot find type 'Turn' in scope
+318:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/GenerationPipeline.swift:32:34: error: cannot find type 'CoachReport' in scope
+321:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/IntentMatcher.swift:16:60: error: cannot find type 'Intent' in scope
+324:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/IntentMatcher.swift:16:47: error: cannot find type 'Intent' in scope
+327:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/OutputValidator.swift:15:20: error: cannot find type 'ModelReply' in scope
+330:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/PromptAssembler.swift:31:31: error: cannot find type 'CoachReport' in scope
+333:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/PromptAssembler.swift:120:39: error: cannot find type 'CoachReport' in scope
+336:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/ReportView.swift:6:17: error: cannot find type 'CoachReport' in scope
+339:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/Scorer.swift:8:46: error: cannot find type 'ScoreResult' in scope
+342:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/StageJudge.swift:15:43: error: cannot find type 'StageVerdict' in scope
+345:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/StageJudge.swift:14:30: error: cannot find type 'ScoreResult' in scope
+348:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/StageJudge.swift:14:53: error: cannot find type 'Intent' in scope
+351:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/StageJudge.swift:15:32: error: cannot find type 'Stage' in scope
+354:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/StageJudge.swift:58:86: error: cannot find type 'FailureMode' in scope
+357:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/StageJudge.swift:58:68: error: cannot find type 'FailureMode' in scope
+454:Testing failed:
+487:The following build commands failed:
