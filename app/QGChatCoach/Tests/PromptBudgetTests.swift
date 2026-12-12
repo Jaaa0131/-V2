@@ -48,7 +48,7 @@ final class PromptBudgetTests: XCTestCase {
     }
 
     func testRecordKeepsTail() throws {
-        let record = (0..<30).map { "我：第\(i)句" } + ["她：最后一句必须在"]
+        let record = (0..<30).map { "我：第\($0)句" } + ["她：最后一句必须在"]
         let trimmed = PromptAssembler.trimRecord(record, budget: 180)
         XCTAssertTrue(trimmed.contains("最后一句必须在"), "窗口削掉了最新一轮 —— 那是唯一有信息量的一轮")
         XCTAssertFalse(trimmed.contains("第0句"), "最早几轮该被削掉")
@@ -106,7 +106,7 @@ final class PromptBudgetTests: XCTestCase {
 
     func testOutputReserveNeverTrimmed() throws {
         let rep = try makeReport()
-        let record = (0..<300).map { "她：" + String(repeating: "嗯", count: 80) }
+        let record = (0..<300).map { _ in "她：" + String(repeating: "嗯", count: 80) }
         let prompt = PromptAssembler.build(report: rep, record: record, snippets: [])
         XCTAssertTrue(prompt.contains("<out>"), "输出段被削掉了 —— 模型会不知道要出 JSON")
     }
