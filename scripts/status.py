@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """一键体检：打印所有产物的真实数字（用于写工作日志、交付前核对）。"""
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -133,6 +134,21 @@ def ios_contract(app):
     checks.append(("生成链落盘", pipe.exists()))
     checks.append(("AppState 走 pipeline", "GenerationPipeline.generate(" in st))
     checks.append(("检索索引随包", "ReplyPairSearch.loadBundled()" in st))
+
+    # 本机没有 Swift 编译器，静态体检就是第一道编译闸：结构配平、符号解析、llama.h 契约。
+    audit = BASE / "scripts" / "audit_swift.py"
+    ok_audit = False
+    if audit.exists():
+        try:
+            ok_audit = subprocess.run([sys.executable, str(audit)], cwd=str(BASE),
+                                      capture_output=True, timeout=120).returncode == 0
+        except Exception:
+            ok_audit = False
+    checks.append(("Swift 静态体检通过", ok_audit))
+    # llama.cpp 新版删了 use_mmap/use_mlock，写回去就是首编硬错（注释里提到不算）
+    code_only = "\n".join(l for l in src.splitlines() if not l.strip().startswith("//"))
+    checks.append(("llama 结构体字段匹配新头",
+                   "use_mmap" not in code_only and "use_mlock" not in code_only))
 
     gi = BASE / ".gitignore"
     gis = gi.read_text(encoding="utf-8") if gi.exists() else ""

@@ -67,7 +67,8 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
 
         var mparams = llama_model_default_params()
         mparams.n_gpu_layers = 999          // 全部走 Metal
-        mparams.use_mmap = true
+        // 不要设 use_mmap / use_mlock：llama.cpp 新版把这两个字段换成了 load_mode 枚举，
+        // 写了就编译不过（本地 llama.h 已核实无 use_mmap）。默认本来就是 mmap 加载。
 
         guard let m = llama_model_load_from_file(url.path, mparams) else {
             throw LlamaCppError.modelLoad(url.lastPathComponent)

@@ -68,7 +68,7 @@ enum PromptAssembler {
             fewClipped.isEmpty ? "" : "<few>\n\(fewClipped)\n</few>",
             "<rules>\n\(rulesText)\n</rules>",
             "<record>\n\(rec)\n</record>",
-            "<out>只输出那一个 JSON 对象（稳 / 进 / 退 三个键），不要别的字，不要代码围栏。</out>",
+            #"<out>只输出这一行 JSON：{"steady":"","push":"","pull_back":""}（稳 / 进 / 退 各一句，直接能发出去），不要解释、不要代码围栏、不要编号。</out>"#,
         ].filter { !$0.isEmpty }
 
         let cap = budget.system + budget.method + budget.cases + budget.failures
