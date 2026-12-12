@@ -310,7 +310,16 @@ jobs:
           cp -R "$APP" Payload/
           zip -qry QGChatCoach-unsigned.ipa Payload
           ls -lh QGChatCoach-unsigned.ipa
-          sha256sum QGChatCoach-unsigned.ipa || shasum -a 256 QGChatCoach-unsigned.ipa
+          ( command -v sha256sum >/dev/null && sha256sum QGChatCoach-unsigned.ipa \
+              || shasum -a 256 QGChatCoach-unsigned.ipa ) > QGChatCoach-unsigned.ipa.sha256
+          cat QGChatCoach-unsigned.ipa.sha256
+
+      - name: 推到 ipa 分支（本机取产物用）
+        working-directory: .
+        run: |
+          bash scripts/ci_push_ipa.sh \
+            app/QGChatCoach/QGChatCoach-unsigned.ipa \
+            app/QGChatCoach/QGChatCoach-unsigned.ipa.sha256
 
       - uses: actions/upload-artifact@v4
         with:
