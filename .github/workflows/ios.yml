@@ -1,12 +1,12 @@
 # iOS 工程 CI —— 按「便宜的先跑」排序。
 #
 # 1. 一致性闸（秒级，ubuntu）：fixtures / 检索金标准没和源码脱钩、Swift 手抄的常量没错位。
-# 2. llama.cpp 框架（10 分钟级，macos）：iOS 用的 llama.xcframework 只能在 macOS 上产，
-#    本机没有 Xcode，所以把这一步搬到 CI，产物当构件传给 3。带缓存，改 Swift 不重编它。
+# 2. llama.cpp 框架（几分钟，macos）：iOS 用的 llama.xcframework 只能在 macOS 上产，
+#    本机没有 Xcode，所以这一步搬到这里；产物当构件传给 3。带缓存，改 Swift 不重编。
 # 3. Swift 编译 + 单测（分钟级，macos）：对拍 79 条 fixtures、12 条检索金标准、预算与校验。
 #
-# 日志回传：本机读不到 Actions API（token 无 actions 权限），所以把整段构建输出
-# 落到 build.log，失败时推到 `ci-logs` 分支 —— 本机 git fetch 就能读。
+# 日志回传：本机读不到 Actions API（token 无 actions 权限），所以把整段构建输出落进
+# build.log，失败推到 `ci-logs` 分支 —— 本机 git fetch 就能读。
 name: ios
 
 on:
@@ -84,8 +84,8 @@ jobs:
           # 静态 key：改 workflow / 改 Swift 都不重建；换了上游 ref 再手动升版本号
           key: llama-xcframework-master-v3-ios
 
-      # master 上 build-xcframework.sh 会把 libmtmd.a 合成进 llama.framework，
-      # 但 mtmd-helper.o 引用的 wuffs_* 符号没被一起链进来 → 链接失败。
+      # master 上 build-xcframework.sh 例会把 libmtmd.a 合成进 llama.framework，
+      # 但 mtmd-helper.o 引用的 wuffs_* 符号没被一起链进来 → undefined symbols 链接失败。
       # 我们只用 llama 的文本推理，直接关掉 mtmd 并把它从合成列表里摘掉。
       - name: 关掉 mtmd（避开上游 wuffs 链接失败）
         working-directory: llama.cpp
@@ -102,7 +102,7 @@ jobs:
           print("已关掉 mtmd")
           PY
 
-      # 只编 iOS 模拟器 + 设备两个切片：全平台（visionOS/tvOS/macOS）要 35 分钟，这里只要几分钟
+      # 只编 iOS 模拟器 + 设备两个切片：全平台（visionOS/tvOS/macOS）要 35 分钟，这里几分钟
       - name: 构建 xcframework（iOS 设备 + 模拟器）
         if: steps.llama-cache.outputs.cache-hit != 'true'
         working-directory: llama.cpp
@@ -127,7 +127,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
-      - name: 回传日志
+      - name: 回传日志（失败）
         if: failure()
         run: |
           mkdir -p /tmp/out && cp /tmp/llama-build.log /tmp/out/llama.log 2>/dev/null || true
@@ -175,7 +175,7 @@ jobs:
             sw_vers
             xcodebuild -version
             echo "== brew install =="
-            brew install xcodegen xcbeautify
+            brew install xcodegen
             echo "== xcodegen =="
             xcodegen generate
             echo "== Frameworks =="
@@ -231,7 +231,7 @@ jobs:
           mkdir -p /tmp/out
           cp app/QGChatCoach/build.log /tmp/out/build.log 2>/dev/null || true
           grep -nE "error:|error |Testing failed|BUILD FAILED|The following build commands failed" \
-            /tmp/out/build.log | head -100 > /tmp/out/errors.txt 2>/dev/null || true
+            /tmp/out/build.log 2>/dev/null | head -100 > /tmp/out/errors.txt || true
           bash scripts/ci_push_log.sh swift-tests /tmp/out
 
       - name: 回传日志（成功）
