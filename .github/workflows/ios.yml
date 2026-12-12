@@ -82,7 +82,25 @@ jobs:
         with:
           path: llama.cpp/build-apple
           # 静态 key：改 workflow / 改 Swift 都不重建；换了上游 ref 再手动升版本号
-          key: llama-xcframework-master-v2-ios
+          key: llama-xcframework-master-v3-ios
+
+      # master 上 build-xcframework.sh 会把 libmtmd.a 合成进 llama.framework，
+      # 但 mtmd-helper.o 引用的 wuffs_* 符号没被一起链进来 → 链接失败。
+      # 我们只用 llama 的文本推理，直接关掉 mtmd 并把它从合成列表里摘掉。
+      - name: 关掉 mtmd（避开上游 wuffs 链接失败）
+        working-directory: llama.cpp
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path("build-xcframework.sh")
+          s = p.read_text()
+          s2 = s.replace("LLAMA_BUILD_MTMD=ON", "LLAMA_BUILD_MTMD=OFF")
+          s2 = re.sub(r'\n\s*"\$\{base_dir\}/\$\{build_dir\}/tools/mtmd/\$\{release_dir\}/libmtmd\.a"', "", s2)
+          if s2 == s or "libmtmd.a" in s2:
+              raise SystemExit("上游脚本结构变了，补丁没打上 —— 停下来看清楚再改")
+          p.write_text(s2)
+          print("已关掉 mtmd")
+          PY
 
       # 只编 iOS 模拟器 + 设备两个切片：全平台（visionOS/tvOS/macOS）要 35 分钟，这里只要几分钟
       - name: 构建 xcframework（iOS 设备 + 模拟器）
