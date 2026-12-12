@@ -104,10 +104,12 @@ def _band_text(got: dict, band: str) -> str:
     return " ".join(EL._vals(got.get(band))).strip()
 
 
-def generate(her: str, record: list[str], cfg, send: Callable) -> dict:
+def generate(her: str, record: list[str], cfg, send: Callable,
+             send_one: Callable = None) -> dict:
     """跑一整轮：渲染 → 请求 → 逐档判定 → 重写 → 兜底。
 
     cfg 需要的字段：anchor_k, rag, rag_mode, repair, max_tokens, temp。
+    send 要三键 JSON 的解码器，send_one 要单键 {"reply"} 的解码器；
     返回 {text, cost, fixed, attempts, first_raw, got}，其中 text 是要落盘/评分的那份 JSON。
     """
     prompt = R.render(her, record=record, anchor_k=cfg.anchor_k,
@@ -121,6 +123,7 @@ def generate(her: str, record: list[str], cfg, send: Callable) -> dict:
     if not cfg.repair:
         return res
 
+    sender = send_one or send          # 重写只写一句话，必须走单键 schema
     fixed, extra = {}, 0.0
     budget = {"left": MAX_REPAIR_GENS}   # 重写总量上限：一条最坏 3 档 × 2 次 = 6 次生成，
     for band in BANDS:                   # 实测会拖成 165 秒/条，卡死长跑。
@@ -141,7 +144,7 @@ def generate(her: str, record: list[str], cfg, send: Callable) -> dict:
                 if budget["left"] <= 0:
                     break
                 budget["left"] -= 1
-                raw, c = send(p, min(cfg.max_tokens, REPAIR_TOKENS), 0.4 if i == 0 else 0.85)
+                raw, c = sender(p, min(cfg.max_tokens, REPAIR_TOKENS), 0.4 if i == 0 else 0.85)
                 extra += c
                 cand = (EL.extract_json(raw) or {}).get("reply", "") if isinstance(EL.extract_json(raw), dict) else ""
                 cand = (cand or "").strip()
@@ -150,7 +153,7 @@ def generate(her: str, record: list[str], cfg, send: Callable) -> dict:
                     break
         else:
             budget["left"] -= 1
-            raw, c = send(repair_prompt(her, band, words, record, softq),
+            raw, c = sender(repair_prompt(her, band, words, record, softq),
                           min(cfg.max_tokens, REPAIR_TOKENS), cfg.temp)
             extra += c
             cand = (EL.extract_json(raw) or {}).get("reply", "") if isinstance(EL.extract_json(raw), dict) else ""

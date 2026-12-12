@@ -155,7 +155,12 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
         }
         defer { llama_sampler_free(chain) }
 
-        Self.jsonGrammar.withCString { g in
+        // 语法必须跟这一轮要的结构一致：主生成要三档，重写只要 {"reply"}。
+        // 锁错就会互相打架（Python 侧 2026-12-12 就是这么废掉 119 次重写的：
+        // 提示词要单键、解码器逼三键，输出变成 `她委屈哭了呢。'}ofirefoxuserchema={`)。
+        // 判据就是提示词里的 JSON 契约本身，比传一个额外开关更不容易接错。
+        let grammar = prompt.contains(#"{"reply""#) ? Self.replyGrammar : Self.jsonGrammar
+        grammar.withCString { g in
             llama_sampler_chain_add(chain, llama_sampler_init_grammar(vocab, g, "root"))
         }
         llama_sampler_chain_add(chain, llama_sampler_init_top_k(40))
@@ -213,6 +218,15 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
     /// 只认三个键、固定顺序、值必须是字符串 —— 与 run_local_eval.py 的 json_schema 等价。
     private static let jsonGrammar = #"""
     root ::= "{" ws dq "steady" dq ws ":" ws str ws "," ws dq "push" dq ws ":" ws str ws "," ws dq "pull_back" dq ws ":" ws str ws "}"
+    ws ::= [ \t\n]*
+    dq ::= "\""
+    str ::= "\"" char* "\""
+    char ::= [^"\\\x00-\x1F\x7F] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F])
+    """#
+
+    /// 重写只要一句话：{"reply": "那句话"} —— 对应 REPAIR_SYSTEM 的单键契约。
+    private static let replyGrammar = #"""
+    root ::= "{" ws dq "reply" dq ws ":" ws str ws "}"
     ws ::= [ \t\n]*
     dq ::= "\""
     str ::= "\"" char* "\""

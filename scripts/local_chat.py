@@ -96,7 +96,8 @@ def one_round(turns: list[tuple[str, str]], args, model: Path) -> str:
     cfg = argparse.Namespace(anchor_k=args.anchor, rag=args.rag, rag_mode="anchors",
                              repair=args.repair, max_tokens=400, temp=0.5)
     res = GP.generate(her, rec, cfg,
-                      send=lambda p, mt, tp: EL.ask(p, args.port, mt, tp))
+                      send=lambda p, mt, tp: EL.ask(p, args.port, mt, tp),
+                      send_one=lambda p, mt, tp: EL.ask_reply(p, args.port, mt, tp))
     final = GP.final_of(res["text"])
     words = res["words"]
 

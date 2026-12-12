@@ -348,6 +348,7 @@ def main() -> int:
     CFG = argparse.Namespace(anchor_k=a.anchor, rag=a.rag, rag_mode=a.rag_mode,
                              repair=a.repair, max_tokens=a.max_tokens, temp=a.temp)
     send = lambda p_text, mt, tp: ask(p_text, a.port, mt, tp)  # noqa: E731
+    send_one = lambda p_text, mt, tp: ask_reply(p_text, a.port, mt, tp)  # noqa: E731
 
     model = pick_model(a.model or None)
     d = json.loads((ROOT / "kb" / "eval_set.json").read_text(encoding="utf-8"))
@@ -374,7 +375,7 @@ def main() -> int:
                    for t in it.get("ctx", [])[:cut]]
             # 渲染 → 请求 → 逐档判定 → 重写 → 兜底，全在 gen_pipeline 里，命令行共用同一份。
             try:
-                res = GP.generate(it["her"], rec, CFG, send)
+                res = GP.generate(it["her"], rec, CFG, send, send_one)
             except Exception as e:
                 # 服务偶发崩（内存抖动/端口被抢）时重启一次再试，长跑不会因为一条废掉整轮。
                 print("  %-6s 请求失败 %s，重启服务重试" % (it["id"], str(e)[:60]))
@@ -385,7 +386,7 @@ def main() -> int:
                 time.sleep(2)
                 proc = start_server(model, a.port, a.ctx, a.threads)
                 try:
-                    res = GP.generate(it["her"], rec, CFG, send)
+                    res = GP.generate(it["her"], rec, CFG, send, send_one)
                 except Exception as e2:
                     rows.append({"id": it["id"], "error": str(e2)[:200], "json_ok": False})
                     print("  %-6s 仍失败 %s" % (it["id"], str(e2)[:80]))

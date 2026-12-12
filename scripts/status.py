@@ -119,6 +119,10 @@ def ios_contract(app):
     checks.append(("引擎有真实分支", "#if canImport(llama)" in src and "llama_decode" in src))
     checks.append(("未链接时降级", "#else" in src and "unavailable" in src))
     checks.append(("json 语法锁格式", "llama_sampler_init_grammar" in src))
+    # 重写要单键 {"reply"}：语法锁错（三键）会让重写全部解析失败，2026-12-12 已踩过。
+    gp = BASE / "scripts" / "gen_pipeline.py"
+    gp_src = gp.read_text(encoding="utf-8") if gp.exists() else ""
+    checks.append(("重写走单键语法", "replyGrammar" in src and "send_one" in gp_src))
 
     mm = (app / "Sources" / "Inference" / "ModelManager.swift").read_text(encoding="utf-8")
     checks.append(("ModelManager 接上引擎", "LlamaCppEngine(" in mm))

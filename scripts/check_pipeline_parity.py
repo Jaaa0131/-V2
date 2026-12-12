@@ -62,7 +62,7 @@ def path_cli(items):
     for it in items:
         cfg = argparse.Namespace(anchor_k=3, rag=3, rag_mode="anchors",
                                  repair=True, max_tokens=400, temp=0.5)
-        res = GP.generate(it["her"], _rec_of(it), cfg, _stub_ask)
+        res = GP.generate(it["her"], _rec_of(it), cfg, _stub_ask, _stub_ask)
         outs.append((res["text"], res["fixed"], res["attempts"]))
     return outs
 
@@ -72,6 +72,7 @@ def main() -> int:
     items = d["items"][:3]
 
     EL.ask = _stub_ask
+    EL.ask_reply = _stub_ask        # 重写走单键通道，桩要同时挂两边
     EL.start_server = lambda *a, **k: _Proc()
     EL.pick_model = lambda name=None: ROOT / "local" / "models" / "qwen2.5-3b-instruct-q4_k_m.gguf"
 
