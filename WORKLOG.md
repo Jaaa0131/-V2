@@ -782,3 +782,34 @@ P="C:/Users/CorniceCat/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python
 
 > 结论：静态层面 `ios contract 16/16 OK`、六道闸全绿、GBNF 实机可解析。
 > 剩下唯一要外部的：一个 macOS 编译环境（GitHub Actions）。
+
+---
+
+## 12.3 首编通过（2026-12-12，GitHub Actions）
+
+**结果**：`swift-tests` 在 macOS 15 模拟器上 **编译 + 26 项测试全绿**（79 条引擎 fixtures 对拍、
+12 条检索金标准、提示词预算表、输出校验、少样本开关）。App target 与 `llama.xcframework`
+链接成功，`LlamaCppEngine` 真 API 编译通过（不再是纸面设计）。
+
+**这一段踩的四个真坑（都写进了脚本/CI，别再踩）**
+1. **`Models.swift` 从来没进过仓库** —— `.gitignore` 里 `models/`（本意是本机 ASR 权重）在
+   Windows 不区分大小写，把 `Sources/Domain/Models/` 整块忽略了。CI 报一堆
+   `cannot find type Turn/Intent/CoachReport in scope`，真因是「模型定义文件没上传」。
+   已改成 `/local/models/`，并在 CI 里加 pbxproj 资源断言。
+2. **`resources:` 被 xcodegen 2.49 静默吃掉** —— 工程里根本没有 kb 的 Copy Bundle Resources
+   条目，测试跑得起来却恒报「知识库资源未打进 bundle」。改成
+   `sources: - path: Resources/kb / buildPhase: resources / type: folder`。
+3. **日志推送被判 non-fast-forward** —— `ci_push_log.sh` 用孤儿提交写 ci-logs，branch 有历史就
+   被拒，表现是 job 30 秒红、分支上没日志。改成 fetch 后 `checkout -B ci-logs-build FETCH_HEAD`，
+   只 `git add logs`，失败时把 `error:` 打成 annotation。
+4. **中文文件不能用 PowerShell 管道回写** —— `Get-Content -Raw | -replace | Set-Content`
+   会把 UTF-8 写成 GBK 并吃掉行尾，`ios.yml` 因此变成乱码 + `ScannerError`。中文一律 write/edit。
+
+**当场修的代码错（不是测试妥协，是代码/断言本身错）**
+`GenerationPipeline` 里非可选字典与 nil 比较、`AnchorExtractor` 的 `?? []` 被推成 `[Any]`、
+`CaseRetriever` 滑窗无重合词时返回空片段（「在吗」召回后没有语气参考）、
+`OutputValidator` 实体检测把「吃饭补回来」当人名（改成「2–3 字 + 说/问/叫/答 + 排除虚字」）、
+三条断言把「命中 CHECK_IN/EMOTIONAL」误判成错（真契约是「不得判 COLD_BRIEF」）。
+
+**下一步（唯一还缺的）**：出一份未签名 ipa 供侧载，装到真机上验 3B 出三键 JSON；
+模型落地路径与设置页导入按 `3.4` 的口径走。
