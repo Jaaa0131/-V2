@@ -1,0 +1,7 @@
+xcframework OK
+total 0
+drwxr-xr-x   3 runner  staff    96 Dec 12 11:45 .
+drwxr-xr-x  67 runner  staff  2144 Dec 12 11:45 ..
+drwxr-xr-x   5 runner  staff   160 Dec 12 11:45 llama.xcframework
+217M	/Users/runner/work/-V2/-V2/llama.cpp/build-apple
+bbad387 ui: open the /cwd suggestions above the chat form (#34473)
