@@ -1,16 +1,12 @@
 # iOS 工程 CI —— 按「便宜的先跑」排序。
 #
 # 1. 一致性闸（秒级，ubuntu）：fixtures / 检索金标准没和源码脱钩、Swift 手抄的常量没错位。
-#    这些在 Windows 上也能本地跑（scripts/status.py），CI 只是兜底。
 # 2. llama.cpp 框架（10 分钟级，macos）：iOS 用的 llama.xcframework 只能在 macOS 上产，
-#    本机没有 Xcode，所以把这一步搬到 CI，产物当构件传给 3。
+#    本机没有 Xcode，所以把这一步搬到 CI，产物当构件传给 3。带缓存，改 Swift 不重编它。
 # 3. Swift 编译 + 单测（分钟级，macos）：对拍 79 条 fixtures、12 条检索金标准、预算与校验。
 #
-# 日志回传：本机读不到 Actions API（token 无 actions 权限），所以**失败时把日志推回
-# `ci-logs` 分支**，我 git fetch 就能看。心跳文件用来区分「没跑」和「跑了但失败」。
-#
-# 触发路径：本 workflow 假定仓库根 = qg-study/。若把整个 workspace 推上去，
-# 把 paths 与各 working-directory 各加一层 qg-study/ 前缀。
+# 日志回传：本机读不到 Actions API（token 无 actions 权限），所以把整段构建输出
+# 落到 build.log，失败时推到 `ci-logs` 分支 —— 本机 git fetch 就能读。
 name: ios
 
 on:
@@ -61,8 +57,6 @@ jobs:
 
       - name: 回传日志
         if: failure()
-        env:
-          SHA: ${{ github.sha }}
         run: |
           mkdir -p /tmp/out && cp gates.log /tmp/out/gates.log 2>/dev/null || true
           bash scripts/ci_push_log.sh python-gates /tmp/out
@@ -83,7 +77,15 @@ jobs:
         with:
           path: repo
 
+      - uses: actions/cache@v4
+        id: llama-cache
+        with:
+          path: llama.cpp/build-apple/llama.xcframework
+          # 静态 key：改 workflow / 改 Swift 都不重建；换了上游 ref 再手动升版本号
+          key: llama-xcframework-master-v1
+
       - name: 构建 xcframework（设备 + 模拟器切片）
+        if: steps.llama-cache.outputs.cache-hit != 'true'
         working-directory: llama.cpp
         run: ./build-xcframework.sh 2>&1 | tee /tmp/llama-build.log
 
@@ -113,31 +115,39 @@ jobs:
           name: llama-xcframework
           path: app/QGChatCoach/Frameworks
 
-      - name: 装 xcodegen
-        run: brew install xcodegen xcbeautify
-
-      - name: 生成工程
-        working-directory: app/QGChatCoach
-        run: xcodegen generate 2>&1 | tee build.log
-
-      - name: 选模拟器
-        id: sim
-        run: |
-          DEVICE=$(xcrun simctl list devices available -j \
-            | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(dd['name'] for rt,v in d.items() if 'iOS' in rt for dd in v if dd['name'].startswith('iPhone')))")
-          echo "device=$DEVICE" >> "$GITHUB_OUTPUT"
-
-      - name: 跑测试
+      # 整段构建输出（含 brew / xcodegen / xcodebuild）都进 build.log，
+      # 成功或失败都上传，失败时再推回 ci-logs 分支
+      - name: 构建与测试
         working-directory: app/QGChatCoach
         run: |
-          set -o pipefail
-          xcodebuild test \
-            -project QGChatCoach.xcodeproj \
-            -scheme QGChatCoach \
-            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.device }}" \
-            -resultBundlePath TestResults.xcresult \
-            CODE_SIGNING_ALLOWED=NO \
-            2>&1 | tee -a build.log | xcbeautify --renderer github-actions
+          set +e
+          {
+            echo "== runner =="
+            sw_vers
+            xcodebuild -version
+            echo "== brew install =="
+            brew install xcodegen xcbeautify
+            echo "== xcodegen =="
+            xcodegen generate
+            echo "== simulator =="
+            DEVICE=$(xcrun simctl list devices available -j \
+              | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(dd['name'] for rt,v in d.items() if 'iOS' in rt for dd in v if dd['name'].startswith('iPhone')))")
+            echo "device=$DEVICE"
+            echo "== xcodebuild test =="
+            xcodebuild test \
+              -project QGChatCoach.xcodeproj \
+              -scheme QGChatCoach \
+              -destination "platform=iOS Simulator,name=$DEVICE" \
+              -resultBundlePath TestResults.xcresult \
+              CODE_SIGNING_ALLOWED=NO
+            XRC=$?
+            echo "xcodebuild rc=$XRC"
+            exit $XRC
+          } > build.log 2>&1
+          RC=$?
+          echo "=== build.log 尾部 ==="
+          tail -n 120 build.log
+          exit $RC
 
       - name: 汇总失败用例
         if: failure()
@@ -145,21 +155,23 @@ jobs:
         run: |
           xcrun xcresulttool get test-results summary \
             --path TestResults.xcresult --format json > summary.json 2>/dev/null || true
-          python3 - <<'PY' 2>&1 | tee -a build.log
+          python3 - <<'PY' 2>&1 | tee -a build.log || true
           import json, pathlib
           p = pathlib.Path("summary.json")
-          if p.exists():
+          if p.exists() and p.stat().st_size > 0:
               d = json.loads(p.read_text())
               print("通过:", d.get("passedTests"), "失败:", d.get("failedTests"))
               for f in d.get("testFailures", []):
                   print(f"- {f.get('testName')}: {f.get('failureText')}")
+          else:
+              print("（没有 xcresult 摘要，编译阶段就失败了）")
           PY
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: xcresult
-          path: app/QGChatCoach/TestResults.xcresult
+          name: build-log
+          path: app/QGChatCoach/build.log
           retention-days: 7
 
       - name: 回传日志（失败）
@@ -167,12 +179,14 @@ jobs:
         run: |
           mkdir -p /tmp/out
           cp app/QGChatCoach/build.log /tmp/out/build.log 2>/dev/null || true
-          grep -E "error:|warning:|FAILED|Testing failed" /tmp/out/build.log | head -200 > /tmp/out/errors.txt 2>/dev/null || true
+          grep -nE "error:|error |Testing failed|BUILD FAILED|The following build commands failed" \
+            /tmp/out/build.log | head -100 > /tmp/out/errors.txt 2>/dev/null || true
           bash scripts/ci_push_log.sh swift-tests /tmp/out
 
       - name: 回传日志（成功）
         if: success()
         run: |
           mkdir -p /tmp/out
+          head -c 4000 app/QGChatCoach/build.log > /tmp/out/build.head.log 2>/dev/null || true
           printf 'PASSED\n' > /tmp/out/status.txt
           bash scripts/ci_push_log.sh swift-tests-ok /tmp/out
