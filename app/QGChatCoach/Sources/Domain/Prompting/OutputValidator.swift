@@ -71,23 +71,24 @@ enum OutputValidator {
         return s
     }
 
-    /// 找出回复里 bigram 有 ≥2 个都不在允许集合的片段（连续 3 个字以上）
+    /// 找出「编造的人名」：形如「某某某说」的 2–4 字人名 + 言语动词。
+    ///
+    /// 为什么不用「整段未知 bigram」一刀切：正常回复里的动词与口语词几乎都进不了白名单，
+    /// 那样会把好句子整句削光（漏判代价远低于误杀，见文件头）。所以只认最像人名的结构：
+    /// 连续 2–4 个汉字紧接一个言语动词，且这个名字的 bigram 在白名单里一个都找不到。
     static func unknownEntities(_ reply: String, allowed: Set<String>) -> [String] {
-        let body = TextNorm.norm(reply)
-        let chars = Array(body)
-        guard chars.count >= 3 else { return [] }
-        var out: [String] = []
-        var run: [Character] = []
-        for i in 0..<(chars.count - 1) {
-            let gram = String(chars[i...i + 1])
-            if allowed.contains(gram) {
-                if run.count >= 3 { out.append(String(run)) }
-                run = []
-            } else {
-                run.append(chars[i])
-            }
+        guard let re = try? NSRegularExpression(pattern: "(\\p{Han}{2,4})(说|问|叫|答|回|骂)") else {
+            return []
         }
-        if run.count >= 3 { out.append(String(run)) }
+        let ns = reply as NSString
+        var out: [String] = []
+        for m in re.matches(in: reply, range: NSRange(location: 0, length: ns.length)) {
+            let whole = ns.substring(with: m.range)
+            let name = ns.substring(with: m.range(at: 1))
+            let grams = TextNorm.bigrams(TextNorm.norm(name))
+            let known = grams.contains { allowed.contains($0) }
+            if !known { out.append(whole) }
+        }
         return out
     }
 
