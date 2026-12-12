@@ -253,3 +253,87 @@ jobs:
           head -c 4000 app/QGChatCoach/build.log > /tmp/out/build.head.log 2>/dev/null || true
           printf 'PASSED\n' > /tmp/out/status.txt
           bash scripts/ci_push_log.sh swift-tests-ok /tmp/out || echo "warn: swift-tests-ok 日志没推上"
+
+  # ---------------------------------------------------------------------------
+  # 未签名 ipa：给真机侧载用（AltStore / TrollStore / Sideloadly 自行重签）
+  # 只做 Release 真机架构编译，不做 archive（免签名口径下 archive 会因 embed 签名前置失败）
+  # ---------------------------------------------------------------------------
+  ipa:
+    needs: [python-gates, llama-xcframework]
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 取 llama 框架
+        uses: actions/download-artifact@v4
+        with:
+          name: llama-xcframework
+          path: app/QGChatCoach/Frameworks
+
+      - name: 安装 xcodegen
+        run: brew install xcodegen
+
+      - name: 生成工程
+        working-directory: app/QGChatCoach
+        run: |
+          set -euo pipefail
+          xcodegen generate
+          test "$(grep -c 'Resources/kb' QGChatCoach.xcodeproj/project.pbxproj)" = "1"
+
+      - name: 真机 Release 编译（免签名）
+        working-directory: app/QGChatCoach
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project QGChatCoach.xcodeproj \
+            -scheme QGChatCoach \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            2>&1 | tee build.log | tail -n 40
+
+      - name: 打包 ipa
+        working-directory: app/QGChatCoach
+        run: |
+          set -euo pipefail
+          APP=$(ls -d build/Build/Products/Release-iphoneos/*.app | head -1)
+          echo "app = $APP"
+          ls -la "$APP" | head -20
+          if [ ! -d "$APP/Frameworks/llama.framework" ]; then
+            echo "::error title=缺框架::app 里没有 embed llama.framework"
+            exit 1
+          fi
+          du -sh "$APP"
+          rm -rf Payload && mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry QGChatCoach-unsigned.ipa Payload
+          ls -lh QGChatCoach-unsigned.ipa
+          sha256sum QGChatCoach-unsigned.ipa || shasum -a 256 QGChatCoach-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QGChatCoach-unsigned-ipa
+          path: app/QGChatCoach/QGChatCoach-unsigned.ipa
+          retention-days: 14
+
+      - name: 回传日志（失败）
+        if: failure()
+        run: |
+          mkdir -p /tmp/out
+          cp app/QGChatCoach/build.log /tmp/out/build.log 2>/dev/null || true
+          grep -nE "error:|error |BUILD FAILED|The following build commands failed" \
+            /tmp/out/build.log 2>/dev/null | head -100 > /tmp/out/errors.txt || true
+          head -n 6 /tmp/out/errors.txt 2>/dev/null | while IFS= read -r l; do
+            echo "::error title=ipa::${l:0:900}"
+          done || true
+          bash scripts/ci_push_log.sh ipa /tmp/out || echo "warn: ipa 日志没推上"
+
+      - name: 回传日志（成功）
+        if: success()
+        run: |
+          mkdir -p /tmp/out
+          head -c 3000 app/QGChatCoach/build.log > /tmp/out/build.head.log 2>/dev/null || true
+          printf 'PASSED\n' > /tmp/out/status.txt
+          bash scripts/ci_push_log.sh ipa-ok /tmp/out || echo "warn: ipa-ok 日志没推上"
