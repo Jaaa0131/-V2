@@ -132,6 +132,9 @@ jobs:
         run: |
           mkdir -p /tmp/out && cp /tmp/llama-build.log /tmp/out/llama.log 2>/dev/null || true
           (cd llama.cpp && git log -1 --oneline >> /tmp/out/llama.log 2>/dev/null) || true
+          tail -n 6 /tmp/out/llama.log 2>/dev/null | while IFS= read -r l; do
+            echo "::error title=llama::${l:0:900}"
+          done || true
           (cd repo && bash scripts/ci_push_log.sh llama-xcframework /tmp/out)
 
       - name: 回传状态（成功）
@@ -144,7 +147,7 @@ jobs:
             du -sh "$GITHUB_WORKSPACE/llama.cpp/build-apple" 2>&1 || true
             (cd llama.cpp && git log -1 --oneline) 2>&1 || true
           } > /tmp/out/status.txt
-          (cd repo && bash scripts/ci_push_log.sh llama-ok /tmp/out)
+          (cd repo && bash scripts/ci_push_log.sh llama-ok /tmp/out) || echo "warn: llama-ok 日志没推上"
 
   swift-tests:
     name: Swift 单测
@@ -232,6 +235,10 @@ jobs:
           cp app/QGChatCoach/build.log /tmp/out/build.log 2>/dev/null || true
           grep -nE "error:|error |Testing failed|BUILD FAILED|The following build commands failed" \
             /tmp/out/build.log 2>/dev/null | head -100 > /tmp/out/errors.txt || true
+          # 双通道：日志推分支（本机读），同时把前几条错打成 annotation（Summary 页直接可见）
+          head -n 6 /tmp/out/errors.txt 2>/dev/null | while IFS= read -r l; do
+            echo "::error title=Xcode::${l:0:900}"
+          done || true
           bash scripts/ci_push_log.sh swift-tests /tmp/out
 
       - name: 回传日志（成功）
@@ -240,4 +247,4 @@ jobs:
           mkdir -p /tmp/out
           head -c 4000 app/QGChatCoach/build.log > /tmp/out/build.head.log 2>/dev/null || true
           printf 'PASSED\n' > /tmp/out/status.txt
-          bash scripts/ci_push_log.sh swift-tests-ok /tmp/out
+          bash scripts/ci_push_log.sh swift-tests-ok /tmp/out || echo "warn: swift-tests-ok 日志没推上"
