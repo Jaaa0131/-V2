@@ -813,3 +813,29 @@ P="C:/Users/CorniceCat/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python
 
 **下一步（唯一还缺的）**：出一份未签名 ipa 供侧载，装到真机上验 3B 出三键 JSON；
 模型落地路径与设置页导入按 `3.4` 的口径走。
+---
+
+## 12.4 未签名 ipa 出厂（2026-12-12，run 48993787874 / sha f3f0e9c）
+
+**产物**：`ipa` 分支 → 本机 `local/build/QGChatCoach-unsigned.ipa`
+（4,189,191 字节，sha256 `bf8758e8…3dd3f77`；App 内已确认含 `Frameworks/llama.framework/llama`
+与 `kb/` 八份资源）。
+
+**做法**：`ios.yml` 新增 `ipa` job —— `-sdk iphoneos -destination generic/platform=iOS
+CODE_SIGNING_ALLOWED=NO` 编 Release，`Payload/` 打包 zip，再 `scripts/ci_push_ipa.sh` 把产物
+**孤儿提交 + 强推**到 `ipa` 分支（只留最新一份，避免历史里攒几十 MB 二进制）。本机 `git fetch`
+即可取，绕开「读不到 Actions artifact API」这条死路。
+
+**这一段踩的三个坑（脚本里都写了注释）**
+1. **临时仓库没有凭据** —— `actions/checkout` 用 `http.https://github.com/.extraheader` 注入
+   token，只存在于工作区那个 git 的 config；新 `git init` 的临时仓库推不上去。修法：把
+   `git config --local --list | grep '^http\..*\.extraheader'` 搬进临时仓库。
+2. **相对路径在 cd 之后失效** —— 脚本要 `cd` 到临时仓库，`cp app/…ipa` 就找不到文件
+   （表现：`No such file or directory`，但 job 红在推送步骤，容易误判成推送坏了）。修法：参数先转绝对。
+3. **`exec > >(tee …)` 会吞掉步骤输出的落盘时机** —— 打包步骤的输出必须并进 `build.log`，
+   否则失败时只能看到编译日志、看不到打包阶段死活。
+
+**同时修的真问题**：`LlamaCppEngine` 的 ChatML 尾巴里写死了 `/no_think`。那是 Qwen3 关思考链的
+开关，喂给 Qwen2.5 会当成正文的一部分。改成按模型文件名判断（含 `qwen3`/`qwen-3` 才加）。
+
+**下一步**：装真机 + 从文件 App 导入 3B GGUF，验三键 JSON。
