@@ -1,0 +1,6 @@
+﻿import sys;sys.stdout.reconfigure(encoding='utf-8')
+s1=open("data/transcripts/06_11403292null01f7fa85b13b12bf.txt",encoding="utf-8").read()
+s2=open("data/transcripts/06_如何打造一秒吸引女生的展示面.txt",encoding="utf-8").read()
+print("A:", "我就说剩下的你来说" in s1)
+print("B1:", "所以这时候展示面它扮演的是一个阶梯性的" in s2)
+print("B2:", "就说我看完你的展示面,我就大概知道你是一个什么样的人" in s2)

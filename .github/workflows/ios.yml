@@ -1,0 +1,136 @@
+# iOS 工程 CI —— 按「便宜的先跑」排序。
+#
+# 1. 一致性闸（秒级，ubuntu）：fixtures / 检索金标准没和源码脱钩、Swift 手抄的常量没错位。
+#    这些在 Windows 上也能本地跑（scripts/status.py），CI 只是兜底。
+# 2. llama.cpp 框架（10 分钟级，macos）：iOS 用的 llama.xcframework 只能在 macOS 上产，
+#    本机没有 Xcode，所以把这一步搬到 CI，产物当构件传给 3。
+# 3. Swift 编译 + 单测（分钟级，macos）：对拍 79 条 fixtures、12 条检索金标准、预算与校验。
+#
+# 触发路径：本 workflow 假定仓库根 = qg-study/。若把整个 workspace 推上去，
+# 把 paths 与各 working-directory 各加一层 qg-study/ 前缀。
+name: ios
+
+on:
+  push:
+    paths:
+      - "app/**"
+      - "scripts/**"
+      - "kb/case_index.json"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - "scripts/**"
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-gates:
+    name: 一致性闸（无 Xcode）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 规则引擎 fixtures 未过期
+        run: python scripts/gen_engine_fixtures.py --check
+
+      - name: 检索金标准未过期
+        run: python scripts/gen_retrieval_golden.py --check
+
+      - name: Swift 常量与 Python 一致
+        run: python scripts/check_swift_constants.py
+
+      - name: App 内置知识库与 kb 同步
+        run: python scripts/build_app_kb.py --check
+
+      - name: Swift 静态符号体检（无编译器可跑）
+        run: python scripts/lint_swift_symbols.py --strict
+
+  llama-xcframework:
+    name: llama.cpp 框架
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ggml-org/llama.cpp
+          # 首编成功后换成实际 commit sha 固定版本（master 会漂）
+          ref: master
+          path: llama.cpp
+
+      - name: 构建 xcframework（设备 + 模拟器切片）
+        working-directory: llama.cpp
+        run: ./build-xcframework.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: llama-xcframework
+          path: llama.cpp/build-apple/llama.xcframework
+          retention-days: 3
+
+  swift-tests:
+    name: Swift 单测
+    needs: [python-gates, llama-xcframework]
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: llama-xcframework
+          path: app/QGChatCoach/Frameworks
+
+      - name: 装 xcodegen
+        run: brew install xcodegen xcbeautify
+
+      - name: 生成工程
+        working-directory: app/QGChatCoach
+        run: xcodegen generate
+
+      - name: 选模拟器
+        id: sim
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j \
+            | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(dd['name'] for rt,v in d.items() if 'iOS' in rt for dd in v if dd['name'].startswith('iPhone')))")
+          echo "device=$DEVICE" >> "$GITHUB_OUTPUT"
+
+      - name: 跑测试
+        working-directory: app/QGChatCoach
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project QGChatCoach.xcodeproj \
+            -scheme QGChatCoach \
+            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.device }}" \
+            -resultBundlePath TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcbeautify --renderer github-actions
+
+      - name: 汇总失败用例
+        if: failure()
+        working-directory: app/QGChatCoach
+        run: |
+          xcrun xcresulttool get test-results summary \
+            --path TestResults.xcresult --format json > summary.json 2>/dev/null || true
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("summary.json")
+          if p.exists():
+              d = json.loads(p.read_text())
+              print("通过:", d.get("passedTests"), "失败:", d.get("failedTests"))
+              for f in d.get("testFailures", []):
+                  print(f"- {f.get('testName')}: {f.get('failureText')}")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xcresult
+          path: app/QGChatCoach/TestResults.xcresult
+          retention-days: 7

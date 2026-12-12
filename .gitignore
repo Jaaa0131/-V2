@@ -1,0 +1,19 @@
+# 仓库只装「源码 + 知识库 + 提示词」，不装模型、二进制、日志与本机运行产物。
+# 模型与 llama.cpp 预编译 exe 在 local/（各 2-5GB，本机自用）。
+
+local/
+app/QGChatCoach/Frameworks/
+app/QGChatCoach/*.xcodeproj/
+app/QGChatCoach/*.xcworkspace/
+app/QGChatCoach/TestResults.xcresult/
+app/QGChatCoach/DerivedData/
+app/QGChatCoach/build/
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+
+# 本机 ASR 模型（faster-whisper，3GB），仓库不需要
+models/

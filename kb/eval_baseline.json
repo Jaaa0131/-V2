@@ -1,0 +1,1121 @@
+{
+ "n": 50,
+ "intent_accuracy": 0.02,
+ "fallback_rate": 0.94,
+ "speak_rate": 0.88,
+ "direction_agreement": 0.1,
+ "per_intent": {
+  "BOUNDARY_TEST": {
+   "n": 1,
+   "hit": 0,
+   "acc": 0.0
+  },
+  "CHECK_IN": {
+   "n": 4,
+   "hit": 1,
+   "acc": 0.25
+  },
+  "EMOTIONAL": {
+   "n": 6,
+   "hit": 0,
+   "acc": 0.0
+  },
+  "FLIRT": {
+   "n": 7,
+   "hit": 0,
+   "acc": 0.0
+  },
+  "INVITE_HINT": {
+   "n": 1,
+   "hit": 0,
+   "acc": 0.0
+  },
+  "IOI": {
+   "n": 10,
+   "hit": 0,
+   "acc": 0.0
+  },
+  "NEUTRAL_TALK": {
+   "n": 6,
+   "hit": 0,
+   "acc": 0.0
+  },
+  "PHOTO_SEND": {
+   "n": 1,
+   "hit": 0,
+   "acc": 0.0
+  },
+  "PLAN_CONFIRM": {
+   "n": 1,
+   "hit": 0,
+   "acc": 0.0
+  },
+  "REJECT": {
+   "n": 1,
+   "hit": 0,
+   "acc": 0.0
+  },
+  "SHIT_TEST": {
+   "n": 10,
+   "hit": 0,
+   "acc": 0.0
+  },
+  "VAGUE_DEFER": {
+   "n": 2,
+   "hit": 0,
+   "acc": 0.0
+  }
+ },
+ "rows": [
+  {
+   "id": "ev01",
+   "her": "那我叫你啥",
+   "want": "FLIRT",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "push",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "有点，但我还在观察你值不值得我更喜欢一点"
+  },
+  {
+   "id": "ev02",
+   "her": "吃饭不能说话！",
+   "want": "SHIT_TEST",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "你是不是对谁都这样？——我对不熟的人没这么多话"
+  },
+  {
+   "id": "ev03",
+   "her": "你回去相亲吧",
+   "want": "SHIT_TEST",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "你是不是对谁都这样？——我对不熟的人没这么多话"
+  },
+  {
+   "id": "ev04",
+   "her": "是大一点点",
+   "want": "NEUTRAL_TALK",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 0,
+   "line_sample": null
+  },
+  {
+   "id": "ev05",
+   "her": "老公，放过我好吗",
+   "want": "FLIRT",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 7.8,
+   "band": "中高",
+   "stage": "S4",
+   "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "有点，但我还在观察你值不值得我更喜欢一点"
+  },
+  {
+   "id": "ev06",
+   "her": "更怕了怕了",
+   "want": "FLIRT",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "有点，但我还在观察你值不值得我更喜欢一点"
+  },
+  {
+   "id": "ev07",
+   "her": "委屈哭了",
+   "want": "EMOTIONAL",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "push",
+    "push": "hold",
+    "back": "push"
+   },
+   "engine_dir": "push",
+   "dir_agree": true,
+   "lines_n": 2,
+   "line_sample": "这事换我也炸。是哪一句最让你过不去"
+  },
+  {
+   "id": "ev08",
+   "her": "真的对不起",
+   "want": "EMOTIONAL",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "back",
+    "push": "hold",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "这事换我也炸。是哪一句最让你过不去"
+  },
+  {
+   "id": "ev09",
+   "her": "你吃饭了没",
+   "want": "CHECK_IN",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "push",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 3,
+   "line_sample": "刚把手上的活收尾，正想找个人说句话"
+  },
+  {
+   "id": "ev10",
+   "her": "水不是随时备着嘛",
+   "want": "NEUTRAL_TALK",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.7,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 0,
+   "line_sample": null
+  },
+  {
+   "id": "ev11",
+   "her": "不了解也不知道",
+   "want": "VAGUE_DEFER",
+   "got": "TOPIC_DEAD",
+   "intent_ok": false,
+   "fallback": false,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "行，那我不催你，等你哪天闲了说一声"
+  },
+  {
+   "id": "ev12",
+   "her": "给你点个外卖",
+   "want": "IOI",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "push",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 1,
+   "line_sample": "我那点爱好都上不了台面，但有一样能拿出来换你一顿饭"
+  },
+  {
+   "id": "ev13",
+   "her": "好鸡儿尴尬",
+   "want": "EMOTIONAL",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "这事换我也炸。是哪一句最让你过不去"
+  },
+  {
+   "id": "ev14",
+   "her": "小爸，你在干嘛呢",
+   "want": "CHECK_IN",
+   "got": "CHECK_IN",
+   "intent_ok": true,
+   "fallback": false,
+   "score": 6.2,
+   "band": "中高",
+   "stage": "S4",
+   "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "push",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 3,
+   "line_sample": "刚把手上的活收尾，正想找个人说句话"
+  },
+  {
+   "id": "ev15",
+   "her": "这真的是我",
+   "want": "PHOTO_SEND",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "push",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 3,
+   "line_sample": "这张里你眼睛比平时亮，刚运动完？"
+  },
+  {
+   "id": "ev16",
+   "her": "送你花花",
+   "want": "IOI",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 1,
+   "line_sample": "我那点爱好都上不了台面，但有一样能拿出来换你一顿饭"
+  },
+  {
+   "id": "ev17",
+   "her": "我要忠于我自己",
+   "want": "REJECT",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "back",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "行，那你先忙这段，等你这阵过去了我再问你一次"
+  },
+  {
+   "id": "ev18",
+   "her": "人家牛的很",
+   "want": "SHIT_TEST",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "你是不是对谁都这样？——我对不熟的人没这么多话"
+  },
+  {
+   "id": "ev19",
+   "her": "余生多指教",
+   "want": "PLAN_CONFIRM",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 3,
+   "line_sample": "周六下午三点，XX 那家咖啡，坐一小时，我四点还有个会"
+  },
+  {
+   "id": "ev20",
+   "her": "所以啊，减肥",
+   "want": "NEUTRAL_TALK",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 0,
+   "line_sample": null
+  },
+  {
+   "id": "ev21",
+   "her": "为什么？",
+   "want": "IOI",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 6.2,
+   "band": "中高",
+   "stage": "S4",
+   "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "back",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 1,
+   "line_sample": "我那点爱好都上不了台面，但有一样能拿出来换你一顿饭"
+  },
+  {
+   "id": "ev22",
+   "her": "我去找人崂嗑去",
+   "want": "SHIT_TEST",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "你是不是对谁都这样？——我对不熟的人没这么多话"
+  },
+  {
+   "id": "ev23",
+   "her": "我做饭很难吃",
+   "want": "IOI",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 1,
+   "line_sample": "我那点爱好都上不了台面，但有一样能拿出来换你一顿饭"
+  },
+  {
+   "id": "ev24",
+   "her": "也不会哭",
+   "want": "NEUTRAL_TALK",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 0,
+   "line_sample": null
+  },
+  {
+   "id": "ev25",
+   "her": "出差去哪哦",
+   "want": "IOI",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 6.2,
+   "band": "中高",
+   "stage": "S4",
+   "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "push",
+    "back": "push"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 1,
+   "line_sample": "我那点爱好都上不了台面，但有一样能拿出来换你一顿饭"
+  },
+  {
+   "id": "ev26",
+   "her": "真够尴尬",
+   "want": "EMOTIONAL",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "这事换我也炸。是哪一句最让你过不去"
+  },
+  {
+   "id": "ev27",
+   "her": "不是可能.是一定吧",
+   "want": "SHIT_TEST",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "push",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "你是不是对谁都这样？——我对不熟的人没这么多话"
+  },
+  {
+   "id": "ev28",
+   "her": "比心心么",
+   "want": "FLIRT",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "push",
+    "push": "push",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": true,
+   "lines_n": 2,
+   "line_sample": "有点，但我还在观察你值不值得我更喜欢一点"
+  },
+  {
+   "id": "ev29",
+   "her": "我会这么幸运？",
+   "want": "IOI",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 6.2,
+   "band": "中高",
+   "stage": "S4",
+   "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "back",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 1,
+   "line_sample": "我那点爱好都上不了台面，但有一样能拿出来换你一顿饭"
+  },
+  {
+   "id": "ev30",
+   "her": "我想养猫",
+   "want": "IOI",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 1,
+   "line_sample": "我那点爱好都上不了台面，但有一样能拿出来换你一顿饭"
+  },
+  {
+   "id": "ev31",
+   "her": "我的是恐怖小说",
+   "want": "IOI",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 1,
+   "line_sample": "我那点爱好都上不了台面，但有一样能拿出来换你一顿饭"
+  },
+  {
+   "id": "ev32",
+   "her": "今天有客户啊",
+   "want": "NEUTRAL_TALK",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "push",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 0,
+   "line_sample": null
+  },
+  {
+   "id": "ev33",
+   "her": "吃过饭后就开始了",
+   "want": "EMOTIONAL",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "这事换我也炸。是哪一句最让你过不去"
+  },
+  {
+   "id": "ev34",
+   "her": "不好意思",
+   "want": "VAGUE_DEFER",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 2.7,
+   "band": "低",
+   "stage": "S1",
+   "band_action": "降频，只保留低频重启；不推进",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "back"
+   },
+   "engine_dir": "hold",
+   "dir_agree": true,
+   "lines_n": 2,
+   "line_sample": "行，那我不催你，等你哪天闲了说一声"
+  },
+  {
+   "id": "ev35",
+   "her": "在干嘛？",
+   "want": "CHECK_IN",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 6.2,
+   "band": "中高",
+   "stage": "S4",
+   "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "push",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 3,
+   "line_sample": "刚把手上的活收尾，正想找个人说句话"
+  },
+  {
+   "id": "ev36",
+   "her": "白等一个小时",
+   "want": "BOUNDARY_TEST",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "push",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 1,
+   "line_sample": "今天可以等，下次提前说一声，我时间也是排过的"
+  },
+  {
+   "id": "ev37",
+   "her": "你可拉倒吧",
+   "want": "SHIT_TEST",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "push",
+    "push": "push",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": true,
+   "lines_n": 2,
+   "line_sample": "你是不是对谁都这样？——我对不熟的人没这么多话"
+  },
+  {
+   "id": "ev38",
+   "her": "不能让你得逞",
+   "want": "SHIT_TEST",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "back",
+    "push": "hold",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "你是不是对谁都这样？——我对不熟的人没这么多话"
+  },
+  {
+   "id": "ev39",
+   "her": "只能宅家了",
+   "want": "INVITE_HINT",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "push",
+    "push": "push",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": true,
+   "lines_n": 1,
+   "line_sample": "周六下午我带你去个地方，[具体地点]，两点我在[地铁站]等你"
+  },
+  {
+   "id": "ev40",
+   "her": "我是个女汉子",
+   "want": "IOI",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 1,
+   "line_sample": "我那点爱好都上不了台面，但有一样能拿出来换你一顿饭"
+  },
+  {
+   "id": "ev41",
+   "her": "我温柔点",
+   "want": "FLIRT",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "有点，但我还在观察你值不值得我更喜欢一点"
+  },
+  {
+   "id": "ev42",
+   "her": "唱歌给我听",
+   "want": "SHIT_TEST",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "你是不是对谁都这样？——我对不熟的人没这么多话"
+  },
+  {
+   "id": "ev43",
+   "her": "怎么宠呢",
+   "want": "FLIRT",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 6.2,
+   "band": "中高",
+   "stage": "S4",
+   "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "back",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "有点，但我还在观察你值不值得我更喜欢一点"
+  },
+  {
+   "id": "ev44",
+   "her": "现在还有么",
+   "want": "IOI",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 1,
+   "line_sample": "我那点爱好都上不了台面，但有一样能拿出来换你一顿饭"
+  },
+  {
+   "id": "ev45",
+   "her": "你咋这么自私呢",
+   "want": "SHIT_TEST",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 6.2,
+   "band": "中高",
+   "stage": "S4",
+   "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "你是不是对谁都这样？——我对不熟的人没这么多话"
+  },
+  {
+   "id": "ev46",
+   "her": "你还在忙吗",
+   "want": "CHECK_IN",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 6.2,
+   "band": "中高",
+   "stage": "S4",
+   "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 3,
+   "line_sample": "刚把手上的活收尾，正想找个人说句话"
+  },
+  {
+   "id": "ev47",
+   "her": "心脏受不了",
+   "want": "FLIRT",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "有点，但我还在观察你值不值得我更喜欢一点"
+  },
+  {
+   "id": "ev48",
+   "her": "天早去医院",
+   "want": "EMOTIONAL",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "back"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "这事换我也炸。是哪一句最让你过不去"
+  },
+  {
+   "id": "ev49",
+   "her": "哈哈哈哈哈哈哈",
+   "want": "NEUTRAL_TALK",
+   "got": null,
+   "intent_ok": false,
+   "fallback": false,
+   "score": 4.7,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 0,
+   "line_sample": null
+  },
+  {
+   "id": "ev50",
+   "her": "街上随便找个",
+   "want": "SHIT_TEST",
+   "got": "NEUTRAL_TALK",
+   "intent_ok": false,
+   "fallback": true,
+   "score": 4.2,
+   "band": "中",
+   "stage": "S3",
+   "band_action": "只做稳定：价值输出、倾听，不索取",
+   "gold_dirs": {
+    "steady": "hold",
+    "push": "hold",
+    "back": "hold"
+   },
+   "engine_dir": "push",
+   "dir_agree": false,
+   "lines_n": 2,
+   "line_sample": "你是不是对谁都这样？——我对不熟的人没这么多话"
+  }
+ ]
+}

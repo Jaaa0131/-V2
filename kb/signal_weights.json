@@ -1,0 +1,110 @@
+{
+ "version": "1.4",
+ "title": "信号权重表——把 stages.json 的形容词换算成兴趣分",
+ "how_to_use": "兴趣分 = 5 + Σ(命中的 pos 权重) + Σ(命中的 neg 权重)，截断到 0–10。分只用于给用户看趋势与决定退/进，不替代对具体情境的判断。 单信号不构成跳级理由：任何跨阶段动作都要两个以上不同信号共振。",
+ "base": 5,
+ "pos": {
+  "reply_length": 1.0,
+  "reply_speed": 0.8,
+  "ask_back": 1.2,
+  "self_disclose": 1.5,
+  "topic_extend": 1.0,
+  "emoji_emotion": 0.5,
+  "nickname": 0.8,
+  "invite_initiative": 2.0,
+  "care": 1.2,
+  "test_probe": 0.7,
+  "media_share": 1.5,
+  "voice_note": 0.8,
+  "video_or_call": 1.0,
+  "nickname_new": 0.8,
+  "initiates_contact": 1.2,
+  "established_intimacy": 1.0
+ },
+ "neg": {
+  "one_word": -1.2,
+  "slow_fade": -1.5,
+  "no_ask_back": -0.8,
+  "topic_kill": -1.0,
+  "read_no_reply": -1.5,
+  "excuse_stack": -1.8,
+  "cold_formal": -1.5,
+  "third_person": -0.6,
+  "one_word_repeat": -1.0,
+  "chase_probe": -1.5
+ },
+ "overrides": [
+  {
+   "when": "invite_initiative 命中",
+   "effect": "兴趣分 +2；且仅当她同时有 reply_length / self_disclose / media_share 任一命中时，才允许直接进 S6 邀约，否则只到 S5 试探一次（一次低门槛邀约）"
+  },
+  {
+   "when": "chase_probe 命中（催 / 质问：怎么这么久不回、去哪了、还知道回）",
+   "effect": "ask_back 不计分——它形式上是问句，实质是施压；同时 chase_probe 自身按 -1.5 扣。这类回复该退，不该按「她在关心你」升温"
+  },
+  {
+   "when": "excuse_stack + read_no_reply 同时命中",
+   "effect": "兴趣分封顶 3，只给「退」档回复"
+  },
+  {
+   "when": "excuse_stack 命中（单次给了两个以上理由）",
+   "effect": "按 excuse_stack 计一次，不按理由条数累加；两条理由≠两条扣分"
+  },
+  {
+   "when": "self_disclose 命中且 reply_length 命中",
+   "effect": "兴趣分 +0.5 额外加成（双信号共振）"
+  },
+  {
+   "when": "EMO_DEEP 且时间在 23:00–03:00",
+   "effect": "情绪信号权重 ×0.7：接情绪，但不推进关系，第二天早上做轻收尾"
+  },
+  {
+   "when": "她发了照片/自拍（media_share）",
+   "effect": "必须给一个具体细节反应；只回「好看」按 failure_modes FM-CH 对应的泛夸条目预警"
+  },
+  {
+   "when": "深夜（23:00–03:00）且高分只由 EMO_DEEP / 情绪类信号撑着",
+   "effect": "分数段判定整体降一档再取动作：中高按中处理、高按中高处理；夜里不邀约、不定计划，只接情绪，第二天白天再收口"
+  },
+  {
+   "when": "她主动提见面（invite_initiative）但当晚情绪信号同时在场",
+   "effect": "先接情绪、次日落地时间；当场把情绪转成约会会被她第二天后悔"
+  },
+  {
+   "when": "最近 7 天内她明确拒绝过一次（拒绝史）",
+   "effect": "兴趣分封顶 5；这一轮只给「稳」或「退」；不做邀约、不做身体推进、不上任何升级型手法；她之后主动联系不等于窗口重开——先按「她在恢复」处理，连续两次主动且给出替代时间才解除门控"
+  },
+  {
+   "when": "established_intimacy 命中（已有亲密关系）",
+   "effect": "不因回复变短而判降温：按「她在忙/在收」处理，不加「追问、补话题、催约」；短回复只降低投入，不降阶段"
+  }
+ ],
+ "score_bands": [
+  {
+   "min": 8,
+   "label": "高",
+   "action": "可以推进：给具体邀约，或进暧昧话题半步"
+  },
+  {
+   "min": 6,
+   "label": "中高",
+   "action": "维持升温：情绪话题 + 一个小邀约试探"
+  },
+  {
+   "min": 4,
+   "label": "中",
+   "action": "只做稳定：价值输出、倾听，不索取"
+  },
+  {
+   "min": 0,
+   "label": "低",
+   "action": "降频，只保留低频重启；不推进"
+  }
+ ],
+ "stage_decay": {
+  "note": "连续 2 轮无 pos 信号 → 阶段按 stages.json 的 hold 处置；出现 2 个以上 neg → 退一级，不在同级加码。",
+  "stale_hours": {
+   "reply_speed_baseline": "按她的常态间隔×3 视为已读不回"
+  }
+ }
+}

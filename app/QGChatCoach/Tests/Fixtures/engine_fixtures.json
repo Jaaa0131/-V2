@@ -1,0 +1,1702 @@
+{
+ "version": "1.0",
+ "engine": "engine_ref.py",
+ "th": {
+  "long_reply_chars": 12,
+  "extend_reply_chars": 8,
+  "short_reply_chars": 4,
+  "one_word_max": 2,
+  "window_turns": 6,
+  "fade_gap_seconds": 10800,
+  "night_start_hour": 23,
+  "night_end_hour": 3,
+  "max_intents": 2,
+  "max_failures": 3,
+  "failure_bigram_hits": 2,
+  "excuse_cap": 3.0,
+  "invite_bonus": 2.0,
+  "resonance_bonus": 0.5,
+  "night_downgrade": true,
+  "filler_tail_max": 4
+ },
+ "cases": [
+  {
+   "id": "syn-00",
+   "raw": "嗯",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 3.0,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；这局不推进",
+    "stage": "S2",
+    "intents": [
+     "COLD_BRIEF"
+    ],
+    "failures": [],
+    "features": {
+     "one_word": true,
+     "no_ask_back": true
+    },
+    "last_her": "嗯"
+   }
+  },
+  {
+   "id": "syn-01",
+   "raw": "哦",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 3.0,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；这局不推进",
+    "stage": "S2",
+    "intents": [
+     "COLD_BRIEF"
+    ],
+    "failures": [],
+    "features": {
+     "one_word": true,
+     "no_ask_back": true
+    },
+    "last_her": "哦"
+   }
+  },
+  {
+   "id": "syn-02",
+   "raw": "随便",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 3.0,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；这局不推进",
+    "stage": "S2",
+    "intents": [
+     "COLD_BRIEF"
+    ],
+    "failures": [],
+    "features": {
+     "one_word": true,
+     "no_ask_back": true
+    },
+    "last_her": "随便"
+   }
+  },
+  {
+   "id": "syn-03",
+   "raw": "今天不行，我有事",
+   "hour": null,
+   "action": "周末有空出来喝一杯吗",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "先稳住当前档位，不推进",
+    "stage": "S2",
+    "intents": [
+     "REJECT"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "今天不行，我有事"
+   }
+  },
+  {
+   "id": "syn-04",
+   "raw": "改天吧，最近比较忙",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.2,
+    "band": "中",
+    "band_action": "先稳住当前档位，不推进",
+    "stage": "S2",
+    "intents": [
+     "REJECT"
+    ],
+    "failures": [],
+    "features": {
+     "topic_extend": true,
+     "no_ask_back": true
+    },
+    "last_her": "改天吧，最近比较忙"
+   }
+  },
+  {
+   "id": "syn-05",
+   "raw": "我周末没事，你呢",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 10.2,
+    "band": "高",
+    "band_action": "可以推进：给具体邀约，或进暧昧话题半步",
+    "stage": "S6",
+    "intents": [
+     "INVITE_HINT",
+     "IOI"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true,
+     "invite_initiative": true
+    },
+    "last_her": "我周末没事，你呢"
+   }
+  },
+  {
+   "id": "syn-06",
+   "raw": "睡不着",
+   "hour": 1,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；不推进",
+    "stage": "S3",
+    "intents": [
+     "EMO_DEEP"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "睡不着"
+   }
+  },
+  {
+   "id": "syn-07",
+   "raw": "好累啊，不想说话",
+   "hour": 1,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；不推进",
+    "stage": "S3",
+    "intents": [
+     "EMOTIONAL",
+     "EMO_DEEP"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "好累啊，不想说话"
+   }
+  },
+  {
+   "id": "syn-08",
+   "raw": "你是不是对谁都这样",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.9,
+    "band": "中高",
+    "band_action": "分数不低，但她这局是主导方 → 别发起邀约，先把框架立住",
+    "stage": "S3",
+    "intents": [
+     "SHIT_TEST"
+    ],
+    "failures": [
+     "FM-CH-10"
+    ],
+    "features": {
+     "ask_back": true,
+     "test_probe": true
+    },
+    "last_her": "你是不是对谁都这样"
+   }
+  },
+  {
+   "id": "syn-09",
+   "raw": "你身边那么多女生",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.9,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "test_probe": true,
+     "no_ask_back": true
+    },
+    "last_her": "你身边那么多女生"
+   }
+  },
+  {
+   "id": "syn-10",
+   "raw": "[图片]",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.5,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "media_share": true,
+     "one_word": true,
+     "no_ask_back": true
+    },
+    "last_her": "[图片]"
+   }
+  },
+  {
+   "id": "syn-11",
+   "raw": "[语音]",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.3,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "media_share": true,
+     "voice_note": true,
+     "one_word": true,
+     "no_ask_back": true
+    },
+    "last_her": "[语音]"
+   }
+  },
+  {
+   "id": "syn-12",
+   "raw": "早点睡，别熬夜了",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.4,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "care": true,
+     "no_ask_back": true
+    },
+    "last_her": "早点睡，别熬夜了"
+   }
+  },
+  {
+   "id": "syn-13",
+   "raw": "宝宝你在干嘛",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.3,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "CHECK_IN"
+    ],
+    "failures": [
+     "FM-CH-17"
+    ],
+    "features": {
+     "emoji_emotion": true,
+     "nickname": true,
+     "nickname_new": true,
+     "no_ask_back": true
+    },
+    "last_her": "宝宝你在干嘛"
+   }
+  },
+  {
+   "id": "syn-14",
+   "raw": "你今天怎么这么会聊",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "IOI"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true
+    },
+    "last_her": "你今天怎么这么会聊"
+   }
+  },
+  {
+   "id": "syn-15",
+   "raw": "没什么好说",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "分数不低，但她这局是主导方 → 别发起邀约，先把框架立住",
+    "stage": "S2",
+    "intents": [
+     "COLD_BRIEF",
+     "TOPIC_DEAD"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true
+    },
+    "last_her": "没什么好说"
+   }
+  },
+  {
+   "id": "syn-16",
+   "raw": "你这话跟几个女生说过",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "先稳住当前档位，不推进",
+    "stage": "S3",
+    "intents": [
+     "SHIT_TEST"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "你这话跟几个女生说过"
+   }
+  },
+  {
+   "id": "syn-17",
+   "raw": "你今天怎么这么会聊",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "IOI"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true
+    },
+    "last_her": "你今天怎么这么会聊"
+   }
+  },
+  {
+   "id": "syn-18",
+   "raw": "你做什么工作",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "EXPLORE"
+    ],
+    "failures": [
+     "FM-CH-22"
+    ],
+    "features": {
+     "ask_back": true,
+     "basic_info_probe": true
+    },
+    "last_her": "你做什么工作"
+   }
+  },
+  {
+   "id": "syn-19",
+   "raw": "今天被骂了",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "EMOTIONAL"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "今天被骂了"
+   }
+  },
+  {
+   "id": "syn-20",
+   "raw": "你是不是对每个女生都这样",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 7.9,
+    "band": "中高",
+    "band_action": "分数不低，但她这局是主导方 → 别发起邀约，先把框架立住",
+    "stage": "S3",
+    "intents": [
+     "SHIT_TEST",
+     "FLIRT"
+    ],
+    "failures": [
+     "FM-CH-10"
+    ],
+    "features": {
+     "reply_length": true,
+     "ask_back": true,
+     "test_probe": true
+    },
+    "last_her": "你是不是对每个女生都这样"
+   }
+  },
+  {
+   "id": "syn-21",
+   "raw": "你什么时候有空",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S5",
+    "intents": [
+     "INVITE_HINT",
+     "PLAN_CONFIRM"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true
+    },
+    "last_her": "你什么时候有空"
+   }
+  },
+  {
+   "id": "syn-22",
+   "raw": "周末见一面",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 8.2,
+    "band": "高",
+    "band_action": "可以推进：给具体邀约，或进暧昧话题半步",
+    "stage": "S6",
+    "intents": [
+     "INVITE_DIRECT"
+    ],
+    "failures": [],
+    "features": {
+     "invite_initiative": true,
+     "no_ask_back": true
+    },
+    "last_her": "周末见一面"
+   }
+  },
+  {
+   "id": "syn-23",
+   "raw": "我要忠于我自己",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "先稳住当前档位，不推进",
+    "stage": "S2",
+    "intents": [
+     "REJECT"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "我要忠于我自己"
+   }
+  },
+  {
+   "id": "syn-24",
+   "raw": "我今天不去了",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "先稳住当前档位，不推进",
+    "stage": "S2",
+    "intents": [
+     "REJECT",
+     "BOUNDARY_TEST"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "我今天不去了"
+   }
+  },
+  {
+   "id": "syn-25",
+   "raw": "我朋友说",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 3.6,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；不推进",
+    "stage": "S1",
+    "intents": [
+     "IOI",
+     "JEALOUSY"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true,
+     "third_person": true
+    },
+    "last_her": "我朋友说"
+   }
+  },
+  {
+   "id": "syn-26",
+   "raw": "不知道",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "TOPIC_DEAD"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "不知道"
+   }
+  },
+  {
+   "id": "syn-27",
+   "raw": "你是不是学过",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.9,
+    "band": "中高",
+    "band_action": "分数不低，但她这局是主导方 → 别发起邀约，先把框架立住",
+    "stage": "S3",
+    "intents": [
+     "COMPLIMENT_TEST"
+    ],
+    "failures": [
+     "FM-CH-10"
+    ],
+    "features": {
+     "ask_back": true,
+     "test_probe": true
+    },
+    "last_her": "你是不是学过"
+   }
+  },
+  {
+   "id": "syn-28",
+   "raw": "穿这个好看吗",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "PHOTO_SEND"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true
+    },
+    "last_her": "穿这个好看吗"
+   }
+  },
+  {
+   "id": "syn-29",
+   "raw": "怎么不理我",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "CHECK_IN"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true
+    },
+    "last_her": "怎么不理我"
+   }
+  },
+  {
+   "id": "syn-30",
+   "raw": "醒了好几次",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "EMO_DEEP"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "醒了好几次"
+   }
+  },
+  {
+   "id": "syn-31",
+   "raw": "我看看时间",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "PLAN_CONFIRM"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "我看看时间"
+   }
+  },
+  {
+   "id": "syn-32",
+   "raw": "今天怎么样",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "MEET_AFTERMATH"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true
+    },
+    "last_her": "今天怎么样"
+   }
+  },
+  {
+   "id": "syn-33",
+   "raw": "不知道怎么说",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "TOPIC_DEAD",
+     "VAGUE_DEFER"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true
+    },
+    "last_her": "不知道怎么说"
+   }
+  },
+  {
+   "id": "real-case-001-0",
+   "raw": "她: 我们可以开始聊天了",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "我们可以开始聊天了"
+   }
+  },
+  {
+   "id": "real-case-001-11",
+   "raw": "她: 没事\n我: 邮我会不会很危验\n我: 那找会不会很危险\n她: 此话怎讲\n她: 你应该挺忙的吧\n她: 有事就忙有时润再聊\n她: 当时有点忙，总是空很久",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.4,
+    "band": "中高",
+    "band_action": "分数不低，但她这局是主导方 → 别发起邀约，先把框架立住",
+    "stage": "S2",
+    "intents": [
+     "VAGUE_DEFER"
+    ],
+    "failures": [],
+    "features": {
+     "topic_extend": true,
+     "initiates_contact": true,
+     "no_ask_back": true
+    },
+    "last_her": "当时有点忙，总是空很久"
+   }
+  },
+  {
+   "id": "real-case-001-79",
+   "raw": "我: 会受不了\n我: 器大活好还特久的那种\n我: 继续展示自己短期奖品性\n她: 没见过这么夸自己的啊\n我: 前任每次都高湖好多次\n她: 我保持沉默\n她: 你就说你多少个前任吧",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "分数不低，但她这局是主导方 → 别发起邀约，先把框架立住",
+    "stage": "S3",
+    "intents": [
+     "JEALOUSY"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true
+    },
+    "last_her": "你就说你多少个前任吧"
+   }
+  },
+  {
+   "id": "real-case-001-87",
+   "raw": "我: 你呢\n她: 我一个\n我: 过去的都过去了\n她: 对啊\n我: 珍惜现在的我和你\n她: 没错\n她: 以后会好的",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "以后会好的"
+   }
+  },
+  {
+   "id": "real-case-001-166",
+   "raw": "我: 有点不一样吧\n我: 你约的理由，来让对方说\n我: 服自己\n她: 啥不一样\n我: 很真诚\n我: 不像有些女生很作\n她: 合理化理由一致性 还好吧 选赔吧",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.8,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "TOPIC_DEAD"
+    ],
+    "failures": [],
+    "features": {
+     "reply_length": true,
+     "reply_speed": true
+    },
+    "last_her": "合理化理由一致性 还好吧 选赔吧"
+   }
+  },
+  {
+   "id": "real-case-001-228",
+   "raw": "她: 嗯呢\n我: 想我没\n她: 想了\n我: 想我哪里心 想我哪里\n我: 哈哈，想又不来找我\n我: 你就笑吧\n她: 你要请我吃饭吗还行",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 7.4,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S6",
+    "intents": [
+     "INVITE_DIRECT"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true,
+     "initiates_contact": true
+    },
+    "last_her": "你要请我吃饭吗还行"
+   }
+  },
+  {
+   "id": "real-case-001-288",
+   "raw": "她: 我去傲啊\n她: 你确定要吃吗\n我: 你确定要送么\n我: 手里\n她: 我真可以送\n我: 那你到了发信息给我咯\n她: 你在哪儿啊",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 7.4,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S5",
+    "intents": [
+     "INVITE_HINT"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true,
+     "basic_info_probe": true,
+     "initiates_contact": true
+    },
+    "last_her": "你在哪儿啊"
+   }
+  },
+  {
+   "id": "real-case-001-307",
+   "raw": "她: 这个是真的\n我: 做爱呢\n她: 不行\n她: 太疼了\n我: 好咯\n她: 一点也不温柔\n她: 你呢对我的评价",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 8.2,
+    "band": "高",
+    "band_action": "可以推进：给具体邀约，或进暧昧话题半步",
+    "stage": "S5",
+    "intents": [
+     "IOI"
+    ],
+    "failures": [],
+    "features": {
+     "reply_speed": true,
+     "ask_back": true,
+     "initiates_contact": true
+    },
+    "last_her": "你呢对我的评价"
+   }
+  },
+  {
+   "id": "real-case-003-24",
+   "raw": "她: 没事我还被绿过那\n她: 问题不大\n她: 爱过的人不必在意\n她: 人生嘛\n她: 快乐就好\n她: 就这一辈子\n她: 没什么好难过的",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 7.4,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "EMOTIONAL",
+     "TOPIC_DEAD"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true,
+     "initiates_contact": true
+    },
+    "last_her": "没什么好难过的"
+   }
+  },
+  {
+   "id": "real-case-011-17",
+   "raw": "她: 朋友圈\n她: 我瞅瞅多大了\n我: 你要养不\n她: 不让养狗\n我: 放床底下\n我: 你皮肤好白\n她: 忙，没时间照顾他",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "分数不低，但她这局是主导方 → 别发起邀约，先把框架立住",
+    "stage": "S2",
+    "intents": [
+     "REJECT"
+    ],
+    "failures": [],
+    "features": {
+     "reply_speed": true,
+     "initiates_contact": true,
+     "no_ask_back": true
+    },
+    "last_her": "忙，没时间照顾他"
+   }
+  },
+  {
+   "id": "real-case-011-150",
+   "raw": "她: 招商加盟\n她: 招商加盟有点像\n她: 是嘛\n我: 你这是啥表情\n她: 没事没事，下班啦\n我: 早啊\n她: 早啥，都几点了",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 8.2,
+    "band": "高",
+    "band_action": "可以推进：给具体邀约，或进暧昧话题半步",
+    "stage": "S5",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "reply_speed": true,
+     "ask_back": true,
+     "initiates_contact": true
+    },
+    "last_her": "早啥，都几点了"
+   }
+  },
+  {
+   "id": "real-case-011-396",
+   "raw": "她: 腿给地打折\n她: 谁都敢碰\n她: 至于\n我: 我又不是你男朋友\n我: 哪有时间找小姐姐\n她: 腿给打折\n她: 人呢",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "CHECK_IN"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true,
+     "initiates_contact": true,
+     "one_word": true,
+     "topic_kill": true
+    },
+    "last_her": "人呢"
+   }
+  },
+  {
+   "id": "real-case-015-149",
+   "raw": "她: 你坐一边\n她: 我坐一遍\n她: 哈哈哈\n她: 怕接错人\n她: 蓝色衬衣，牛仔裤\n她: 人群中最矮的那个\n她: 怎么自拍",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 7.4,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "PHOTO_SEND"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true,
+     "initiates_contact": true
+    },
+    "last_her": "怎么自拍"
+   }
+  },
+  {
+   "id": "real-case-021-18",
+   "raw": "我: 追逐\n我: （建立吸引） 1.吸引不足， 1.压迫性表白\n我: 失败 2.安全感不足（进入第七\n我: 1.成功， （约会）\n我: 2.试探性邀约 2.失败（吸引或者安全安不\n她: 产生隔阁\n她: 所以其实也挺没意思",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "EMO_DEEP"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "所以其实也挺没意思"
+   }
+  },
+  {
+   "id": "real-case-021-27",
+   "raw": "她: 的人沟通想法\n我: 没办法，欧巴魅力大\n她: 自恋的人\n她: 爱妃?\n她: 都不想\n她: 没那爱好\n她: 你为什么呢?",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 7.4,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "EXPLORE"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true,
+     "initiates_contact": true
+    },
+    "last_her": "你为什么呢?"
+   }
+  },
+  {
+   "id": "pad-0",
+   "raw": "她: 我们可以开始聊天了",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "我们可以开始聊天了"
+   }
+  },
+  {
+   "id": "pad-2",
+   "raw": "她: 我们可以开始聊天了\n我: 在愉偷看你的朋发图\n她: 吓我一跳",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.4,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true,
+     "no_ask_back": true,
+     "topic_kill": true
+    },
+    "last_her": "吓我一跳"
+   }
+  },
+  {
+   "id": "pad-5",
+   "raw": "她: 我们可以开始聊天了\n我: 在愉偷看你的朋发图\n她: 吓我一跳\n我: 咋啦\n我: 进入互动\n她: 没事",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true,
+     "one_word": true,
+     "no_ask_back": true
+    },
+    "last_her": "没事"
+   }
+  },
+  {
+   "id": "pad-8",
+   "raw": "我: 咋啦\n我: 进入互动\n她: 没事\n我: 邮我会不会很危验\n我: 那找会不会很危险\n她: 此话怎讲",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 3.2,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；不推进",
+    "stage": "S1",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true,
+     "topic_kill": true
+    },
+    "last_her": "此话怎讲"
+   }
+  },
+  {
+   "id": "pad-9",
+   "raw": "我: 进入互动\n她: 没事\n我: 邮我会不会很危验\n我: 那找会不会很危险\n她: 此话怎讲\n她: 你应该挺忙的吧",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "你应该挺忙的吧"
+   }
+  },
+  {
+   "id": "pad-10",
+   "raw": "她: 没事\n我: 邮我会不会很危验\n我: 那找会不会很危险\n她: 此话怎讲\n她: 你应该挺忙的吧\n她: 有事就忙有时润再聊",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.4,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true,
+     "no_ask_back": true
+    },
+    "last_her": "有事就忙有时润再聊"
+   }
+  },
+  {
+   "id": "pad-11",
+   "raw": "我: 邮我会不会很危验\n我: 那找会不会很危险\n她: 此话怎讲\n她: 你应该挺忙的吧\n她: 有事就忙有时润再聊\n她: 当时有点忙，总是空很久",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.2,
+    "band": "中",
+    "band_action": "先稳住当前档位，不推进",
+    "stage": "S2",
+    "intents": [
+     "VAGUE_DEFER"
+    ],
+    "failures": [],
+    "features": {
+     "topic_extend": true,
+     "no_ask_back": true
+    },
+    "last_her": "当时有点忙，总是空很久"
+   }
+  },
+  {
+   "id": "pad-12",
+   "raw": "我: 那找会不会很危险\n她: 此话怎讲\n她: 你应该挺忙的吧\n她: 有事就忙有时润再聊\n她: 当时有点忙，总是空很久\n她: 好哺",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 2.0,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；不推进",
+    "stage": "S1",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "one_word": true,
+     "no_ask_back": true,
+     "topic_kill": true
+    },
+    "last_her": "好哺"
+   }
+  },
+  {
+   "id": "pad-16",
+   "raw": "她: 当时有点忙，总是空很久\n她: 好哺\n我: 会就回去了\n我: 回家\n我: 到家了\n她: 你家好远啊",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "reply_speed": true,
+     "initiates_contact": true,
+     "no_ask_back": true
+    },
+    "last_her": "你家好远啊"
+   }
+  },
+  {
+   "id": "pad-17",
+   "raw": "她: 好哺\n我: 会就回去了\n我: 回家\n我: 到家了\n她: 你家好远啊\n她: 开始主动探索我们信息",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "reply_speed": true,
+     "initiates_contact": true,
+     "no_ask_back": true
+    },
+    "last_her": "开始主动探索我们信息"
+   }
+  },
+  {
+   "id": "pad-19",
+   "raw": "我: 回家\n我: 到家了\n她: 你家好远啊\n她: 开始主动探索我们信息\n我: 我住步行街这边\n她: 离我好像挺近的",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.0,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "reply_speed": true,
+     "no_ask_back": true
+    },
+    "last_her": "离我好像挺近的"
+   }
+  },
+  {
+   "id": "pad-21",
+   "raw": "她: 你家好远啊\n她: 开始主动探索我们信息\n我: 我住步行街这边\n她: 离我好像挺近的\n我: 看看你的位置\n她: 铁静苑",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.4,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true,
+     "no_ask_back": true
+    },
+    "last_her": "铁静苑"
+   }
+  },
+  {
+   "id": "pad-24",
+   "raw": "她: 离我好像挺近的\n我: 看看你的位置\n她: 铁静苑\n她: 对方服从了\n我: 1.5公里\n她: 优秀",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true,
+     "one_word": true,
+     "no_ask_back": true
+    },
+    "last_her": "优秀"
+   }
+  },
+  {
+   "id": "pad-25",
+   "raw": "我: 看看你的位置\n她: 铁静苑\n她: 对方服从了\n我: 1.5公里\n她: 优秀\n她: 那上次陌陌是十三公里",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.2,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true
+    },
+    "last_her": "那上次陌陌是十三公里"
+   }
+  },
+  {
+   "id": "pad-28",
+   "raw": "我: 1.5公里\n她: 优秀\n她: 那上次陌陌是十三公里\n我: 这就星异性相限么\n我: 立刻拉升你们之间的关系\n她: 不算吧",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 3.2,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；不推进",
+    "stage": "S1",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true,
+     "topic_kill": true
+    },
+    "last_her": "不算吧"
+   }
+  },
+  {
+   "id": "pad-30",
+   "raw": "她: 那上次陌陌是十三公里\n我: 这就星异性相限么\n我: 立刻拉升你们之间的关系\n她: 不算吧\n她: 到了对方的iod\n她: 巧合",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 3.2,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；不推进",
+    "stage": "S1",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true,
+     "one_word": true,
+     "no_ask_back": true,
+     "topic_kill": true
+    },
+    "last_her": "巧合"
+   }
+  },
+  {
+   "id": "pad-32",
+   "raw": "我: 立刻拉升你们之间的关系\n她: 不算吧\n她: 到了对方的iod\n她: 巧合\n我: 我还以为你喜欢我\n她: 为这么说",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 3.2,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；不推进",
+    "stage": "S1",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true,
+     "topic_kill": true
+    },
+    "last_her": "为这么说"
+   }
+  },
+  {
+   "id": "pad-35",
+   "raw": "她: 巧合\n我: 我还以为你喜欢我\n她: 为这么说\n她: 对方其实试图想压迫我们\n我: 男生感负好像都不准\n她: 你每天都这么晚通觉吗",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 7.4,
+    "band": "中高",
+    "band_action": "维持升温：情绪话题 + 一个小邀约试探",
+    "stage": "S4",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true,
+     "initiates_contact": true
+    },
+    "last_her": "你每天都这么晚通觉吗"
+   }
+  },
+  {
+   "id": "pad-36",
+   "raw": "我: 我还以为你喜欢我\n她: 为这么说\n她: 对方其实试图想压迫我们\n我: 男生感负好像都不准\n她: 你每天都这么晚通觉吗\n她: 司，事情比较多",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.0,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {},
+    "last_her": "司，事情比较多"
+   }
+  },
+  {
+   "id": "pad-37",
+   "raw": "她: 为这么说\n她: 对方其实试图想压迫我们\n我: 男生感负好像都不准\n她: 你每天都这么晚通觉吗\n她: 司，事情比较多\n她: 挂喝",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 4.0,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true,
+     "one_word": true,
+     "topic_kill": true
+    },
+    "last_her": "挂喝"
+   }
+  },
+  {
+   "id": "pad-38",
+   "raw": "她: 对方其实试图想压迫我们\n我: 男生感负好像都不准\n她: 你每天都这么晚通觉吗\n她: 司，事情比较多\n她: 挂喝\n她: 个人",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 3.0,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；不推进",
+    "stage": "S1",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true,
+     "one_word": true,
+     "topic_kill": true,
+     "one_word_repeat": true
+    },
+    "last_her": "个人"
+   }
+  },
+  {
+   "id": "pad-39",
+   "raw": "我: 男生感负好像都不准\n她: 你每天都这么晚通觉吗\n她: 司，事情比较多\n她: 挂喝\n她: 个人\n她: 干味要别人都说出来",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 8.4,
+    "band": "高",
+    "band_action": "可以推进：给具体邀约，或进暧昧话题半步",
+    "stage": "S6",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [
+     "FM-M3-19"
+    ],
+    "features": {
+     "invite_initiative": true,
+     "third_person": true
+    },
+    "last_her": "干味要别人都说出来"
+   }
+  },
+  {
+   "id": "pad-42",
+   "raw": "她: 挂喝\n她: 个人\n她: 干味要别人都说出来\n我: 我嘉欢你，弯我的样子\n我: 给她ioi作为奖励，同时建\n她: 完了给人走了",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.4,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true,
+     "no_ask_back": true
+    },
+    "last_her": "完了给人走了"
+   }
+  },
+  {
+   "id": "pad-45",
+   "raw": "我: 我嘉欢你，弯我的样子\n我: 给她ioi作为奖励，同时建\n她: 完了给人走了\n我: 赶紧拉一下\n我: 给她个台阶，让她下\n她: 你多高",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 3.2,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；不推进",
+    "stage": "S1",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "no_ask_back": true,
+     "topic_kill": true
+    },
+    "last_her": "你多高"
+   }
+  },
+  {
+   "id": "pad-47",
+   "raw": "她: 完了给人走了\n我: 赶紧拉一下\n我: 给她个台阶，让她下\n她: 你多高\n我: 你呢 不能先说\n她: 你先说",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.4,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true,
+     "no_ask_back": true
+    },
+    "last_her": "你先说"
+   }
+  },
+  {
+   "id": "pad-50",
+   "raw": "她: 你多高\n我: 你呢 不能先说\n她: 你先说\n我: 爱说不说\n我: 有了前面的吸引基础\n她: 扣分",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 3.2,
+    "band": "低",
+    "band_action": "降频，只保留低频重启；不推进",
+    "stage": "S1",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true,
+     "one_word": true,
+     "no_ask_back": true,
+     "topic_kill": true
+    },
+    "last_her": "扣分"
+   }
+  },
+  {
+   "id": "pad-52",
+   "raw": "她: 你先说\n我: 爱说不说\n我: 有了前面的吸引基础\n她: 扣分\n我: 温至前气不做作\n她: 是是足",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.4,
+    "band": "中",
+    "band_action": "只做稳定：价值输出、倾听，不索取",
+    "stage": "S3",
+    "intents": [
+     "NEUTRAL_TALK"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true,
+     "no_ask_back": true
+    },
+    "last_her": "是是足"
+   }
+  },
+  {
+   "id": "pad-172",
+   "raw": "她: 我也不知道为什么\n她: 以前我还不会很直\n我: 这样套好的，至少酒悦\n我: 你单身多久了呀\n她: 的感受\n她: 在可能变得自私了吧",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "分数不低，但她这局是主导方 → 别发起邀约，先把框架立住",
+    "stage": "S3",
+    "intents": [
+     "SHIT_TEST"
+    ],
+    "failures": [],
+    "features": {
+     "initiates_contact": true
+    },
+    "last_her": "在可能变得自私了吧"
+   }
+  },
+  {
+   "id": "pad-222",
+   "raw": "我: 改天实战\n我: 还在公司\n我: 估计得十一点\n她: 差不多\n我: 洗澡了\n她: 嗯呢",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 5.0,
+    "band": "中",
+    "band_action": "先稳住当前档位，不推进",
+    "stage": "S2",
+    "intents": [
+     "COLD_BRIEF"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true,
+     "one_word": true
+    },
+    "last_her": "嗯呢"
+   }
+  },
+  {
+   "id": "pad-253",
+   "raw": "她: 不行啊\n她: 晚上想我的是你吧\n我: 被你看穿了\n她: 还男人\n我: 我现在回家\n她: 嗯哪",
+   "hour": null,
+   "action": "",
+   "expect": {
+    "score_raw": 6.2,
+    "band": "中高",
+    "band_action": "分数不低，但她这局是主导方 → 别发起邀约，先把框架立住",
+    "stage": "S2",
+    "intents": [
+     "COLD_BRIEF"
+    ],
+    "failures": [],
+    "features": {
+     "ask_back": true,
+     "initiates_contact": true,
+     "one_word": true
+    },
+    "last_her": "嗯哪"
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+UN-02a HIT len=35
+UN-01a HIT len=45
+UN-01b HIT len=28
+UN-07a MISS len=39
+  CTX2: > 全库唯一一集讲**心锚（anchoring）**，也是唯一一集技术可以完整搬进正常关系里用的课。反面同样清楚：他举的"最佳示范"是电影《消失的她》——男主利用女主父母车祸身亡的创伤制造依赖，然后说"很多技巧都可以用"。
+UN-07b HIT len=39
+UN-07c HIT len=23
+UN-07d HIT len=24
+UN-10a HIT len=14
+UN-10b HIT len=10
+UN-29a HIT len=18
+UN-29b MISS len=19
+  CTX: > 你进入我的世界,你就得按照我的规矩来

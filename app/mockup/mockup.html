@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回话 · iOS 界面示例</title>
+<style>
+  :root{
+    --bg:#07080a; --card:#12151a; --card2:#171b21; --line:#232830;
+    --tx:#e8ecf2; --tx2:#9aa4b2; --tx3:#66707e;
+    --acc:#6ee7b7; --acc2:#7c9cff; --warn:#ffb86b; --bad:#ff7a7a;
+    --r:22px;
+  }
+  *{box-sizing:border-box; -webkit-font-smoothing:antialiased}
+  body{
+    margin:0; background:#000; color:var(--tx);
+    font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    display:flex; gap:36px; padding:36px; width:max-content;
+  }
+  .phone{
+    width:402px; height:874px; border-radius:44px; overflow:hidden; position:relative;
+    background:linear-gradient(180deg,#0a0c10 0%, #07080a 100%);
+    border:1px solid #1c2027; box-shadow:0 30px 80px rgba(0,0,0,.7);
+    display:flex; flex-direction:column;
+  }
+  .status{
+    height:52px; display:flex; align-items:center; justify-content:space-between;
+    padding:0 26px; font-size:13px; color:var(--tx2); letter-spacing:.3px; flex:none;
+  }
+  .status b{color:var(--tx); font-weight:600}
+  .island{position:absolute; top:12px; left:50%; transform:translateX(-50%);
+    width:104px; height:28px; border-radius:16px; background:#000; border:1px solid #171a1f}
+  .nav{
+    flex:none; padding:4px 22px 14px; display:flex; align-items:flex-end; justify-content:space-between;
+  }
+  .nav h1{margin:0; font-size:26px; font-weight:650; letter-spacing:.2px}
+  .nav .sub{font-size:12.5px; color:var(--tx3); margin-top:5px}
+  .icon{width:34px;height:34px;border-radius:12px;background:var(--card2);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:15px;color:var(--tx2)}
+  .body{flex:1; overflow:hidden; padding:0 18px}
+  .tabbar{
+    flex:none; height:76px; border-top:1px solid var(--line); background:#0b0d11cc;
+    display:flex; justify-content:space-around; align-items:flex-start; padding-top:11px;
+  }
+  .tab{font-size:10.5px; color:var(--tx3); display:flex; flex-direction:column; align-items:center; gap:5px}
+  .tab.on{color:var(--acc)}
+  .tab i{font-size:17px; font-style:normal}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px}
+  .row{display:flex; align-items:center; gap:12px}
+  .grow{flex:1; min-width:0}
+  .name{font-size:15.5px; font-weight:600}
+  .meta{font-size:12px; color:var(--tx3); margin-top:4px}
+  .avatar{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;
+    font-size:16px;font-weight:600;color:#0b0d10;flex:none}
+  .a1{background:linear-gradient(140deg,#6ee7b7,#3fb894)}
+  .a2{background:linear-gradient(140deg,#7c9cff,#5a7be0)}
+  .a3{background:linear-gradient(140deg,#ffb86b,#e08f45)}
+  .a4{background:linear-gradient(140deg,#ff8fb1,#e0688c)}
+  .pill{font-size:11px; padding:4px 9px; border-radius:9px; border:1px solid var(--line);
+    color:var(--tx2); background:#0f1216; white-space:nowrap}
+  .pill.hot{color:var(--acc); border-color:#26523f; background:#0d2019}
+  .pill.cold{color:var(--warn); border-color:#4a3a22; background:#1d1710}
+  .pill.blue{color:var(--acc2); border-color:#2a3357; background:#101526}
+  .btn{
+    height:52px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+    font-size:15.5px; font-weight:600; gap:8px;
+  }
+  .btn.pri{background:linear-gradient(135deg,#6ee7b7,#4ecfa0); color:#08211a}
+  .btn.gho{background:var(--card2); border:1px solid var(--line); color:var(--tx)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px}
+  .kpi{background:var(--card2); border:1px solid var(--line); border-radius:16px; padding:11px 12px}
+  .kpi .n{font-size:19px; font-weight:650; letter-spacing:.3px}
+  .kpi .l{font-size:11px; color:var(--tx3); margin-top:3px}
+  .sect{font-size:12px; color:var(--tx3); letter-spacing:.6px; margin:18px 4px 9px; text-transform:uppercase}
+  /* chat */
+  .chat{display:flex; flex-direction:column; gap:9px; margin-top:8px}
+  .bub{max-width:78%; padding:9px 13px; border-radius:18px; font-size:14px; line-height:1.45}
+  .her{align-self:flex-start; background:var(--card2); border:1px solid var(--line); border-bottom-left-radius:6px}
+  .me{align-self:flex-end; background:#1d3a31; border:1px solid #26523f; border-bottom-right-radius:6px}
+  .time{align-self:center; font-size:11px; color:var(--tx3); margin:2px 0}
+  .composer{
+    flex:none; margin:0 18px 10px; background:var(--card2); border:1px solid var(--line);
+    border-radius:18px; padding:11px 13px; display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--tx3)
+  }
+  .tagbar{display:flex; gap:8px; margin:10px 2px 0; overflow:hidden}
+  /* result */
+  .score{display:flex; align-items:center; gap:16px}
+  .ring{width:96px; height:96px; position:relative; flex:none}
+  .ring .v{position:absolute; inset:0; display:grid; place-items:center; text-align:center}
+  .ring .v b{font-size:24px; letter-spacing:.5px}
+  .ring .v span{display:block; font-size:10px; color:var(--tx3); margin-top:-2px}
+  .stage{display:flex; align-items:center; gap:7px; font-size:12px; color:var(--tx2)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--tx3)}
+  .dot.on{background:var(--acc)}
+  .opt{border:1px solid var(--line); background:var(--card2); border-radius:16px; padding:12px 13px}
+  .opt.sel{border-color:#26523f; background:#0d2019}
+  .opt .h{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--tx3); margin-bottom:7px}
+  .opt .t{font-size:14.5px; line-height:1.5}
+  .opt .why{font-size:11.5px; color:var(--tx3); margin-top:7px; line-height:1.45}
+  .play{border:1px solid #3a3320; background:#1b160d; border-radius:18px; padding:13px 14px}
+  .play .hh{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--warn); margin-bottom:8px}
+  .play ol{margin:0; padding-left:18px; font-size:13px; line-height:1.72; color:#e6dcc8}
+  .play .q{color:#ffe6b0}
+  /* timeline */
+  .tl{position:relative; padding-left:22px; margin-top:6px}
+  .tl:before{content:""; position:absolute; left:6px; top:6px; bottom:10px; width:1px; background:var(--line)}
+  .ev{position:relative; margin-bottom:16px}
+  .ev:before{content:""; position:absolute; left:-20px; top:5px; width:9px; height:9px; border-radius:50%;
+    background:#0b0d11; border:2px solid var(--acc)}
+  .ev.cool:before{border-color:var(--warn)}
+  .ev .d{font-size:11.5px; color:var(--tx3); margin-bottom:4px}
+  .ev .x{font-size:13.5px; line-height:1.55}
+  /* library */
+  .search{background:var(--card2); border:1px solid var(--line); border-radius:14px;
+    padding:11px 13px; font-size:13.5px; color:var(--tx3); display:flex; gap:9px; align-items:center}
+  .item{display:flex; align-items:center; gap:12px; padding:13px 2px; border-bottom:1px solid #171b21}
+  .item:last-child{border-bottom:0}
+  .item .t{font-size:14px; line-height:1.4}
+  .item .s{font-size:11.5px; color:var(--tx3); margin-top:3px}
+  .foot{font-size:10.5px; color:#3f4854; text-align:center; padding:8px 0 14px}
+  .badge{font-size:10px; color:#08211a; background:var(--acc); border-radius:6px; padding:2px 6px; font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- ── 1 首页 ───────────────────────────────────────── -->
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span><b>5G</b>　100%</span></div>
+  <div class="nav">
+    <div><h1>回话</h1><div class="sub">本地模型 · 离线可用 · 不联网也能跑</div></div>
+    <div class="icon">⚙</div>
+  </div>
+  <div class="body">
+    <div class="card" style="padding:14px">
+      <div class="row">
+        <div class="grow">
+          <div style="font-size:12px;color:var(--tx3)">今天要接的话</div>
+          <div style="font-size:15px;font-weight:600;margin-top:4px">小雨 · 她刚回你「最近有点忙」</div>
+        </div>
+        <div class="pill hot">S3 · 7.2</div>
+      </div>
+      <div class="row" style="margin-top:13px; gap:9px">
+        <div class="btn pri grow" style="height:44px;font-size:14px">贴一条聊天</div>
+        <div class="icon" style="width:44px;height:44px;border-radius:14px">🎙</div>
+        <div class="icon" style="width:44px;height:44px;border-radius:14px">🖼</div>
+      </div>
+    </div>
+
+    <div class="sect">她的档案 · 4 个</div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <div class="card" style="padding:13px 14px">
+        <div class="row">
+          <div class="avatar a1">雨</div>
+          <div class="grow"><div class="name">小雨</div><div class="meta">最后一句 12 分钟前 · 已聊 6 天</div></div>
+          <div class="pill hot">S3 · 7.2</div>
+        </div>
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div class="row">
+          <div class="avatar a2">岚</div>
+          <div class="grow"><div class="name">阿岚</div><div class="meta">昨天 23:40 · 已聊 2 天</div></div>
+          <div class="pill blue">S1 · 5.4</div>
+        </div>
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div class="row">
+          <div class="avatar a3">乔</div>
+          <div class="grow"><div class="name">乔乔</div><div class="meta">3 天前 · 已聊 11 天</div></div>
+          <div class="pill cold">S2 · 4.1 ↓</div>
+        </div>
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div class="row">
+          <div class="avatar a4">R</div>
+          <div class="grow"><div class="name">Rita</div><div class="meta">已见面 2 次 · 阶段 S5</div></div>
+          <div class="pill hot">S5 · 8.6</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sect">本周</div>
+    <div class="grid3">
+      <div class="kpi"><div class="n">11</div><div class="l">次分析</div></div>
+      <div class="kpi"><div class="n">3</div><div class="l">约出来</div></div>
+      <div class="kpi"><div class="n">2</div><div class="l">降级提醒</div></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab on"><i>◉</i>回话</div>
+    <div class="tab"><i>◷</i>复盘</div>
+    <div class="tab"><i>▤</i>知识库</div>
+    <div class="tab"><i>☰</i>设置</div>
+  </div>
+</div>
+
+<!-- ── 2 输入 ───────────────────────────────────────── -->
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span><b>5G</b>　100%</span></div>
+  <div class="nav">
+    <div><h1 style="font-size:20px">小雨</h1><div class="sub">粘贴她的消息，或直接说话</div></div>
+    <div class="pill blue">纯离线</div>
+  </div>
+  <div class="body">
+    <div class="chat">
+      <div class="time">昨天 22:06</div>
+      <div class="bub her">今天加班到现在，脑子都木了</div>
+      <div class="bub me">那今晚别动脑子了，说点不用想的</div>
+      <div class="bub her">比如什么哈哈</div>
+      <div class="time">今天 21:12</div>
+      <div class="bub me">周末那个市集还去吗，我看人不多</div>
+      <div class="bub her">最近有点忙，可能去不了 😔</div>
+      <div class="bub her">而且我最近状态也不太好</div>
+      <div class="bub me">听着像硬撑了好几天了</div>
+      <div class="bub her">有点吧</div>
+      <div class="bub her">你倒是挺会说话的</div>
+    </div>
+    <div class="card" style="margin-top:14px;padding:12px 14px;border-color:#2a3357;background:#101526">
+      <div class="row">
+        <div class="grow">
+          <div style="font-size:12px;color:var(--acc2)">从截图识别 · 14 条消息</div>
+          <div style="font-size:11.5px;color:var(--tx3);margin-top:4px">左右已分好，她的 9 条 / 你的 5 条</div>
+        </div>
+        <div class="pill blue">已核对</div>
+      </div>
+    </div>
+    <div class="tagbar">
+      <div class="pill">识别到：她在给理由，不是拒绝</div>
+    </div>
+  </div>
+  <div class="composer">
+    <span style="font-size:15px">⌨</span>
+    <span class="grow">说说你想怎么回…</span>
+    <span style="color:var(--acc);font-weight:600">分析</span>
+  </div>
+  <div class="tabbar" style="height:64px;padding-top:8px">
+    <div class="tab on"><i>◉</i>回话</div>
+    <div class="tab"><i>◷</i>复盘</div>
+    <div class="tab"><i>▤</i>知识库</div>
+    <div class="tab"><i>☰</i>设置</div>
+  </div>
+</div>
+
+<!-- ── 3 结果 ───────────────────────────────────────── -->
+<div class="phone" id="p3">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span><b>5G</b>　100%</span></div>
+  <div class="nav">
+    <div><h1 style="font-size:20px">她这条「最近有点忙」</h1><div class="sub">先诊断，再给三条</div></div>
+    <div class="pill hot">S3</div>
+  </div>
+  <div class="body">
+    <div class="card">
+      <div class="score">
+        <div class="ring">
+          <svg width="96" height="96" viewBox="0 0 96 96">
+            <circle cx="48" cy="48" r="40" fill="none" stroke="#1d2229" stroke-width="8"/>
+            <circle cx="48" cy="48" r="40" fill="none" stroke="#6ee7b7" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="178 251" transform="rotate(-90 48 48)"/>
+          </svg>
+          <div class="v"><b>7.2</b><span>兴趣分</span></div>
+        </div>
+        <div class="grow">
+          <div style="font-size:13.5px;line-height:1.5">她在给<b>理由</b>，不是关门。忙是真的，状态不好也是真的，但两条一起给＝怕你追。</div>
+          <div class="stage" style="margin-top:9px">
+            <span class="dot on"></span><span class="dot on"></span><span class="dot on"></span>
+            <span class="dot"></span><span class="dot"></span>
+            <span style="margin-left:5px">S3 舒适感</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sect">三条回复</div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <div class="opt sel">
+        <div class="h"><span class="badge">推荐</span>稳 · 接情绪，不追邀约</div>
+        <div class="t">那这周先别硬撑，市集又不会跑。你状态好点再说，我带你去吃那家你会喜欢的。</div>
+        <div class="why">字数对齐；给时间不给压力；留一个具体的下一次。</div>
+      </div>
+      <div class="opt">
+        <div class="h">进 · 把邀约换成低成本动作</div>
+        <div class="t">忙就先忙。不过周末你要是想透口气，出来走二十分钟也行，不耽误事。</div>
+        <div class="why">把见面成本压到最低；她还推就是真没窗口。</div>
+      </div>
+      <div class="opt">
+        <div class="h">退 · 只回一句，等她来找</div>
+        <div class="t">行，那你先忙。</div>
+        <div class="why">还想留这条线时用；她在意会自己补一句。</div>
+      </div>
+    </div>
+
+    <div class="sect">这一局可用的打法</div>
+    <div class="play">
+      <div class="hh">◈ UN-08 情绪低点｜第 2 步<span class="badge" style="background:#ffb86b">注意</span></div>
+      <ol>
+        <li>今晚只接情绪，不聊关系。</li>
+        <li>原话：「听着像硬撑了好几天了，说说哪天最崩。」<span class="q">（只让她说，你别给方案）</span></li>
+        <li>她只回一个字就停，改明天中午一句关心。</li>
+      </ol>
+      <div style="font-size:11px;color:#a08b62;margin-top:8px;line-height:1.5">低投入：她回「没事」就收。｜被点破：直接认「我在套你话」。</div>
+    </div>
+
+    <div class="card" style="margin-top:10px;padding:11px 14px;border-color:#3a2626;background:#1b1010">
+      <div style="font-size:12.5px;line-height:1.6;color:#ffb0b0">✕ 别追问「忙什么」　✕ 别连发两条　✕ 别现在提时间</div>
+    </div>
+    <div class="foot">由本地模型生成 · 未上传任何内容</div>
+  </div>
+  <div class="tabbar" style="height:64px;padding-top:8px">
+    <div class="tab on"><i>◉</i>回话</div>
+    <div class="tab"><i>◷</i>复盘</div>
+    <div class="tab"><i>▤</i>知识库</div>
+    <div class="tab"><i>☰</i>设置</div>
+  </div>
+</div>
+
+<!-- ── 4 复盘 ───────────────────────────────────────── -->
+<div class="phone" id="p4">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span><b>5G</b>　100%</span></div>
+  <div class="nav">
+    <div><h1 style="font-size:20px">小雨 · 复盘</h1><div class="sub">六天 · 47 轮 · 一次未见面</div></div>
+    <div class="icon">↗</div>
+  </div>
+  <div class="body">
+    <div class="grid3" style="margin-bottom:6px">
+      <div class="kpi"><div class="n" style="color:var(--warn)">↓</div><div class="l">她的字数在塌</div></div>
+      <div class="kpi"><div class="n">10.4h</div><div class="l">平均间隔</div></div>
+      <div class="kpi"><div class="n">2</div><div class="l">她主动次数</div></div>
+    </div>
+
+    <div class="sect">时间线</div>
+    <div class="tl">
+      <div class="ev">
+        <div class="d">第 1 天 · 21:40</div>
+        <div class="x">加微信聊到 23:10，她主动问「你是做什么的」。</div>
+      </div>
+      <div class="ev">
+        <div class="d">第 3 天 · 22:30</div>
+        <div class="x">深聊到凌晨，她讲了上一段关系。当晚句子平均 24 字。</div>
+      </div>
+      <div class="ev cool">
+        <div class="d">第 5 天 · 19:02</div>
+        <div class="x">你提见面，她回「看情况」。此后句子掉到 9 字，间隔拉到 3 小时。</div>
+      </div>
+      <div class="ev cool">
+        <div class="d">今天 · 21:12</div>
+        <div class="x">两条理由一起给，通常不是忙，是不想被追。</div>
+      </div>
+    </div>
+
+    <div class="sect">转折判据（对照 kb）</div>
+    <div class="card" style="padding:13px 14px">
+      <div style="font-size:13px;line-height:1.8">
+        <div>▪ 字数塌：24 字 → 9 字（阈值 50%，已跌破）</div>
+        <div>▪ 间隔拉长：12 分钟 → 3 小时（阈值 2 小时）</div>
+        <div>▪ 主动性反转：前三天她主动 5 次，后三天 0 次</div>
+        <div style="color:var(--acc)">→ 她还在，但窗口正在关；现在追＝加速关闭。</div>
+      </div>
+    </div>
+
+    <div class="sect">下一步</div>
+    <div class="card" style="padding:13px 14px">
+      <div style="font-size:13px;line-height:1.7">1. 48 小时内不再提见面。<br>2. 明天只发一条不等回复的：她提过那家店开门了。<br>3. 她若接两句再约；只回表情就降 S2 重养。</div>
+    </div>
+    <div class="foot">复盘不评价对错，只标转折点</div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><i>◉</i>回话</div>
+    <div class="tab on"><i>◷</i>复盘</div>
+    <div class="tab"><i>▤</i>知识库</div>
+    <div class="tab"><i>☰</i>设置</div>
+  </div>
+</div>
+
+<!-- ── 5 知识库 ─────────────────────────────────────── -->
+<div class="phone">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span><b>5G</b>　100%</span></div>
+  <div class="nav">
+    <div><h1>知识库</h1><div class="sub">100.7 小时课程 · 全部在手机里</div></div>
+    <div class="pill">36 手法</div>
+  </div>
+  <div class="body">
+    <div class="search"><span>⌕</span><span>她说不方便出来 / 她开始变慢 / 表白…</span></div>
+
+    <div class="sect">四层资料</div>
+    <div class="grid2">
+      <div class="kpi"><div class="n">1663</div><div class="l">判断链（她 X→他 Y）</div></div>
+      <div class="kpi"><div class="n">29</div><div class="l">真实对话 · 9389 轮</div></div>
+      <div class="kpi"><div class="n">36</div><div class="l">高阶手法（全步骤）</div></div>
+      <div class="kpi"><div class="n">312</div><div class="l">自测题</div></div>
+    </div>
+
+    <div class="sect">最近搜过</div>
+    <div class="card" style="padding:6px 14px">
+      <div class="item">
+        <div class="grow"><div class="t">她给两条理由＝不想被追</div><div class="s">判断链 · 命中 4 条 · 最高 11.2</div></div>
+        <div class="pill">S3</div>
+      </div>
+      <div class="item">
+        <div class="grow"><div class="t">UN-19 家里的台阶</div><div class="s">手法 · 第 2 步原话已给</div></div>
+        <div class="pill cold">慎用</div>
+      </div>
+      <div class="item">
+        <div class="grow"><div class="t">「我最近状态不好」怎么接</div><div class="s">真实案例 · case-011 · 14.6</div></div>
+        <div class="pill hot">高</div>
+      </div>
+    </div>
+
+    <div class="sect">学习</div>
+    <div class="card" style="padding:13px 14px">
+      <div class="row">
+        <div class="grow"><div class="t" style="font-size:14px">今日 10 题 · 手法运用</div>
+          <div class="s" style="font-size:11.5px;color:var(--tx3);margin-top:4px">昨天 8/10，错的两题在「她的反应」</div></div>
+        <div class="pill blue">继续</div>
+      </div>
+    </div>
+    <div class="foot">v1.0 · 模型 Qwen3-1.7B · 全部离线</div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><i>◉</i>回话</div>
+    <div class="tab"><i>◷</i>复盘</div>
+    <div class="tab on"><i>▤</i>知识库</div>
+    <div class="tab"><i>☰</i>设置</div>
+  </div>
+</div>
+
+<style>
+/* 屏幕 3 / 4 密度微调：保证 874px 内不裁切 */
+#p3 .body{padding:0 16px}
+#p3 .sect{margin:12px 4px 7px}
+#p3 .ring{width:82px;height:82px}
+#p3 .ring svg{width:82px;height:82px}
+#p3 .ring .v b{font-size:22px}
+#p3 .score{gap:13px}
+#p3 .opt{padding:10px 12px}
+#p3 .opt .t{font-size:13.5px;line-height:1.45}
+#p3 .opt .why{margin-top:5px;font-size:10.5px;line-height:1.4}
+#p3 .opt .h{margin-bottom:5px;font-size:11.5px}
+#p3 .play{padding:11px 13px}
+#p3 .play ol{font-size:12.5px;line-height:1.6}
+#p3 .card{padding:12px}
+#p4 .body{padding:0 16px}
+#p4 .sect{margin:13px 4px 7px}
+#p3 .foot, #p4 .foot{display:none}
+#p3 .opt .t{font-size:13px;line-height:1.4}
+#p3 .play ol{font-size:12px;line-height:1.55}
+#p3 .card{margin-top:9px}
+</style>
+
+<script>
+/* 单屏导出：mockup.html?only=3 只显示第 3 屏，供逐屏截图 */
+(function () {
+  var m = /[?&]only=(\d+)/.exec(location.search);
+  if (!m) return;
+  var n = parseInt(m[1], 10);
+  var phones = document.querySelectorAll('.phone');
+  phones.forEach(function (p, i) { if (i + 1 !== n) p.parentNode.removeChild(p); });
+  var s = document.querySelector('.sheet');
+  if (s) { s.style.gap = '0'; s.style.padding = '0'; s.style.width = '402px'; }
+})();
+</script>
+</body>
+</html>

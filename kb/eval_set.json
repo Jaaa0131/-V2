@@ -1,0 +1,2137 @@
+{
+ "version": 1,
+ "title": "生成质量评测集：50 组真实她的话 + 三档标准回复",
+ "purpose": "衡量 App 本地模型生成的回复与人工标准的距离。steady 那档多数直接取该段真实对话里他当时的原话（实战验证过），push/pull_back 两档按课程方法人工编写。",
+ "scoring": {
+  "method": "六项可数特征对拍，不做语义相似度",
+  "features": [
+   "len_band：长度档（短≤10 / 中11-25 / 长>25）",
+   "has_question：是否以问句收尾或含一个提问",
+   "self_justify：是否在解释自己、证明自己、辩解",
+   "direction：推进 / 持平 / 后退",
+   "gives_value：给价值还是索取信息",
+   "ends_clean：是否收得干净（不追加、不留悬念）"
+  ],
+  "score": "六项中吻合的标准档位数 / 6"
+ },
+ "items": [
+  {
+   "id": "ev01",
+   "case": "case-017",
+   "her": "那我叫你啥",
+   "intent": "FLIRT",
+   "steady": "老公啊",
+   "push": "叫哥哥，叫对了有奖励",
+   "pull_back": "随便叫，叫顺口就行",
+   "note": "她主动问称呼=升级窗口，回答要直接给答案并顺手推一级",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "可以啊"
+    },
+    {
+     "side": "her",
+     "text": "你叫啥"
+    },
+    {
+     "side": "me",
+     "text": "楚晨宇"
+    },
+    {
+     "side": "me",
+     "text": "别人都叫我楚王"
+    },
+    {
+     "side": "her",
+     "text": "那我叫你啥"
+    },
+    {
+     "side": "me",
+     "text": "老公啊"
+    },
+    {
+     "side": "mid",
+     "text": "不过我比较喜欢你叫我爸爸"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "EXPLORE",
+   "label_note": "互报姓名后她问「那我叫你啥」= 称呼升级窗口，不是了解你"
+  },
+  {
+   "id": "ev02",
+   "case": "case-011",
+   "her": "吃饭不能说话！",
+   "intent": "SHIT_TEST",
+   "steady": "你想死我啊",
+   "push": "那你喂我",
+   "pull_back": "行，吃完再说",
+   "note": "她在管你=框架测试，不能顺从也不能翻脸",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "我告诉你"
+    },
+    {
+     "side": "mid",
+     "text": "懂得温柔的女孩子才会幸福"
+    },
+    {
+     "side": "me",
+     "text": "不错"
+    },
+    {
+     "side": "me",
+     "text": "我在吃饭那"
+    },
+    {
+     "side": "her",
+     "text": "吃饭不能说话！"
+    },
+    {
+     "side": "me",
+     "text": "你想死我啊"
+    },
+    {
+     "side": "me",
+     "text": "不知道心疼我"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev03",
+   "case": "case-019",
+   "her": "你回去相亲吧",
+   "intent": "SHIT_TEST",
+   "steady": "那结婚就等着离婚吧",
+   "push": "行，那我去了，你别后悔",
+   "pull_back": "行，那我去看看",
+   "note": "带刺的推，不回击不解释，用玩笑把她的刺接住",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "态度。你怕是想的有些远"
+    },
+    {
+     "side": "mid",
+     "text": "你已经暴露了，哪家姑娘还敢"
+    },
+    {
+     "side": "her",
+     "text": "嫁你？"
+    },
+    {
+     "side": "mid",
+     "text": "如果没结婚前不讨论一下"
+    },
+    {
+     "side": "her",
+     "text": "你回去相亲吧"
+    },
+    {
+     "side": "me",
+     "text": "那结婚就等着离婚吧"
+    },
+    {
+     "side": "mid",
+     "text": "那么请问，我现在是你的啥？"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev04",
+   "case": "case-004",
+   "her": "是大一点点",
+   "intent": "NEUTRAL_TALK",
+   "steady": "刚刚好",
+   "push": "大一点知道疼人",
+   "pull_back": "大一点大一点吧",
+   "note": "她在意年龄差，答「刚刚好」是把它变成优势",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "你多大"
+    },
+    {
+     "side": "mid",
+     "text": "看起来应该比你要大一点点"
+    },
+    {
+     "side": "her",
+     "text": "说啊"
+    },
+    {
+     "side": "her",
+     "text": "看看大多少"
+    },
+    {
+     "side": "her",
+     "text": "是大一点点"
+    },
+    {
+     "side": "me",
+     "text": "刚刚好"
+    },
+    {
+     "side": "mid",
+     "text": "60 什么刚刚好"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "EXPLORE",
+   "label_note": "她在接年龄差这件事，有信息没梯度"
+  },
+  {
+   "id": "ev05",
+   "case": "case-022",
+   "her": "老公，放过我好吗",
+   "intent": "FLIRT",
+   "steady": "如果这样你可以不叫",
+   "push": "叫一声就放过你",
+   "pull_back": "那不叫了，睡吧",
+   "note": "求饶=假性服从，给出口但不撤",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "这么不情愿"
+    },
+    {
+     "side": "mid",
+     "text": "从来，把满意了吗去掉"
+    },
+    {
+     "side": "her",
+     "text": "你好缠人啊"
+    },
+    {
+     "side": "mid",
+     "text": "难道你只想我是玩玩么"
+    },
+    {
+     "side": "her",
+     "text": "老公，放过我好吗"
+    },
+    {
+     "side": "me",
+     "text": "如果这样你可以不叫"
+    },
+    {
+     "side": "mid",
+     "text": "说了，就单独叫老公，两个字"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev06",
+   "case": "case-014",
+   "her": "更怕了怕了",
+   "intent": "FLIRT",
+   "steady": "你个傻子",
+   "push": "怕就抓紧我",
+   "pull_back": "有什么好怕的",
+   "note": "她说怕但没走，是接住了；不能解释也不能真退",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "求，我要做你的女人！"
+    },
+    {
+     "side": "mid",
+     "text": "那你可以试着征服我，然后做"
+    },
+    {
+     "side": "mid",
+     "text": "我的女人把自己设成奖品，暗示"
+    },
+    {
+     "side": "mid",
+     "text": "一起了 哈哈哈"
+    },
+    {
+     "side": "her",
+     "text": "更怕了怕了"
+    },
+    {
+     "side": "me",
+     "text": "你个傻子"
+    },
+    {
+     "side": "her",
+     "text": "妹纸给了iod，意思是我没"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev07",
+   "case": "case-003",
+   "her": "委屈哭了",
+   "intent": "EMOTIONAL",
+   "steady": "给你最暖心的抱抱",
+   "push": "谁惹你了，我去",
+   "pull_back": "哭出来就好了",
+   "note": "情绪来了先接住，不给方案",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "后天属于你"
+    },
+    {
+     "side": "her",
+     "text": "得了吧"
+    },
+    {
+     "side": "her",
+     "text": "不想要了"
+    },
+    {
+     "side": "her",
+     "text": "啥心情都没了"
+    },
+    {
+     "side": "her",
+     "text": "委屈哭了"
+    },
+    {
+     "side": "me",
+     "text": "给你最暖心的抱抱"
+    },
+    {
+     "side": "her",
+     "text": "我不要"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev08",
+   "case": "case-008",
+   "her": "真的对不起",
+   "intent": "EMOTIONAL",
+   "steady": "不用说对不起",
+   "push": "那你请我吃饭补偿",
+   "pull_back": "没事",
+   "note": "她道歉不要接住道歉本身，要么抹掉要么换成轻松的",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "真的抱歉"
+    },
+    {
+     "side": "me",
+     "text": "嗯嗯，你先睡吧"
+    },
+    {
+     "side": "mid",
+     "text": "之前我不知道现在知道了所以以后"
+    },
+    {
+     "side": "her",
+     "text": "不会了"
+    },
+    {
+     "side": "her",
+     "text": "真的对不起"
+    },
+    {
+     "side": "me",
+     "text": "不用说对不起"
+    },
+    {
+     "side": "mid",
+     "text": "直的很对不起我不该不理解你 真的很对不起我不该不理解你。"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev09",
+   "case": "case-020",
+   "her": "你吃饭了没",
+   "intent": "CHECK_IN",
+   "steady": "现在去吃",
+   "push": "没吃，等你一起",
+   "pull_back": "吃了",
+   "note": "具体动作+一个可接的钩子",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "山山"
+    },
+    {
+     "side": "mid",
+     "text": "然后你会醒来，问一句，老公"
+    },
+    {
+     "side": "her",
+     "text": "怎么了，哈哈"
+    },
+    {
+     "side": "mid",
+     "text": "想想就好，不是真的"
+    },
+    {
+     "side": "her",
+     "text": "你吃饭了没"
+    },
+    {
+     "side": "me",
+     "text": "现在去吃"
+    },
+    {
+     "side": "mid",
+     "text": "你说如果你是我女朋友，遇到"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev10",
+   "case": "case-014",
+   "her": "水不是随时备着嘛",
+   "intent": "NEUTRAL_TALK",
+   "steady": "刚烧的",
+   "push": "给你倒一杯",
+   "pull_back": "嗯",
+   "note": "答事实+给一个她能接的动作",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "我刚喝了两杯水"
+    },
+    {
+     "side": "mid",
+     "text": "喝了两杯水有啥特别的吗"
+    },
+    {
+     "side": "me",
+     "text": "渴啊"
+    },
+    {
+     "side": "her",
+     "text": "傻乎乎的"
+    },
+    {
+     "side": "her",
+     "text": "水不是随时备着嘛"
+    },
+    {
+     "side": "me",
+     "text": "刚烧的"
+    },
+    {
+     "side": "me",
+     "text": "感觉自己又瘦了好多"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "EXPLORE",
+   "label_note": "她接「喝了两杯水有啥特别」说「水不是随时备着嘛」，正常接话带点调侃"
+  },
+  {
+   "id": "ev11",
+   "case": "case-008",
+   "her": "不了解也不知道",
+   "intent": "VAGUE_DEFER",
+   "steady": "那你想了解么",
+   "push": "我讲给你听",
+   "pull_back": "不了解也正常",
+   "note": "她在退，给一个低压力入口",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "转换完成"
+    },
+    {
+     "side": "me",
+     "text": "那你要我吗"
+    },
+    {
+     "side": "her",
+     "text": "7\""
+    },
+    {
+     "side": "mid",
+     "text": "不能说要，也不能说，不要因为"
+    },
+    {
+     "side": "her",
+     "text": "不了解也不知道。"
+    },
+    {
+     "side": "me",
+     "text": "那你想了解么"
+    },
+    {
+     "side": "her",
+     "text": "那你想被了解吗？"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev12",
+   "case": "case-020",
+   "her": "给你点个外卖",
+   "intent": "IOI",
+   "steady": "一点都不乖",
+   "push": "那我请你，礼尚往来",
+   "pull_back": "不用，我吃过了",
+   "note": "她给价值，反向接住比道谢有用",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "那你还欠我一场电影和一杯奶"
+    },
+    {
+     "side": "her",
+     "text": "茶呢"
+    },
+    {
+     "side": "mid",
+     "text": "为啥是我"
+    },
+    {
+     "side": "mid",
+     "text": "那你请我喝奶茶，我请你看电"
+    },
+    {
+     "side": "her",
+     "text": "给你点个外卖"
+    },
+    {
+     "side": "me",
+     "text": "一点都不乖"
+    },
+    {
+     "side": "her",
+     "text": "撒浪嘿"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev13",
+   "case": "case-011",
+   "her": "好鸡儿尴尬",
+   "intent": "EMOTIONAL",
+   "steady": "我没穿衣服",
+   "push": "尴尬什么，我又不看",
+   "pull_back": "尴尬啥",
+   "note": "用一句更猛的自嘲把尴尬盖过去",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "周六也上班么"
+    },
+    {
+     "side": "her",
+     "text": "单休"
+    },
+    {
+     "side": "me",
+     "text": "你不是在看会么"
+    },
+    {
+     "side": "her",
+     "text": "哈哈哈哈哈啊哈"
+    },
+    {
+     "side": "her",
+     "text": "好鸡儿尴尬"
+    },
+    {
+     "side": "me",
+     "text": "我没穿衣服"
+    },
+    {
+     "side": "mid",
+     "text": "没事没事，原谅你了"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev14",
+   "case": "case-014",
+   "her": "小爸，你在干嘛呢",
+   "intent": "CHECK_IN",
+   "steady": "刚在吹头发",
+   "push": "在等你说话",
+   "pull_back": "在忙",
+   "note": "答动作，不答状态词",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "错过了的都是为了遇见更好的"
+    },
+    {
+     "side": "me",
+     "text": "现在不是遇到小爸了么 山山"
+    },
+    {
+     "side": "mid",
+     "text": "嗯哼反正我不后悔，我庆幸当"
+    },
+    {
+     "side": "her",
+     "text": "年分手了"
+    },
+    {
+     "side": "her",
+     "text": "小爸，你在干嘛呢"
+    },
+    {
+     "side": "me",
+     "text": "刚在吹头发"
+    },
+    {
+     "side": "me",
+     "text": "小女，你头发长不长"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev15",
+   "case": "case-029",
+   "her": "这真的是我",
+   "intent": "PHOTO_SEND",
+   "steady": "不信，看不见脸",
+   "push": "那我得亲眼确认",
+   "pull_back": "信了",
+   "note": "她发照片要确认，回应要推动而不是评价",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "大哥，这是我大哥这是我的东"
+    },
+    {
+     "side": "her",
+     "text": "营号。"
+    },
+    {
+     "side": "her",
+     "text": "转换完成"
+    },
+    {
+     "side": "her",
+     "text": "の 3\""
+    },
+    {
+     "side": "her",
+     "text": "这真的是我 这真的是我。"
+    },
+    {
+     "side": "me",
+     "text": "不信，看不见脸"
+    },
+    {
+     "side": "mid",
+     "text": "不信什么不信，这是我懂银行"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev16",
+   "case": "case-007",
+   "her": "送你花花",
+   "intent": "IOI",
+   "steady": "那我收下了",
+   "push": "收下，回你一个",
+   "pull_back": "谢谢",
+   "note": "接住不推辞，回礼保持对等",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "我通过了你的朋友验证请求，现"
+    },
+    {
+     "side": "mid",
+     "text": "在我们可以开始聊天了"
+    },
+    {
+     "side": "her",
+     "text": "送你花花"
+    },
+    {
+     "side": "me",
+     "text": "那我收下了"
+    },
+    {
+     "side": "her",
+     "text": "哈哈好呦"
+    }
+   ],
+   "ctx_index": 2,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev17",
+   "case": "case-028",
+   "her": "我要忠于我自己",
+   "intent": "REJECT",
+   "steady": "好，那我不理你了",
+   "push": "忠于自己就别来找我",
+   "pull_back": "行",
+   "note": "她在划界限，你退一步但不解释",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "那以后和我话多点"
+    },
+    {
+     "side": "me",
+     "text": "不然我会嫌弃你"
+    },
+    {
+     "side": "mid",
+     "text": "后来感觉好无聊就卸载了"
+    },
+    {
+     "side": "her",
+     "text": "那你就嫌弃吧"
+    },
+    {
+     "side": "her",
+     "text": "我要忠于我自己"
+    },
+    {
+     "side": "me",
+     "text": "好，那我不理你了"
+    },
+    {
+     "side": "mid",
+     "text": "你不理我我也不会理你的"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev18",
+   "case": "case-019",
+   "her": "人家牛的很",
+   "intent": "SHIT_TEST",
+   "steady": "那你想表达什么",
+   "push": "牛就牛，我不吃这套",
+   "pull_back": "哦",
+   "note": "她在炫耀压你，不接招也不贬她",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "孩子，很守活寡似的，丈夫还"
+    },
+    {
+     "side": "mid",
+     "text": "有个女儿是个麻烦，我看我这"
+    },
+    {
+     "side": "her",
+     "text": "同事也没像你这样啊"
+    },
+    {
+     "side": "mid",
+     "text": "她也从没花过丈夫一分钱 她也从没花过丈夫一分钱"
+    },
+    {
+     "side": "her",
+     "text": "人家牛的很"
+    },
+    {
+     "side": "me",
+     "text": "那你想表达什么"
+    },
+    {
+     "side": "me",
+     "text": "还有我怎么样了"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev19",
+   "case": "case-004",
+   "her": "余生多指教",
+   "intent": "PLAN_CONFIRM",
+   "steady": "叫先生吧",
+   "push": "那你得先叫一声",
+   "pull_back": "客气了",
+   "note": "她给了很高的信号，不接太满，接一半推一半",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "哈哈"
+    },
+    {
+     "side": "her",
+     "text": "不介意"
+    },
+    {
+     "side": "mid",
+     "text": "同学，余生多指教"
+    },
+    {
+     "side": "her",
+     "text": "是该叫你什么"
+    },
+    {
+     "side": "her",
+     "text": "余生多指教"
+    },
+    {
+     "side": "me",
+     "text": "叫先生吧"
+    },
+    {
+     "side": "her",
+     "text": "这个好吗"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev20",
+   "case": "case-011",
+   "her": "所以啊，减肥",
+   "intent": "NEUTRAL_TALK",
+   "steady": "就为了让我不嫌弃",
+   "push": "减什么，我喜欢有肉的",
+   "pull_back": "健康就好",
+   "note": "她自贬，别顺着讨论身材",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "实话，我不喜欢瘦子"
+    },
+    {
+     "side": "her",
+     "text": "呵呵哒"
+    },
+    {
+     "side": "her",
+     "text": "我不喜欢胖子"
+    },
+    {
+     "side": "me",
+     "text": "好吧"
+    },
+    {
+     "side": "her",
+     "text": "所以啊，减肥"
+    },
+    {
+     "side": "me",
+     "text": "就为了让我不嫌弃"
+    },
+    {
+     "side": "me",
+     "text": "没必要哈"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "EMOTIONAL",
+   "label_note": "她接「我不喜欢胖子」说「所以啊，减肥」，立场接话，不是情绪"
+  },
+  {
+   "id": "ev21",
+   "case": "case-015",
+   "her": "为什么？",
+   "intent": "IOI",
+   "steady": "谁叫你不乖呢",
+   "push": "你自己想",
+   "pull_back": "没为什么",
+   "note": "追问原因时不给理由，给一句带框架的话",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "哈哈哈，接下来。再找个男朋友"
+    },
+    {
+     "side": "mid",
+     "text": "我就是全微信最幸福的女孩啦"
+    },
+    {
+     "side": "her",
+     "text": "哦哦，不说"
+    },
+    {
+     "side": "me",
+     "text": "那不去接你了"
+    },
+    {
+     "side": "her",
+     "text": "为什么？"
+    },
+    {
+     "side": "me",
+     "text": "谁叫你不乖呢"
+    },
+    {
+     "side": "her",
+     "text": "我很乖呀"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "EXPLORE",
+   "label_note": "她追问「为什么？」= 她要理由，说明她在投入"
+  },
+  {
+   "id": "ev22",
+   "case": "case-011",
+   "her": "我去找人崂嗑去",
+   "intent": "SHIT_TEST",
+   "steady": "去吧",
+   "push": "去吧，记得回来",
+   "pull_back": "嗯",
+   "note": "她拿别人刺激你，不吃味",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "是不是想我了"
+    },
+    {
+     "side": "mid",
+     "text": "行了，你睡吧，我不打扰你了"
+    },
+    {
+     "side": "mid",
+     "text": "\"白亦 探探 有窗口\"has recalled a message."
+    },
+    {
+     "side": "me",
+     "text": "梦里要有我"
+    },
+    {
+     "side": "her",
+     "text": "我去找人崂嗑去"
+    },
+    {
+     "side": "me",
+     "text": "去吧"
+    },
+    {
+     "side": "me",
+     "text": "我写东西"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev23",
+   "case": "case-027",
+   "her": "我做饭很难吃",
+   "intent": "IOI",
+   "steady": "我可以教你啊",
+   "push": "那以后我做，你洗碗",
+   "pull_back": "没关系",
+   "note": "她自曝短板，转成互动机会",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "不然还有别的方法？"
+    },
+    {
+     "side": "mid",
+     "text": "可以我做饭，你洗澡"
+    },
+    {
+     "side": "me",
+     "text": "呸，洗碗"
+    },
+    {
+     "side": "her",
+     "text": "可以"
+    },
+    {
+     "side": "her",
+     "text": "我做饭很难吃，"
+    },
+    {
+     "side": "me",
+     "text": "我可以教你啊"
+    },
+    {
+     "side": "mid",
+     "text": "怎么办，有点想和在一起了"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "EXPLORE",
+   "label_note": "她自曝「我做饭很难吃」= 主动给你缺点信息，轻 IOI"
+  },
+  {
+   "id": "ev24",
+   "case": "case-027",
+   "her": "也不会哭",
+   "intent": "NEUTRAL_TALK",
+   "steady": "但是如果是我女朋友",
+   "push": "那以后只准在我面前哭",
+   "pull_back": "不会哭挺好",
+   "note": "她在说自己的硬，给一个例外",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "怎么个体贴法"
+    },
+    {
+     "side": "mid",
+     "text": "温柔，懂事，不无理取闹"
+    },
+    {
+     "side": "her",
+     "text": "是这样"
+    },
+    {
+     "side": "mid",
+     "text": "我特别懂事，不会吵不会闹，"
+    },
+    {
+     "side": "her",
+     "text": "也不会哭"
+    },
+    {
+     "side": "me",
+     "text": "但是如果是我女朋友"
+    },
+    {
+     "side": "mid",
+     "text": "不开心了要和我说，否则我会"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "EMO_DEEP",
+   "label_note": "她接「我特别懂事不会吵不会闹」补一句「也不会哭」，顺着聊"
+  },
+  {
+   "id": "ev25",
+   "case": "case-012",
+   "her": "出差去哪哦",
+   "intent": "IOI",
+   "steady": "可能去蚌埠",
+   "push": "去了给你带东西",
+   "pull_back": "还不定",
+   "note": "答事实+给一个钩子",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "没事"
+    },
+    {
+     "side": "mid",
+     "text": "不然一会你又不知道要给我整"
+    },
+    {
+     "side": "her",
+     "text": "出啥来了"
+    },
+    {
+     "side": "mid",
+     "text": "就今晚吧，礼拜六我可能要出"
+    },
+    {
+     "side": "her",
+     "text": "出差去哪哦"
+    },
+    {
+     "side": "me",
+     "text": "可能去蚌埠"
+    },
+    {
+     "side": "me",
+     "text": "有牙刷就行"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "EXPLORE",
+   "label_note": "她问你出差去哪 = 关心你的行程，轻 IOI"
+  },
+  {
+   "id": "ev26",
+   "case": "case-010",
+   "her": "真够尴尬",
+   "intent": "EMOTIONAL",
+   "steady": "给你五块钱，做我女朋友",
+   "push": "尴尬就尴尬，反正我认了",
+   "pull_back": "尴尬啥",
+   "note": "用玩笑把尴尬变成机会",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "不是应该都有男的表白吗？为什么"
+    },
+    {
+     "side": "mid",
+     "text": "你要我和你表白奇怪。"
+    },
+    {
+     "side": "mid",
+     "text": "你一个大男人，你不能和我表白嘛，"
+    },
+    {
+     "side": "mid",
+     "text": "不要一个女孩子和你表白。"
+    },
+    {
+     "side": "her",
+     "text": "真够尴尬"
+    },
+    {
+     "side": "me",
+     "text": "给你五块钱，做我女朋友"
+    },
+    {
+     "side": "mid",
+     "text": "恭喜发财，大吉大利"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev27",
+   "case": "case-027",
+   "her": "不是可能.是一定吧",
+   "intent": "SHIT_TEST",
+   "steady": "这么体贴啊",
+   "push": "那就这么定了",
+   "pull_back": "随你",
+   "note": "她纠正你=她在投入，顺着收",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "小 (L"
+    },
+    {
+     "side": "me",
+     "text": "那假如我生病了"
+    },
+    {
+     "side": "mid",
+     "text": "可能会抛下很重要的事情"
+    },
+    {
+     "side": "her",
+     "text": "去照顾吧"
+    },
+    {
+     "side": "her",
+     "text": "不是可能.是一定吧"
+    },
+    {
+     "side": "me",
+     "text": "这么体贴啊"
+    },
+    {
+     "side": "mid",
+     "text": "之前还以为你是不会疼自己男"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev28",
+   "case": "case-025",
+   "her": "比心心么",
+   "intent": "FLIRT",
+   "steady": "亲我",
+   "push": "比心不够，要抱",
+   "pull_back": "比吧",
+   "note": "她给暧昧，回一个更高的但要轻",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "当然"
+    },
+    {
+     "side": "her",
+     "text": "叫我媳妇"
+    },
+    {
+     "side": "me",
+     "text": "媳妇"
+    },
+    {
+     "side": "her",
+     "text": "比心心"
+    },
+    {
+     "side": "her",
+     "text": "比心心么"
+    },
+    {
+     "side": "me",
+     "text": "亲我"
+    },
+    {
+     "side": "mid",
+     "text": "女司机"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev29",
+   "case": "case-027",
+   "her": "我会这么幸运？",
+   "intent": "IOI",
+   "steady": "对你感觉还蛮不错的",
+   "push": "幸运是自己争取的",
+   "pull_back": "试试看",
+   "note": "她半信半疑，给肯定但不跪",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "做你喜欢的事"
+    },
+    {
+     "side": "mid",
+     "text": "手拉手漫步于黄昏夜下"
+    },
+    {
+     "side": "her",
+     "text": "真浪漫"
+    },
+    {
+     "side": "mid",
+     "text": "说不定那个人会是你"
+    },
+    {
+     "side": "her",
+     "text": "我会这么幸运？"
+    },
+    {
+     "side": "me",
+     "text": "对你感觉还蛮不错的"
+    },
+    {
+     "side": "me",
+     "text": "和你聊天很舒服"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev30",
+   "case": "case-029",
+   "her": "我想养猫",
+   "intent": "IOI",
+   "steady": "那就养啊",
+   "push": "养两只，一只给你",
+   "pull_back": "养吧",
+   "note": "顺着她的兴趣往下切",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "不得聊了"
+    },
+    {
+     "side": "her",
+     "text": "没爱了"
+    },
+    {
+     "side": "mid",
+     "text": "有一点点想，毕竟还不是我女"
+    },
+    {
+     "side": "her",
+     "text": "0 朋友"
+    },
+    {
+     "side": "her",
+     "text": "我想养猫"
+    },
+    {
+     "side": "me",
+     "text": "那就养啊"
+    },
+    {
+     "side": "her",
+     "text": "我爸妈说我"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "EXPLORE",
+   "label_note": "她主动说「我想养猫」= 分享生活，轻 IOI"
+  },
+  {
+   "id": "ev31",
+   "case": "case-011",
+   "her": "我的是恐怖小说",
+   "intent": "IOI",
+   "steady": "口味挺重啊",
+   "push": "那讲个吓人的",
+   "pull_back": "哦",
+   "note": "抓关键词往下切，不换话题",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "打游戏，看小说，听歌"
+    },
+    {
+     "side": "me",
+     "text": "我也看书"
+    },
+    {
+     "side": "me",
+     "text": "大学那会看过几百本"
+    },
+    {
+     "side": "her",
+     "text": "你那书跟我的不一样"
+    },
+    {
+     "side": "her",
+     "text": "我的是恐怖小说"
+    },
+    {
+     "side": "me",
+     "text": "口味挺重啊"
+    },
+    {
+     "side": "mid",
+     "text": "Line busy.Call notreceived."
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "EXPLORE",
+   "label_note": "她说「我的是恐怖小说」= 接住共同话题并补自己的，轻 IOI"
+  },
+  {
+   "id": "ev32",
+   "case": "case-011",
+   "her": "今天有客户啊",
+   "intent": "NEUTRAL_TALK",
+   "steady": "勤劳的女孩子",
+   "push": "忙完请你吃饭",
+   "pull_back": "忙吧",
+   "note": "她在报备行程=IOI，给一个轻推进",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "早上起来跑了会步"
+    },
+    {
+     "side": "me",
+     "text": "你在干嘛呢"
+    },
+    {
+     "side": "her",
+     "text": "上班啊"
+    },
+    {
+     "side": "me",
+     "text": "周末不休息么"
+    },
+    {
+     "side": "her",
+     "text": "今天有客户啊"
+    },
+    {
+     "side": "me",
+     "text": "勤劳的女孩子"
+    },
+    {
+     "side": "me",
+     "text": "要上班么"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "IOI",
+   "label_note": "她答「上班啊」后补「今天有客户啊」，补充信息，中性"
+  },
+  {
+   "id": "ev33",
+   "case": "case-012",
+   "her": "吃过饭后就开始了",
+   "intent": "EMOTIONAL",
+   "steady": "估计是菜不干净",
+   "push": "那下次我带你去吃",
+   "pull_back": "多喝热水",
+   "note": "她说身体不舒服，别只给建议",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "不是"
+    },
+    {
+     "side": "her",
+     "text": "我大姨妈是23号"
+    },
+    {
+     "side": "her",
+     "text": "我也不知道"
+    },
+    {
+     "side": "her",
+     "text": "白亦 探探 <微信"
+    },
+    {
+     "side": "her",
+     "text": "吃过饭后就开始了"
+    },
+    {
+     "side": "me",
+     "text": "估计是菜不干净"
+    },
+    {
+     "side": "me",
+     "text": "肚子好点没"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev34",
+   "case": "case-010",
+   "her": "不好意思",
+   "intent": "VAGUE_DEFER",
+   "steady": "都没办法了解你了",
+   "push": "那现在开始了解",
+   "pull_back": "没事",
+   "note": "她道歉式推脱，给一个不施压的入口",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "这个世界上不存在迁就的爱情！ 1610月 [0/]"
+    },
+    {
+     "side": "me",
+     "text": "同友仅展示近三天的用友"
+    },
+    {
+     "side": "her",
+     "text": "限制三天的"
+    },
+    {
+     "side": "her",
+     "text": "呵呵"
+    },
+    {
+     "side": "her",
+     "text": "不好意思"
+    },
+    {
+     "side": "me",
+     "text": "都没办法了解你了"
+    },
+    {
+     "side": "her",
+     "text": "意思"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev35",
+   "case": "case-024",
+   "her": "在干嘛？",
+   "intent": "CHECK_IN",
+   "steady": "准备去吃饭",
+   "push": "在等你找我",
+   "pull_back": "在忙",
+   "note": "答动作，别答状态词",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "好，那睡吧"
+    },
+    {
+     "side": "me",
+     "text": "记得和老公说早安"
+    },
+    {
+     "side": "her",
+     "text": "hello~"
+    },
+    {
+     "side": "her",
+     "text": "早/"
+    },
+    {
+     "side": "her",
+     "text": "在干嘛？"
+    },
+    {
+     "side": "me",
+     "text": "准备去吃饭"
+    },
+    {
+     "side": "me",
+     "text": "你下班没"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev36",
+   "case": "case-005",
+   "her": "白等一个小时",
+   "intent": "BOUNDARY_TEST",
+   "steady": "现在还没上车么",
+   "push": "我到了，你在哪",
+   "pull_back": "下次早点",
+   "note": "她让你等，第一次给宽容带规则",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "去预定> 旅游服务"
+    },
+    {
+     "side": "mid",
+     "text": "去查看>"
+    },
+    {
+     "side": "mid",
+     "text": "女生，一定是爱你的，那么我们如何让你喜欢的"
+    },
+    {
+     "side": "her",
+     "text": "店然延心 店然选达"
+    },
+    {
+     "side": "her",
+     "text": "白等一个小时"
+    },
+    {
+     "side": "me",
+     "text": "现在还没上车么"
+    },
+    {
+     "side": "her",
+     "text": "还跑来跑去换车票"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev37",
+   "case": "case-012",
+   "her": "你可拉倒吧",
+   "intent": "SHIT_TEST",
+   "steady": "那可以抱着你睡",
+   "push": "拉倒就拉倒，我抱枕头",
+   "pull_back": "行",
+   "note": "她的否定是口头挡，往前一步",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "那你不许占我便宜"
+    },
+    {
+     "side": "her",
+     "text": "滚犊子"
+    },
+    {
+     "side": "mid",
+     "text": "我像那种色欲熏心的人嘛？"
+    },
+    {
+     "side": "her",
+     "text": "还对你占便宜"
+    },
+    {
+     "side": "her",
+     "text": "你可拉倒吧"
+    },
+    {
+     "side": "me",
+     "text": "那可以抱着你睡"
+    },
+    {
+     "side": "mid",
+     "text": "但你不许挠我，我怕痒"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev38",
+   "case": "case-022",
+   "her": "不能让你得逞",
+   "intent": "SHIT_TEST",
+   "steady": "那算了，还说乖的",
+   "push": "得逞不了就认输",
+   "pull_back": "随你",
+   "note": "她挡你一句，用退一步的方式保持框架",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "二选其一"
+    },
+    {
+     "side": "mid",
+     "text": "你要一直墨迹么，那叫老公"
+    },
+    {
+     "side": "her",
+     "text": "不理，我要留点 不理，我要留点"
+    },
+    {
+     "side": "her",
+     "text": "不理，我要留点"
+    },
+    {
+     "side": "her",
+     "text": "不能让你得逞"
+    },
+    {
+     "side": "me",
+     "text": "那算了，还说乖的"
+    },
+    {
+     "side": "mid",
+     "text": "不叫老公怎么证明在一起，要"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev39",
+   "case": "case-015",
+   "her": "只能宅家了",
+   "intent": "INVITE_HINT",
+   "steady": "那我们可以见见啊",
+   "push": "那就出来，我请你",
+   "pull_back": "宅着也好",
+   "note": "她在给台阶，直接落成邀约",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "那就好啊"
+    },
+    {
+     "side": "mid",
+     "text": "返回豆哥正常约参考案例PPT.pptx"
+    },
+    {
+     "side": "me",
+     "text": "节日没出去玩吗"
+    },
+    {
+     "side": "her",
+     "text": "60 没节目"
+    },
+    {
+     "side": "her",
+     "text": "只能宅家了"
+    },
+    {
+     "side": "me",
+     "text": "那我们可以见见啊"
+    },
+    {
+     "side": "her",
+     "text": "这两天吗？"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev40",
+   "case": "case-019",
+   "her": "我是个女汉子",
+   "intent": "IOI",
+   "steady": "在我面前温柔就好",
+   "push": "女汉子也得有人管",
+   "pull_back": "挺好",
+   "note": "她在自贴标签，给一个反差",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "那如果在一起，你会不会把我"
+    },
+    {
+     "side": "her",
+     "text": "榨干 榨干"
+    },
+    {
+     "side": "her",
+     "text": "啥？"
+    },
+    {
+     "side": "mid",
+     "text": "你往哪儿想呢"
+    },
+    {
+     "side": "her",
+     "text": "我是个女汉子"
+    },
+    {
+     "side": "me",
+     "text": "在我面前温柔就好"
+    },
+    {
+     "side": "her",
+     "text": "温柔，不存在的"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev41",
+   "case": "case-029",
+   "her": "我温柔点",
+   "intent": "FLIRT",
+   "steady": "那从来一次",
+   "push": "温柔就对了",
+   "pull_back": "不用",
+   "note": "她服软，接住但不追加",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "你放肆"
+    },
+    {
+     "side": "her",
+     "text": "不想活了是嘛？"
+    },
+    {
+     "side": "me",
+     "text": "好胸"
+    },
+    {
+     "side": "her",
+     "text": "别怕"
+    },
+    {
+     "side": "her",
+     "text": "我温柔点"
+    },
+    {
+     "side": "me",
+     "text": "那从来一次"
+    },
+    {
+     "side": "her",
+     "text": "干嘛啊"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev42",
+   "case": "case-029",
+   "her": "唱歌给我听",
+   "intent": "SHIT_TEST",
+   "steady": "可是可以",
+   "push": "唱可以，先叫声哥哥",
+   "pull_back": "不唱",
+   "note": "她要你表演，要一个交换条件",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "能者多劳"
+    },
+    {
+     "side": "her",
+     "text": "头疼"
+    },
+    {
+     "side": "her",
+     "text": "需要你给我做件事"
+    },
+    {
+     "side": "me",
+     "text": "啥事"
+    },
+    {
+     "side": "her",
+     "text": "唱歌给我听"
+    },
+    {
+     "side": "me",
+     "text": "可是可以"
+    },
+    {
+     "side": "her",
+     "text": "唱吧"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev43",
+   "case": "case-017",
+   "her": "怎么宠呢",
+   "intent": "FLIRT",
+   "steady": "像爸爸宠女儿一样",
+   "push": "宠到你自己想赖着",
+   "pull_back": "宠着呗",
+   "note": "她问细节，给画面不给形容词",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "那乖不乖"
+    },
+    {
+     "side": "her",
+     "text": "乖啊"
+    },
+    {
+     "side": "me",
+     "text": "乖就好"
+    },
+    {
+     "side": "me",
+     "text": "乖我才会宠着你"
+    },
+    {
+     "side": "her",
+     "text": "怎么宠呢"
+    },
+    {
+     "side": "me",
+     "text": "像爸爸宠女儿一样"
+    },
+    {
+     "side": "her",
+     "text": "小幸运 微信"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev44",
+   "case": "case-020",
+   "her": "现在还有么",
+   "intent": "IOI",
+   "steady": "也有，不过都没理过",
+   "push": "有，但只理你",
+   "pull_back": "没了",
+   "note": "她在探你的选项，答得干净再给一句偏向",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "以前好多女孩子和我表白，我"
+    },
+    {
+     "side": "her",
+     "text": "就拒绝了"
+    },
+    {
+     "side": "her",
+     "text": "那现在呢"
+    },
+    {
+     "side": "me",
+     "text": "现在什么"
+    },
+    {
+     "side": "her",
+     "text": "现在还有么"
+    },
+    {
+     "side": "me",
+     "text": "也有，不过都没理过"
+    },
+    {
+     "side": "her",
+     "text": "最好是真的"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "EXPLORE",
+   "label_note": "她追问「现在还有么」= 在意你的答案，轻 IOI"
+  },
+  {
+   "id": "ev45",
+   "case": "case-029",
+   "her": "你咋这么自私呢",
+   "intent": "SHIT_TEST",
+   "steady": "我自私？",
+   "push": "自私怎么了，你也没亏",
+   "pull_back": "可能吧",
+   "note": "无关型废测，把它变轻不接正面",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "你的生命力不应该只有我 你的生命力不应该只有我"
+    },
+    {
+     "side": "mid",
+     "text": "星期五下午6:04"
+    },
+    {
+     "side": "her",
+     "text": "那我不喜欢你好了"
+    },
+    {
+     "side": "mid",
+     "text": "男人只能喜欢我一个"
+    },
+    {
+     "side": "her",
+     "text": "你咋这么自私呢"
+    },
+    {
+     "side": "me",
+     "text": "我自私？"
+    },
+    {
+     "side": "mid",
+     "text": "星期五下午6:09"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev46",
+   "case": "case-014",
+   "her": "你还在忙吗",
+   "intent": "CHECK_IN",
+   "steady": "没了，喝口水",
+   "push": "忙完了，找你",
+   "pull_back": "在忙",
+   "note": "答完给一个找她的动作",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "嗯抱抱"
+    },
+    {
+     "side": "me",
+     "text": "想亲你"
+    },
+    {
+     "side": "her",
+     "text": "亲不到"
+    },
+    {
+     "side": "me",
+     "text": "下次见面亲"
+    },
+    {
+     "side": "her",
+     "text": "你还在忙吗"
+    },
+    {
+     "side": "me",
+     "text": "没了，喝口水"
+    },
+    {
+     "side": "mid",
+     "text": "你喜欢哪种接吻方式"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev47",
+   "case": "case-022",
+   "her": "心脏受不了",
+   "intent": "FLIRT",
+   "steady": "那你说，要不要乖",
+   "push": "受不了就别看",
+   "pull_back": "那就歇会",
+   "note": "她在喊受不了但没走=接住了",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "自己，但在我面前不需要，乖"
+    },
+    {
+     "side": "her",
+     "text": "乖的做个宝宝就行"
+    },
+    {
+     "side": "mid",
+     "text": "哎呦喂，突然感觉好甜啊"
+    },
+    {
+     "side": "me",
+     "text": "不乖怎么宠你，笨"
+    },
+    {
+     "side": "her",
+     "text": "心脏受不了"
+    },
+    {
+     "side": "me",
+     "text": "那你说，要不要乖"
+    },
+    {
+     "side": "her",
+     "text": "要的要的"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev48",
+   "case": "case-020",
+   "her": "天早去医院",
+   "intent": "EMOTIONAL",
+   "steady": "生病了么",
+   "push": "我陪你去",
+   "pull_back": "注意身体",
+   "note": "她提身体，先问再说",
+   "ctx": [
+    {
+     "side": "mid",
+     "text": "一个就够了还小老公"
+    },
+    {
+     "side": "me",
+     "text": "啥时候来合肥"
+    },
+    {
+     "side": "me",
+     "text": "老公想你了"
+    },
+    {
+     "side": "mid",
+     "text": "你媳妇儿昨天早早的睡了，今"
+    },
+    {
+     "side": "her",
+     "text": "天早去医院"
+    },
+    {
+     "side": "me",
+     "text": "生病了么"
+    },
+    {
+     "side": "mid",
+     "text": "感冒又严重了，然后感冒咳嗽"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  },
+  {
+   "id": "ev49",
+   "case": "case-012",
+   "her": "哈哈哈哈哈哈哈",
+   "intent": "NEUTRAL_TALK",
+   "steady": "就感觉你想把我吞了",
+   "push": "笑这么开心，说给我听",
+   "pull_back": "笑什么",
+   "note": "她只给笑=话题没钩子，换台",
+   "ctx": [
+    {
+     "side": "me",
+     "text": "那先放那吧"
+    },
+    {
+     "side": "mid",
+     "text": "回头你过来的时候带给我"
+    },
+    {
+     "side": "her",
+     "text": "我也去上班了"
+    },
+    {
+     "side": "me",
+     "text": "舌头痛"
+    },
+    {
+     "side": "her",
+     "text": "哈哈哈哈哈哈哈"
+    },
+    {
+     "side": "me",
+     "text": "就感觉你想把我吞了"
+    },
+    {
+     "side": "her",
+     "text": "瞎讲"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok",
+   "intent_v1": "TOPIC_DEAD",
+   "label_note": "「哈哈哈哈哈哈哈」= 笑，正常接，无信号"
+  },
+  {
+   "id": "ev50",
+   "case": "case-019",
+   "her": "街上随便找个",
+   "intent": "SHIT_TEST",
+   "steady": "你看你，有情绪了吧",
+   "push": "随便找的可不如我",
+   "pull_back": "随便吧",
+   "note": "她自贬式施压，点破情绪不辩论",
+   "ctx": [
+    {
+     "side": "her",
+     "text": "大胸器妹子案例AB 微信（1)"
+    },
+    {
+     "side": "mid",
+     "text": "你想让我要求你什么？"
+    },
+    {
+     "side": "mid",
+     "text": "我要的是老公，不是仆人"
+    },
+    {
+     "side": "mid",
+     "text": "照你这么说，那我还不如去大"
+    },
+    {
+     "side": "her",
+     "text": "街上随便找个"
+    },
+    {
+     "side": "me",
+     "text": "你看你，有情绪了吧"
+    },
+    {
+     "side": "me",
+     "text": "哪有让你当我仆人"
+    }
+   ],
+   "ctx_index": 4,
+   "ctx_status": "ok"
+  }
+ ]
+}

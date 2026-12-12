@@ -1,0 +1,1236 @@
+{
+ "checked": 132,
+ "pending": 0,
+ "total_hours_transcribed": 100.7,
+ "flags": [
+  {
+   "id": "06_3038403920181110203758",
+   "chars": 32765,
+   "dur_min": 131.1,
+   "chars_per_min": 249.9,
+   "lines": 347,
+   "max_repeat": 7,
+   "issues": [
+    "复读循环×7"
+   ]
+  },
+  {
+   "id": "07_~5",
+   "chars": 52,
+   "dur_min": 24.8,
+   "chars_per_min": 2.1,
+   "lines": 3,
+   "max_repeat": 1,
+   "issues": [
+    "疑似空转/纯音乐"
+   ]
+  },
+  {
+   "id": "撩术-聊天基座",
+   "chars": 8556,
+   "dur_min": 0,
+   "chars_per_min": null,
+   "lines": 806,
+   "max_repeat": 2,
+   "issues": [
+    "疑似截断（末行过短无标点）"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "id": "01_30分钟提升你的聊天技巧必学",
+   "chars": 8845,
+   "dur_min": 30.4,
+   "chars_per_min": 291.0,
+   "lines": 81,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "01_你成为备胎的根本原因",
+   "chars": 2967,
+   "dur_min": 11.5,
+   "chars_per_min": 258.0,
+   "lines": 33,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "01_刚认识女生应该怎么聊魅男原创",
+   "chars": 6889,
+   "dur_min": 26.0,
+   "chars_per_min": 265.0,
+   "lines": 73,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "01_和女生快速升级关系的方法思维扩展篇",
+   "chars": 5685,
+   "dur_min": 35.4,
+   "chars_per_min": 160.6,
+   "lines": 71,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "01_四维展示面打造技巧",
+   "chars": 7255,
+   "dur_min": 25.8,
+   "chars_per_min": 281.2,
+   "lines": 72,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "01_如何给她一次满分的体验",
+   "chars": 4439,
+   "dur_min": 19.2,
+   "chars_per_min": 231.2,
+   "lines": 54,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "01_思维扩展篇两性关系中不变的规律上",
+   "chars": 11373,
+   "dur_min": 47.7,
+   "chars_per_min": 238.4,
+   "lines": 127,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "01_思维扩展篇两性关系中不变的规律下",
+   "chars": 9924,
+   "dur_min": 41.5,
+   "chars_per_min": 239.1,
+   "lines": 113,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "01_恋爱真的需要学习吗",
+   "chars": 3872,
+   "dur_min": 14.4,
+   "chars_per_min": 268.9,
+   "lines": 39,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "01_所有导师都没有告诉你的恋爱学核心技巧必学",
+   "chars": 13196,
+   "dur_min": 46.4,
+   "chars_per_min": 284.4,
+   "lines": 129,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "01_约会全套攻略",
+   "chars": 4786,
+   "dur_min": 18.9,
+   "chars_per_min": 253.2,
+   "lines": 56,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "01_终极揭秘陷阱技术内核",
+   "chars": 10837,
+   "dur_min": 38.3,
+   "chars_per_min": 283.0,
+   "lines": 105,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "01_聊天技巧互动篇最吸引女神的互动框架",
+   "chars": 9217,
+   "dur_min": 41.5,
+   "chars_per_min": 222.1,
+   "lines": 103,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "01_聊天技巧篇如何找到聊天的方向感",
+   "chars": 4213,
+   "dur_min": 63.7,
+   "chars_per_min": 66.1,
+   "lines": 50,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "01_自我提升篇如何拍出轻松收集2万女性资源的展示面",
+   "chars": 8539,
+   "dur_min": 37.2,
+   "chars_per_min": 229.5,
+   "lines": 101,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "02_158的我现场是用了什么方式征服了176的她现场版录音",
+   "chars": 4046,
+   "dur_min": 35.3,
+   "chars_per_min": 114.6,
+   "lines": 84,
+   "max_repeat": 4,
+   "issues": []
+  },
+  {
+   "id": "02_和女生快速升级关系的方法思维拓展篇",
+   "chars": 5579,
+   "dur_min": 28.3,
+   "chars_per_min": 197.1,
+   "lines": 71,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "02_女性双向分类系统",
+   "chars": 10470,
+   "dur_min": 51.9,
+   "chars_per_min": 201.7,
+   "lines": 126,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "02_实战案例篇176大长腿女神深夜主动给我送水果",
+   "chars": 13774,
+   "dur_min": 62.5,
+   "chars_per_min": 220.4,
+   "lines": 154,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "02_思维拓展篇深度解析女神核心需求快速吸引女神",
+   "chars": 15098,
+   "dur_min": 60.8,
+   "chars_per_min": 248.3,
+   "lines": 158,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "02_控心禁术10二精准解剖女性核心需求",
+   "chars": 14018,
+   "dur_min": 74.9,
+   "chars_per_min": 187.2,
+   "lines": 164,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "02_控心禁术10第一课建设强大的价值模块",
+   "chars": 14020,
+   "dur_min": 74.9,
+   "chars_per_min": 187.2,
+   "lines": 164,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "02_控心禁术10第三课如何快速走进女人的内心世界",
+   "chars": 9014,
+   "dur_min": 46.0,
+   "chars_per_min": 196.0,
+   "lines": 110,
+   "max_repeat": 4,
+   "issues": []
+  },
+  {
+   "id": "02_控心禁术20第一课如何正确的碾压对方的价值观",
+   "chars": 11256,
+   "dur_min": 50.9,
+   "chars_per_min": 221.1,
+   "lines": 119,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "02_控心禁术20第二课如何正确的释放人物属性和属性颠覆",
+   "chars": 15094,
+   "dur_min": 72.2,
+   "chars_per_min": 209.1,
+   "lines": 187,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "02_深度解析帝王属性自我建设篇",
+   "chars": 11318,
+   "dur_min": 57.9,
+   "chars_per_min": 195.5,
+   "lines": 140,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "02_聊天技巧篇三个步骤走进女人心的聊天技巧",
+   "chars": 7325,
+   "dur_min": 35.4,
+   "chars_per_min": 206.9,
+   "lines": 86,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "02_聊天技巧篇最吸引女神的几种互动框架",
+   "chars": 6827,
+   "dur_min": 30.3,
+   "chars_per_min": 225.3,
+   "lines": 77,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "02_聊天技巧篇聊到女神对你投怀送抱的五维话术",
+   "chars": 7769,
+   "dur_min": 36.2,
+   "chars_per_min": 214.6,
+   "lines": 91,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "02_详解浪子属性自我建设篇",
+   "chars": 16231,
+   "dur_min": 74.2,
+   "chars_per_min": 218.7,
+   "lines": 184,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "02_陌陌全套攻略私教必看",
+   "chars": 9857,
+   "dur_min": 49.9,
+   "chars_per_min": 197.5,
+   "lines": 123,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "03_4个聊天回合征服女强人实战聊天",
+   "chars": 5472,
+   "dur_min": 21.1,
+   "chars_per_min": 259.3,
+   "lines": 54,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_zhiboceshi",
+   "chars": 48,
+   "dur_min": 11.4,
+   "chars_per_min": 4.2,
+   "lines": 4,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_如何吸引自己喜欢的女生",
+   "chars": 3684,
+   "dur_min": 15.3,
+   "chars_per_min": 240.8,
+   "lines": 38,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_如何引导话题聊天课程",
+   "chars": 4578,
+   "dur_min": 19.3,
+   "chars_per_min": 237.2,
+   "lines": 56,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_如何用20句话跟女生确定关系",
+   "chars": 4919,
+   "dur_min": 15.6,
+   "chars_per_min": 315.3,
+   "lines": 45,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_如何用一次聊天让高价值女主动开好套房等我完整聊天案例解析",
+   "chars": 18716,
+   "dur_min": 79.3,
+   "chars_per_min": 236.0,
+   "lines": 165,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "03_实战案例一小时速聊小浪女",
+   "chars": 8209,
+   "dur_min": 27.0,
+   "chars_per_min": 304.0,
+   "lines": 73,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_实战案例从开场到女生主动叫老公只聊了一个小时",
+   "chars": 9051,
+   "dur_min": 35.4,
+   "chars_per_min": 255.7,
+   "lines": 95,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_实战案例帝王与浪子的完美结合",
+   "chars": 5047,
+   "dur_min": 19.1,
+   "chars_per_min": 264.2,
+   "lines": 50,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "03_实战案例我是如何速约36D舞蹈老师的",
+   "chars": 8100,
+   "dur_min": 36.1,
+   "chars_per_min": 224.4,
+   "lines": 93,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_实战案例看如何通过聊天搞定广州小模特的建议全屏观看",
+   "chars": 6654,
+   "dur_min": 20.6,
+   "chars_per_min": 323.0,
+   "lines": 57,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "03_实战案例私教是如何三天时间找到女朋友",
+   "chars": 8637,
+   "dur_min": 42.1,
+   "chars_per_min": 205.2,
+   "lines": 113,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_实战案例第一次见面直接约小白领住民宿建议全屏观看",
+   "chars": 4087,
+   "dur_min": 15.2,
+   "chars_per_min": 268.9,
+   "lines": 44,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_实战课程从聊天开场到约出来的全程博弈聊天解析",
+   "chars": 10318,
+   "dur_min": 39.5,
+   "chars_per_min": 261.2,
+   "lines": 109,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_理论课程30分钟提升你的聊天技巧必学课",
+   "chars": 8932,
+   "dur_min": 30.2,
+   "chars_per_min": 295.8,
+   "lines": 82,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_理论课程你对她那么好最后她为什么还是选择那个渣男",
+   "chars": 7941,
+   "dur_min": 31.5,
+   "chars_per_min": 252.1,
+   "lines": 84,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_理论课程在聊天中女生不回复你的三大原因解析",
+   "chars": 5267,
+   "dur_min": 21.9,
+   "chars_per_min": 240.5,
+   "lines": 59,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "03_理论课程很久没联系的女生用这三种方式吸引她",
+   "chars": 5715,
+   "dur_min": 27.4,
+   "chars_per_min": 208.6,
+   "lines": 78,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_理论课程所有导师都没有告诉你的恋爱学核心技巧",
+   "chars": 13212,
+   "dur_min": 46.2,
+   "chars_per_min": 286.0,
+   "lines": 125,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_理论课程聊天中的三大核心要素",
+   "chars": 6048,
+   "dur_min": 26.4,
+   "chars_per_min": 229.1,
+   "lines": 75,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_理论课程聊天应该如何正确的去开场",
+   "chars": 5960,
+   "dur_min": 20.3,
+   "chars_per_min": 293.6,
+   "lines": 55,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_社交软件攻略",
+   "chars": 5887,
+   "dur_min": 22.2,
+   "chars_per_min": 265.2,
+   "lines": 59,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "03_私教介绍魅男私教服务内容",
+   "chars": 10452,
+   "dur_min": 38.1,
+   "chars_per_min": 274.3,
+   "lines": 105,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "03_精准女性分类如何区分ABCD女学员必听",
+   "chars": 5976,
+   "dur_min": 23.4,
+   "chars_per_min": 255.4,
+   "lines": 68,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "03_超A女高管千里送完整聊天案例",
+   "chars": 5022,
+   "dur_min": 21.8,
+   "chars_per_min": 230.4,
+   "lines": 57,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "03_魅男在线直播撩妹看大神日常是如何操作的",
+   "chars": 6047,
+   "dur_min": 57.2,
+   "chars_per_min": 105.7,
+   "lines": 56,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "03_魅男聊天案例解析第九期",
+   "chars": 5322,
+   "dur_min": 24.1,
+   "chars_per_min": 220.8,
+   "lines": 63,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "04_NLP高效学习法",
+   "chars": 10568,
+   "dur_min": 66.3,
+   "chars_per_min": 159.4,
+   "lines": 115,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "04_信念系统植入换个看待世界的眼光",
+   "chars": 10718,
+   "dur_min": 65.1,
+   "chars_per_min": 164.6,
+   "lines": 133,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "04_心锚的系统讲解",
+   "chars": 3599,
+   "dur_min": 17.9,
+   "chars_per_min": 201.1,
+   "lines": 50,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "04_解析大脑运作方式破解大脑BUG",
+   "chars": 13962,
+   "dur_min": 87.2,
+   "chars_per_min": 160.1,
+   "lines": 166,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "04_解除大脑封印做情绪的主人",
+   "chars": 12338,
+   "dur_min": 85.3,
+   "chars_per_min": 144.6,
+   "lines": 152,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "04_认知层次",
+   "chars": 8689,
+   "dur_min": 35.7,
+   "chars_per_min": 243.4,
+   "lines": 91,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "05_牵手最新玩法",
+   "chars": 2543,
+   "dur_min": 11.6,
+   "chars_per_min": 219.2,
+   "lines": 31,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "05_第一术撒网术",
+   "chars": 5320,
+   "dur_min": 30.4,
+   "chars_per_min": 175.0,
+   "lines": 65,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "05_第三术引诱术",
+   "chars": 8900,
+   "dur_min": 29.5,
+   "chars_per_min": 301.7,
+   "lines": 81,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "05_第三术补丁",
+   "chars": 6143,
+   "dur_min": 29.0,
+   "chars_per_min": 211.8,
+   "lines": 78,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "05_第二术强晒术",
+   "chars": 5604,
+   "dur_min": 22.4,
+   "chars_per_min": 250.2,
+   "lines": 59,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "05_第五术关系定位术",
+   "chars": 8548,
+   "dur_min": 37.1,
+   "chars_per_min": 230.4,
+   "lines": 100,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "05_第四术破局术",
+   "chars": 4113,
+   "dur_min": 17.0,
+   "chars_per_min": 241.9,
+   "lines": 47,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "06_1",
+   "chars": 19290,
+   "dur_min": 69.8,
+   "chars_per_min": 276.4,
+   "lines": 173,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "06_11403292null01f7fa85b13b12bf",
+   "chars": 15291,
+   "dur_min": 64.1,
+   "chars_per_min": 238.5,
+   "lines": 157,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_11817560null8791912ad505da11",
+   "chars": 18820,
+   "dur_min": 64.9,
+   "chars_per_min": 290.0,
+   "lines": 160,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_20181210203852098",
+   "chars": 26726,
+   "dur_min": 98.4,
+   "chars_per_min": 271.6,
+   "lines": 238,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "06_2409349920181028203557",
+   "chars": 14935,
+   "dur_min": 81.2,
+   "chars_per_min": 183.9,
+   "lines": 211,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_3038403920181027204012",
+   "chars": 29095,
+   "dur_min": 115.5,
+   "chars_per_min": 251.9,
+   "lines": 289,
+   "max_repeat": 4,
+   "issues": []
+  },
+  {
+   "id": "06_3038403920181110203758",
+   "chars": 32765,
+   "dur_min": 131.1,
+   "chars_per_min": 249.9,
+   "lines": 347,
+   "max_repeat": 7,
+   "issues": [
+    "复读循环×7"
+   ]
+  },
+  {
+   "id": "06_NLP之话题技巧上1堆下切平行",
+   "chars": 93,
+   "dur_min": 0.1,
+   "chars_per_min": 930.0,
+   "lines": 4,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "06_一次TD案例上",
+   "chars": 28452,
+   "dur_min": 130.9,
+   "chars_per_min": 217.4,
+   "lines": 278,
+   "max_repeat": 4,
+   "issues": []
+  },
+  {
+   "id": "06_一次性TD下楚王",
+   "chars": 15398,
+   "dur_min": 61.9,
+   "chars_per_min": 248.8,
+   "lines": 138,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_从菜鸟不断进阶的提升过程陈墨",
+   "chars": 17065,
+   "dur_min": 92.6,
+   "chars_per_min": 184.3,
+   "lines": 178,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_女性分类B",
+   "chars": 9164,
+   "dur_min": 53.0,
+   "chars_per_min": 172.9,
+   "lines": 121,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "06_女性解码A",
+   "chars": 11665,
+   "dur_min": 61.7,
+   "chars_per_min": 189.1,
+   "lines": 148,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "06_如何打造一秒吸引女生的展示面",
+   "chars": 10263,
+   "dur_min": 64.8,
+   "chars_per_min": 158.4,
+   "lines": 120,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "06_泡学中不能犯的错误楚王",
+   "chars": 10049,
+   "dur_min": 42.4,
+   "chars_per_min": 237.0,
+   "lines": 96,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_白鹤导师精讲搭讪",
+   "chars": 10869,
+   "dur_min": 47.0,
+   "chars_per_min": 231.3,
+   "lines": 106,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_第六术极限引诱精剪版",
+   "chars": 24960,
+   "dur_min": 85.9,
+   "chars_per_min": 290.6,
+   "lines": 215,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_聊天实战案例讲解楚王",
+   "chars": 14761,
+   "dur_min": 60.1,
+   "chars_per_min": 245.6,
+   "lines": 143,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "06_速推背后的的真正奥秘案例上被封那部分",
+   "chars": 706,
+   "dur_min": 4.5,
+   "chars_per_min": 156.9,
+   "lines": 12,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "06_速推背后的真正原理和奥秘案例下",
+   "chars": 27399,
+   "dur_min": 116.5,
+   "chars_per_min": 235.2,
+   "lines": 305,
+   "max_repeat": 5,
+   "issues": []
+  },
+  {
+   "id": "06_魅惑术5小时压迫性表白案例A",
+   "chars": 26068,
+   "dur_min": 94.2,
+   "chars_per_min": 276.7,
+   "lines": 239,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_魅惑术5小时压迫性表白案例B",
+   "chars": 25327,
+   "dur_min": 98.5,
+   "chars_per_min": 257.1,
+   "lines": 252,
+   "max_repeat": 4,
+   "issues": []
+  },
+  {
+   "id": "06_魅惑术之如何邀约让妹子无法拒绝你",
+   "chars": 13524,
+   "dur_min": 47.7,
+   "chars_per_min": 283.5,
+   "lines": 119,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_魅惑术大战D罩杯让你做真正的男人",
+   "chars": 23265,
+   "dur_min": 81.2,
+   "chars_per_min": 286.5,
+   "lines": 197,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_魅惑术第三术之诱饵呈现",
+   "chars": 20308,
+   "dur_min": 82.5,
+   "chars_per_min": 246.2,
+   "lines": 189,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_魅惑术第五术门槛设定",
+   "chars": 29897,
+   "dur_min": 110.9,
+   "chars_per_min": 269.6,
+   "lines": 271,
+   "max_repeat": 4,
+   "issues": []
+  },
+  {
+   "id": "06_魅惑术第四术初始驯服",
+   "chars": 29376,
+   "dur_min": 109.8,
+   "chars_per_min": 267.5,
+   "lines": 265,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "06_魅惑术高阶玩法大战微商女",
+   "chars": 33960,
+   "dur_min": 122.4,
+   "chars_per_min": 277.5,
+   "lines": 285,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_魅惑术高阶玩法大战微商高分妹上",
+   "chars": 33444,
+   "dur_min": 122.4,
+   "chars_per_min": 273.2,
+   "lines": 287,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "06_魅惑术高阶玩法大战微商高分妹下输出StereoOut",
+   "chars": 20293,
+   "dur_min": 66.3,
+   "chars_per_min": 306.1,
+   "lines": 159,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "07_",
+   "chars": 2221,
+   "dur_min": 15.2,
+   "chars_per_min": 146.1,
+   "lines": 30,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "07_~2",
+   "chars": 1814,
+   "dur_min": 17.1,
+   "chars_per_min": 106.1,
+   "lines": 29,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "07_~3",
+   "chars": 2581,
+   "dur_min": 20.4,
+   "chars_per_min": 126.5,
+   "lines": 39,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "07_~4",
+   "chars": 3353,
+   "dur_min": 23.8,
+   "chars_per_min": 140.9,
+   "lines": 48,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "07_~5",
+   "chars": 52,
+   "dur_min": 24.8,
+   "chars_per_min": 2.1,
+   "lines": 3,
+   "max_repeat": 1,
+   "issues": [
+    "疑似空转/纯音乐"
+   ]
+  },
+  {
+   "id": "07_资源收集",
+   "chars": 2455,
+   "dur_min": 20.6,
+   "chars_per_min": 119.2,
+   "lines": 31,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "07_高阶理论上",
+   "chars": 8574,
+   "dur_min": 32.9,
+   "chars_per_min": 260.6,
+   "lines": 91,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "07_高阶理论下",
+   "chars": 11145,
+   "dur_min": 42.4,
+   "chars_per_min": 262.9,
+   "lines": 110,
+   "max_repeat": 4,
+   "issues": []
+  },
+  {
+   "id": "07_高阶理论中",
+   "chars": 4748,
+   "dur_min": 20.4,
+   "chars_per_min": 232.7,
+   "lines": 55,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "08_36D珠海金融女全微信zlong633",
+   "chars": 19034,
+   "dur_min": 69.5,
+   "chars_per_min": 273.9,
+   "lines": 165,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "08_9月23号直播答疑mp4",
+   "chars": 21060,
+   "dur_min": 89.0,
+   "chars_per_min": 236.6,
+   "lines": 216,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "08_一天聊成女朋友的核心逻辑微信",
+   "chars": 17379,
+   "dur_min": 54.4,
+   "chars_per_min": 319.5,
+   "lines": 140,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "08_一次聊天19岁小可爱深夜打车来我家更多资料+微信zlon",
+   "chars": 15669,
+   "dur_min": 58.5,
+   "chars_per_min": 267.8,
+   "lines": 140,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "08_全陈白云mp4",
+   "chars": 19461,
+   "dur_min": 77.1,
+   "chars_per_min": 252.4,
+   "lines": 192,
+   "max_repeat": 4,
+   "issues": []
+  },
+  {
+   "id": "08_大战拜金女",
+   "chars": 7446,
+   "dur_min": 29.6,
+   "chars_per_min": 251.6,
+   "lines": 71,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "08_如何实现零成本谈恋爱",
+   "chars": 20873,
+   "dur_min": 89.7,
+   "chars_per_min": 232.7,
+   "lines": 203,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "08_宁波小白领千里送mp4",
+   "chars": 19723,
+   "dur_min": 65.8,
+   "chars_per_min": 299.7,
+   "lines": 160,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "08_答疑专场mp4",
+   "chars": 20717,
+   "dur_min": 85.6,
+   "chars_per_min": 242.0,
+   "lines": 200,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "08_长期关系框架的设定mp4",
+   "chars": 14444,
+   "dur_min": 53.9,
+   "chars_per_min": 268.0,
+   "lines": 129,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "08_长沙168大长腿案例mp4",
+   "chars": 18963,
+   "dur_min": 65.4,
+   "chars_per_min": 290.0,
+   "lines": 163,
+   "max_repeat": 4,
+   "issues": []
+  },
+  {
+   "id": "08_龙岗健身教练mp4",
+   "chars": 11940,
+   "dur_min": 39.1,
+   "chars_per_min": 305.4,
+   "lines": 103,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "NLP-心锚",
+   "chars": 3599,
+   "dur_min": 0,
+   "chars_per_min": null,
+   "lines": 50,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "一天聊成-20句话定关系",
+   "chars": 4919,
+   "dur_min": 0,
+   "chars_per_min": null,
+   "lines": 45,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "控心禁术2.0-属性释放",
+   "chars": 15094,
+   "dur_min": 0,
+   "chars_per_min": null,
+   "lines": 187,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "撩术-核心技巧",
+   "chars": 13196,
+   "dur_min": 0,
+   "chars_per_min": null,
+   "lines": 129,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "撩术-聊天基座",
+   "chars": 8556,
+   "dur_min": 0,
+   "chars_per_min": null,
+   "lines": 806,
+   "max_repeat": 2,
+   "issues": [
+    "疑似截断（末行过短无标点）"
+   ]
+  },
+  {
+   "id": "直播-一天聊成的核心逻辑",
+   "chars": 17379,
+   "dur_min": 0,
+   "chars_per_min": null,
+   "lines": 140,
+   "max_repeat": 1,
+   "issues": []
+  },
+  {
+   "id": "私教-五维话术",
+   "chars": 7769,
+   "dur_min": 0,
+   "chars_per_min": null,
+   "lines": 91,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "速约五术-引诱术",
+   "chars": 8900,
+   "dur_min": 0,
+   "chars_per_min": null,
+   "lines": 81,
+   "max_repeat": 2,
+   "issues": []
+  },
+  {
+   "id": "魅惑术-人格颠覆",
+   "chars": 19290,
+   "dur_min": 0,
+   "chars_per_min": null,
+   "lines": 173,
+   "max_repeat": 3,
+   "issues": []
+  },
+  {
+   "id": "魅惑术-女性解码",
+   "chars": 11665,
+   "dur_min": 0,
+   "chars_per_min": null,
+   "lines": 148,
+   "max_repeat": 1,
+   "issues": []
+  }
+ ]
+}

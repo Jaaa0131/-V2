@@ -1,0 +1,34 @@
+TOTAL CJK=4309
+
+SEC 一、这一集在讲什么  cjk=705
+SEC 二、可复用的原话  cjk=1455
+SEC 三、框架步骤  cjk=412
+SEC 四、讲师现场判断依据  cjk=693
+SEC 五、失效点  cjk=476
+SEC 六、接口  cjk=432
+
+QUOTES:
+OK  1 | 讨好的时机 | cjk=44
+OK  2 | 空窗期≠对你开窗 | cjk=33
+OK  3 | 主动只是没给你 | cjk=31
+OK  4 | 好感度的读法 | cjk=19
+OK  5 | 反馈才是依据 | cjk=26
+OK  6 | 关键词绕回自己 | cjk=26
+OK  7 | 模糊测试 | cjk=21
+OK  8 | 复格 | cjk=19
+OK  9 | 反向压迫 | cjk=30
+OK  10 | 没有 IOI 就抬框架 | cjk=31
+OK  11 | IOD 的根因 | cjk=18
+OK  12 | IOI 要回 IOI | cjk=28
+OK  13 | 可得性与升级 | cjk=21
+OK  14 | 问问题＝做可得性 | cjk=17
+OK  15 | 意图声明加对冲 | cjk=21
+OK  16 | 反向测试 | cjk=19
+OK  17 | 不给拒绝的机会 | cjk=30
+MISS 18 | 不反驳的含义 | cjk=16
+    Q= 如果不反驳就说明他不能在外面过夜
+OK  19 | 两个分支 | cjk=25
+OK  20 | 让她来 | cjk=24
+OK  21 | 窗口才是点位 | cjk=19
+OK  22 | 六个 IOI 再给可得性 | cjk=19
+OK  23 | 发生关系前不花钱 | cjk=23

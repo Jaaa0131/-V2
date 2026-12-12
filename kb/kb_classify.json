@@ -1,0 +1,125 @@
+{
+  "source": ["魅惑术-第一术-女性解码", "魅惑术-第七术-人格颠覆"],
+  "core": "三个冲突（时间/性观念/身份）逼出三条主导策略轴；读她此刻的主导策略，决定节奏与内容，不给她下人格结论。",
+  "axes": [
+    {
+      "axis": "时间线",
+      "conflict": "生物本能想慢挑高价值 vs 社会压力暗示时间有限",
+      "classes": [
+        {"code": "TESTER", "name": "测试者", "def": "同时接触多个男性，从中挑最合适的；不把鸡蛋放一个篮子",
+         "signals": ["身边男性朋友多", "邀约永远给不出具体时间", "给一点希望但不落实", "会伪装成投资者"],
+         "needs": ["追逐感", "被证明她有市场", "稀缺与不确定"],
+         "turn_off": ["过快给确定性", "天天报到", "把她当唯一"],
+         "pace": "慢，且不能给承诺"},
+        {"code": "INVESTOR", "name": "投资者", "def": "只深入一个人，把有潜质的人培养成理想男友",
+         "signals": ["只跟一个人深入", "主动安排具体见面", "粘人", "会紧张你的反应"],
+         "needs": ["被认出潜质", "被引导", "稳定长期"],
+         "turn_off": ["敷衍", "多头暧昧", "不愿被带着走"],
+         "pace": "快，给潜质认可"}
+      ]
+    },
+    {
+      "axis": "性爱线",
+      "conflict": "想享受性 vs 创伤与负面评价的压力",
+      "classes": [
+        {"code": "DENIER", "name": "否认者", "def": "对性与相关记忆采用删除策略，维持正面形象",
+         "signals": ["抗拒聊性", "需要完整流程铺垫", "亲密后投入更多", "小秘密多", "用善意的谎维持形象"],
+         "needs": ["安全感", "被尊重", "确定关系"],
+         "turn_off": ["跳过铺垫聊性", "把亲密当谈资", "公开化"],
+         "pace": "慢，流程一步不能跳"},
+        {"code": "EXPLAINER", "name": "辩解者", "def": "对性降权，「这没什么大不了」",
+         "signals": ["不回避也不郑重", "会测试你的底线", "亲密后态度可能急转", "不把亲密等同承诺"],
+         "needs": ["你稳得住", "不索取", "平等"],
+         "turn_off": ["暴露需求感", "把亲密当凭证索要关系", "患得患失"],
+         "pace": "快，但不给承诺；接住她的测试"}
+      ]
+    },
+    {
+      "axis": "身份线",
+      "conflict": "母性驱力想照顾家庭 vs 社会要求独立自足",
+      "classes": [
+        {"code": "REALIST", "name": "现实主义", "def": "靠自己和事业获取安全，家庭环境让她不信任男性承诺",
+         "signals": ["聊规划与收入", "争框架", "工作强度高", "问你的实际能力"],
+         "needs": ["可靠", "能力", "扛得住事"],
+         "turn_off": ["空承诺", "只谈感受不谈现实", "卖惨"],
+         "pace": "中速，用事实说话"},
+        {"code": "IDEALIST", "name": "理想主义", "def": "家庭温暖，敢幻想，追求浪漫与唯一",
+         "signals": ["聊画面与感受", "谈对爱情的想象", "容易被细节打动"],
+         "needs": ["画面感", "被理解", "唯一性"],
+         "turn_off": ["只有条件没有情绪", "套路感", "现实算计"],
+         "pace": "慢热，重故事与情绪"}
+      ]
+    }
+  ],
+  "combinations": [
+    {"code": "TESTER+DENIER+REALIST", "give": ["可靠", "稀缺感"], "pace": "慢·长线", "trap": "给确定性太快变卫星"},
+    {"code": "TESTER+DENIER+IDEALIST", "give": ["浪漫", "稀缺感"], "pace": "慢但要画面", "trap": "只讲条件显得无趣"},
+    {"code": "TESTER+EXPLAINER+REALIST", "give": ["能力对等", "不追"], "pace": "快但不给承诺", "trap": "用承诺换亲密"},
+    {"code": "TESTER+EXPLAINER+IDEALIST", "give": ["体验与趣味", "不黏"], "pace": "快", "trap": "一表白就降温"},
+    {"code": "INVESTOR+DENIER+REALIST", "give": ["稳定", "可信任"], "pace": "慢热走流程", "trap": "过快推进被出局"},
+    {"code": "INVESTOR+DENIER+IDEALIST", "give": ["深聊", "唯一性"], "pace": "中速走心", "trap": "只展示不交心停在表面"},
+    {"code": "INVESTOR+EXPLAINER+REALIST", "give": ["实力", "平等"], "pace": "中快", "trap": "卖惨被看轻"},
+    {"code": "INVESTOR+EXPLAINER+IDEALIST", "give": ["真实故事", "情绪起伏"], "pace": "中速", "trap": "只有套路没有故事"}
+  ],
+  "signal_table": [
+    {"behavior": "邀约永远给不出具体时间", "points_to": "TESTER", "confidence": 0.8, "counter_example": "她确实在异地/排班不定，会给替代时间"},
+    {"behavior": "她主动安排时间地点", "points_to": "INVESTOR", "confidence": 0.75, "counter_example": "她只是办事路过顺手"},
+    {"behavior": "回得慢但内容长", "points_to": "忙，不是无兴趣", "confidence": 0.7, "counter_example": "内容长但全是公事"},
+    {"behavior": "抗拒任何与关系/身体有关的话题", "points_to": "DENIER", "confidence": 0.6, "counter_example": "她只是跟你不熟，换谁问都抗拒"},
+    {"behavior": "会测试你的底线（迟到、放鸽子、突然冷淡）", "points_to": "EXPLAINER", "confidence": 0.55, "counter_example": "她只是在处理自己的情绪"},
+    {"behavior": "主动聊收入/规划/工作强度", "points_to": "REALIST", "confidence": 0.7, "counter_example": "她做招聘/HR，职业习惯"},
+    {"behavior": "主动聊「以后的画面」", "points_to": "IDEALIST", "confidence": 0.7, "counter_example": "她在写小说/做内容"},
+    {"behavior": "聊天里一直跟你争对错", "points_to": "REALIST", "confidence": 0.6, "counter_example": "她只是话题较真，不代表人格"},
+    {"behavior": "亲密后投入明显变多", "points_to": "DENIER", "confidence": 0.6, "counter_example": "也可能只是当时情绪好"},
+    {"behavior": "亲密后态度转冷", "points_to": "EXPLAINER", "confidence": 0.55, "counter_example": "也可能她事后后悔或害怕，需要沟通而非分类"},
+    {"behavior": "身边男性朋友多且保持暧昧", "points_to": "TESTER", "confidence": 0.6, "counter_example": "行业社交，工作需要"},
+    {"behavior": "很粘人、频繁确认你的状态", "points_to": "INVESTOR", "confidence": 0.65, "counter_example": "焦虑型依恋，需区分投入与索取"},
+    {"behavior": "对细节（小礼物/一句具体的话）反应强烈", "points_to": "IDEALIST", "confidence": 0.6, "counter_example": "所有人都喜欢被记住细节"},
+    {"behavior": "明确拒绝某件事后不再提", "points_to": "边界清晰", "confidence": 0.9, "counter_example": "无——拒绝就是拒绝"},
+    {"behavior": "她说「我们算什么」", "points_to": "关系要定义（多出现在 INVESTOR）", "confidence": 0.7, "counter_example": "也可能只是试探你的态度"}
+  ],
+  "personality_flip": {
+    "principle": "前面维持强框架，此处露出反面：完整人格（正面+反面）→ 心与心交流 → 建立安全感 → 唯一性 → 激发保护欲。前提是吸引已经建立。",
+    "steps": [
+      "深层次信息交换：家庭信息（父母/兄弟姐妹的具体关系细节）",
+      "童年往事：用讲故事的方式，一件带画面的小事",
+      "命运叙事/引经据典：只当调味，不做主线，必须真实",
+      "引导她交换：你说完，她讲她的童年与家庭",
+      "说出来：这些话我只对你说过"
+    ],
+    "hard_rules": ["不是比惨：负面处境 + 正面态度（我怎么走出来的）", "必须真实，编的讲不出情绪", "只做一次，做完回到正常节奏"],
+    "fail_signals": [
+      {"signal": "她安慰完就冷场", "cause": "只给脆弱没给战胜", "fix": "补结局"},
+      {"signal": "一路互相比惨", "cause": "掉进消耗", "fix": "主动收回轻松话题"},
+      {"signal": "她听过同一个故事两遍", "cause": "唯一性破产", "fix": "不再复用，换真实的新事"},
+      {"signal": "她反应平淡", "cause": "前置吸引不足", "fix": "退回上一阶段补吸引"}
+    ]
+  },
+  "dynamic": [
+    "测试者↔投资者会互转，按最近两周行为判定，不按历史",
+    "否认者/辩解者会被你给的安全感改变",
+    "现实主义/理想主义最稳定，但会随人生阶段漂移",
+    "她对别人和对你的分类可以不同：只观察她对你的行为"
+  ],
+  "misjudge": [
+    {"pattern": "回得慢=没兴趣", "consequence": "焦虑加码或过早放弃", "early_warning": "看她内容长度"},
+    {"pattern": "礼貌=兴趣", "consequence": "越界", "early_warning": "她从不反问"},
+    {"pattern": "测试者当投资者", "consequence": "长期当卫星", "early_warning": "邀约永远无具体时间"},
+    {"pattern": "辩解者=可以随便", "consequence": "越界出局", "early_warning": "她不回避话题≠同意任何事"},
+    {"pattern": "穿着/去夜店=短期属性", "consequence": "判断全错且冒犯", "early_warning": "看她怎么处理别人的越界"},
+    {"pattern": "拒聊性=保守", "consequence": "跳步推进被拉黑", "early_warning": "她只是这一轴的态度"},
+    {"pattern": "事业强=不需要感情", "consequence": "只谈条件不谈情绪", "early_warning": "她也在问「能照顾我吗」"},
+    {"pattern": "黏人=要哄", "consequence": "过度付出", "early_warning": "投资人的黏是投入不是索取"},
+    {"pattern": "争框架=不喜欢你", "consequence": "退让变讨好", "early_warning": "她的争是习惯不是拒绝"},
+    {"pattern": "用分类解释她一切行为", "consequence": "停止观察", "early_warning": "你开始预测她而非听她"}
+  ],
+  "obsolete": [
+    {"advice": "用性经历数量判类型（辩解者/否认者）", "why": "不可靠且带偏见，会直接降低你对她的尊重", "replace": "只看当下行为：边界处理、投入程度、给不给具体安排"},
+    {"advice": "把受害者不揭发解释为「心理机制强制删除」", "why": "对创伤的错误归因，且会被用成「她不说就是愿意」", "replace": "没有明确同意=没有同意；不解读、不推测、不试探"},
+    {"advice": "「测试者会伪装成投资者」「女人最终都找老实人」", "why": "把个体行为上升为女性本质", "replace": "描述这个人的相处模式，不推广到群体"},
+    {"advice": "三轴决定一切", "why": "人还有情绪、处境、对你的真实感受", "replace": "三轴定节奏，不定结论；每次对话重新观察"},
+    {"advice": "单亲/家庭结构推断现实主义者", "why": "准确率低且冒犯", "replace": "直接问她对稳定与依靠的看法"},
+    {"advice": "人格颠覆可以反复用", "why": "第二次就是情绪吸血鬼", "replace": "一次，且真实；长期靠持续的真实一致"}
+  ],
+  "consent_note": "本文件的分类只用于减少误判与越界。任何把「她拒绝但其实想要」当作依据的用法，都已越过同意边界。"
+}

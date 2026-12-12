@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
+<title>魅男体系 · 知识图谱</title>
+<style>
+:root{
+  --bg:#0b1015; --bg2:#0f1620; --line:#2a3a4a; --fg:#dfe9f3; --muted:#7d8fa3;
+  --c1:#4ea1ff; --c2:#42d392; --c3:#ffb454; --c4:#ff6b8b; --c5:#b78cff; --c6:#41d3d3;
+  --card:#131c26; --sel:#1e2c3b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+#hud{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;
+  padding:10px 12px;background:linear-gradient(180deg,#0b1015f2,#0b1015aa 70%,#0b101500)}
+#hud .t{font-weight:600;font-size:15px;flex:0 0 auto}
+#search{flex:1 1 auto;min-width:0;height:34px;border-radius:17px;border:1px solid var(--line);
+  background:#0d141c;color:var(--fg);padding:0 14px;font-size:14px;outline:none}
+#search:focus{border-color:var(--c1)}
+.btn{height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:#0d141c;
+  color:var(--fg);font-size:13px;cursor:pointer;white-space:nowrap}
+.btn:active{background:var(--sel)}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}
+svg{width:100%;height:100%;display:block}
+.node rect{fill:var(--card);stroke:#31465c;stroke-width:1.2;rx:10}
+.node text{fill:var(--fg);font-size:13px;dominant-baseline:middle;pointer-events:none;user-select:none}
+.node{cursor:pointer}
+.node.collapsed rect{stroke-dasharray:4 3}
+.node.hit rect{stroke:var(--c3);stroke-width:2.5}
+.node.sel rect{fill:var(--sel);stroke:var(--c1);stroke-width:2.5}
+.node .cnt{fill:var(--muted);font-size:11px}
+.link{fill:none;stroke:var(--line);stroke-width:1.4}
+.link.sel{stroke:var(--c1);stroke-width:2}
+#panel{position:fixed;z-index:15;right:12px;bottom:12px;width:min(420px,calc(100% - 24px));
+  max-height:46vh;overflow:auto;background:#101a24ee;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;backdrop-filter:blur(8px);display:none}
+#panel h3{margin:0 0 6px;font-size:15px;color:var(--c1)}
+#panel .note{white-space:pre-wrap;color:#c6d5e4;font-size:13px}
+#panel .cat{display:inline-block;font-size:11px;color:#0b1015;background:var(--c2);
+  border-radius:8px;padding:1px 7px;margin-bottom:8px}
+#panel .close{position:absolute;top:10px;right:12px;color:var(--muted);cursor:pointer;font-size:18px}
+#legend{position:fixed;left:12px;bottom:12px;z-index:14;font-size:11px;color:var(--muted);
+  background:#0b1015cc;border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;gap:10px;flex-wrap:wrap}
+#legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+@media (max-width:600px){#hud .t{display:none}}
+</style>
+</head>
+<body>
+<script>window.onerror=function(m,s,l,c){var d=document.createElement("pre");d.id="errbox";d.textContent=(m+" @"+l+":"+c);document.body.appendChild(d);};</script><div id="hud">
+  <div class="t">魅男体系 · 知识图谱</div>
+  <input id="search" placeholder="搜索节点 / 术语（例：IOI、废测、展示面）">
+  <button class="btn" id="btnFit">居中</button>
+  <button class="btn" id="btnExpand">全展开</button>
+  <button class="btn" id="btnCollapse">折叠</button>
+</div>
+<div id="stage"><svg id="svg"><g id="viewport"><g id="links"></g><g id="nodes"></g></g></svg></div>
+<div id="panel"><span class="close" id="pclose">×</span><div id="pbody"></div></div>
+<div id="legend"></div>
+
+<script>
+const DATA = {"title": "魅男体系 · 知识图谱", "note": "整套 171 小时课程 + 教材 + 186 张聊天截图提炼出的结构化知识地图。点任意节点看说明；搜索框可搜术语。", "children": [{"id": "p0", "label": "00 学习路径", "cat": "入口", "note": "先建立判断力，再学技术。跳过内功直接背话术 = 变成背台词的机器。", "children": [{"id": "p0-1", "label": "阶段0 校准（1h）", "note": "《恋爱学应该怎么学·新手必听》+《恋爱真的需要学习吗》+《你成为备胎的根本原因》。目的：先知道这套体系在解决什么问题。"}, {"id": "p0-2", "label": "阶段1 内功（6h）", "note": "NLP 大脑升维 6 集（认知层次/信念/情绪/心锚）+ 帝王属性 + 浪子属性。所有话术都建立在「你是个什么人」之上。"}, {"id": "p0-3", "label": "阶段2 展示面（4h）", "note": "四维展示面 + 资源收集 + 拍照/外形。产出：自己的展示面诊断清单。"}, {"id": "p0-4", "label": "阶段3 聊天（8h，核心）", "note": "30分钟聊天技巧 + 核心技巧 + 方向感 + 五维话术 + 三步骤 + 互动框架。产出：自己的开场库/延伸库/情绪库各 20 条。"}, {"id": "p0-5", "label": "阶段4 分类（5h）", "note": "ABCD 女性分类 + 双向分类系统 + 核心需求 + 女性解码。同一个话术对不同类型的人效果相反。"}, {"id": "p0-6", "label": "阶段5 推进（8h）", "note": "速约五术 + 20句话定关系 + 控心禁术 1.0/2.0。产出：从加微到约出来的完整流程图。"}, {"id": "p0-7", "label": "阶段6 复盘（10h，按需）", "note": "直播案例 4–6 集 + 楚王实战录音。每集按四行模板复盘。"}, {"id": "p0-8", "label": "阶段7 亲密（2h）", "note": "前戏/中戏/后戏技术手册，独立成篇。"}]}, {"id": "p1", "label": "01 心法（NLP 底层）", "cat": "内功", "note": "课程把它叫「大脑升维」。看似玄，实际是整套话术的底层操作系统：你怎么看世界，决定你在关系里怎么反应。", "children": [{"id": "p1-1", "label": "认知层次", "note": "环境→行为→能力→信念价值观→身份→系统 六层。课程用它解释为什么只改「行为」的男生永远卡住：问题在身份层。"}, {"id": "p1-2", "label": "NLP 高效学习法", "note": "暗示式学习 + 状态管理：先进入状态再学技术，否则学的是知识不是能力。"}, {"id": "p1-3", "label": "信念系统植入", "note": "换一套看待世界的眼光。课程强调：限制性信念（我不够高/不够帅/没钱）是自我实现的预言。"}, {"id": "p1-4", "label": "解除大脑封印 · 做情绪的主人", "note": "情绪不是被事件决定，是被解释决定。被女生已读不回 → 解释成「她没空」还是「我不行」，结果完全不同。"}, {"id": "p1-5", "label": "解析大脑运作 · 破解大脑BUG", "note": "大脑的趋利避害机制在社交里会误报：把「可能的拒绝」当成「确定的危险」→ 所以会紧张、会过度用力。"}, {"id": "p1-6", "label": "心锚（Anchor）", "note": "把某个状态与一个刺激绑定（手势/画面/语气），之后用同一刺激唤起状态。原理是条件反射。用在自己身上：上场前定心；用在互动里：把轻松感和你的某个动作绑定。", "children": [{"id": "p1-6-1", "label": "设置四步", "note": "①进入强烈状态 ②在峰值瞬间给刺激 ③重复多次 ④用同一刺激测试是否唤起。"}, {"id": "p1-6-2", "label": "风险", "note": "在对方情绪低谷时给刺激，会把负状态锚定到你身上——这是课程里没强调但最常见的翻车点。"}]}]}, {"id": "p2", "label": "02 自我建设", "cat": "内功", "note": "课程把男性吸引力分成「属性」：帝王（掌控/资源/秩序）与浪子（自由/不羁/神秘）。二者是可切换的表演，但底层必须是真实的自我建设，否则一眼假。", "children": [{"id": "p2-1", "label": "帝王属性", "note": "核心是「我说了算」的稳定感：节奏由我定、边界清晰、不解释、不讨好。不是霸道，是稳定。32 集音频拆得很细。"}, {"id": "p2-2", "label": "浪子属性", "note": "核心是「我不需要你也能很好」的自由感：有生活、有热爱、不黏、有不可预测性。58 集音频。"}, {"id": "p2-3", "label": "属性颠覆", "note": "单一属性会被归类（暖男/渣男），交替释放才形成张力：帝王做久了冷，浪子做久了飘。控心禁术 2.0 的核心技术。"}, {"id": "p2-4", "label": "气场（身体层）", "note": "气场=身体气场×心灵气场，乘法。可执行：伸展10式、收腹10秒×10、拱腰10次/日、深呼吸、镜子练习22.5小时。", "children": [{"id": "p2-4-1", "label": "身体气场18条姿势", "note": "详见 notes/11：舒展肩部、抬头、占据空间、放慢动作、稳定眼神 3–4 秒…"}, {"id": "p2-4-2", "label": "玄学部分（标注无实证）", "note": "一米气场圆、心灵颜色、太阳神经丛、气场相克——作者说法，无实证，别当承诺用。"}]}, {"id": "p2-5", "label": "四维展示面", "note": "照片/朋友圈/Vlog/文字 四个维度。铁律：酷 + 自然；一套 6–9 张里摆拍不超过 2 张，至少 1 张原相机直出。"}, {"id": "p2-6", "label": "外形改造", "note": "性价比排序：体态 > 发型 > 皮肤/气味 > 衣着（简单即帅：短款夹克/牛仔/长大衣 + 棒球帽项链眼镜点睛）> 器械。"}, {"id": "p2-7", "label": "资源收集", "note": "通杀绝技第一课：不是「养鱼」，是把「认识新的人」变成日常动作。渠道与话术见原课。"}]}, {"id": "p3", "label": "03 女性认知", "cat": "判断", "note": "两套体系并存：楚王的「三轴八类」（时间线/性爱线/身份线）与魅男的「ABCD 分级」。前者定节奏与内容，后者定要不要投入。", "children": [{"id": "p3-0", "label": "三个冲突（分类的根）", "note": "时间冲突（想慢慢挑 vs 时间不多）→ 测试者/投资者；性观念冲突（想享受 vs 羞耻与创伤）→ 否认者/辩解者；身份冲突（母性 vs 独立）→ 现实主义/理想主义。她不是在选人，是在解三道无解的题。"}, {"id": "p3-c1", "label": "时间线：测试者 / 投资者", "note": "测试者：同时接触多人、永远给不出具体时间、给希望不落实、会伪装成投资者 → 慢、给稀缺、别给确定性。投资者：只深入一人、主动安排、粘人 → 快、给「你看到了我的潜质」。"}, {"id": "p3-c2", "label": "性爱线：否认者 / 辩解者", "note": "否认者：抗拒聊关系与身体、需要完整流程、亲密后投入更多 → 慢，安全感先行。辩解者：不回避也不郑重、会测试你的底线、亲密后可能转冷 → 不暴露需求、接住测试。"}, {"id": "p3-c3", "label": "身份线：现实主义 / 理想主义", "note": "现实主义：聊规划收入、争框架、怕没人能照顾她 → 给可靠与能力。理想主义：聊画面与感受、向往唯一 → 给画面、被理解、唯一性。这条轴最稳定、最难改。"}, {"id": "p3-8", "label": "八类组合表", "note": "2×2×2：填两轴定节奏，第三轴定内容。详见 notes/13 第四节的大表。"}, {"id": "p3-flip", "label": "人格颠覆（第七术）", "note": "强框架之后露出反面：真实脆弱 + 我战胜了它 + 只对你说过 → 她交换她的故事 → 从表演变成交流。硬约束：不比惨、必须真实、只做一次。"}, {"id": "p3-1", "label": "ABCD 分级（魅男体系）", "note": "按「吸引难度 × 关系属性」分。A=高价值高难度、B=高价值易接触、C=普通难度低、D=短期属性强。用来决定「值不值得投入」，不是贴人格标签。", "children": [{"id": "p3-1-1", "label": "判断依据", "note": "看回应长度、主动提问次数、愿不愿意给具体信息、拒绝的方式（软拒/硬拒/不拒）。"}, {"id": "p3-1-2", "label": "误判代价", "note": "把短期属性当长期追=被当舔狗；把长期属性当短期推进=被拉黑。"}]}, {"id": "p3-2", "label": "双向分类系统", "note": "她的属性 × 你的位置（奖品/追求者）二维矩阵。位置是聊出来的，不是天生的。"}, {"id": "p3-4", "label": "废测（Shit Test）", "note": "她抛出的试探性问题（你多大了/你是不是对谁都这样/你好矮）。本质是筛选：看你会不会慌。破法：不解释、转框架、给她没料到的回答。", "children": [{"id": "p3-4-1", "label": "一致性测试", "note": "她验证你说的和做的是否一致。原则：说了就做，做不到就别说。"}, {"id": "p3-4-2", "label": "误用", "note": "把所有问题都当废测去怼=攻击性。区分标准：她好奇还是挑衅，看语气和后续。"}]}]}, {"id": "p4", "label": "04 聊天技术", "cat": "技术", "note": "整套课程的落点在这里。核心不是话术库，是三个目的 + 一条阶梯。", "children": [{"id": "p4-1", "label": "三个目的", "note": "每句话都该服务其中之一，否则就是闲聊，闲聊=进友谊区。", "children": [{"id": "p4-1-1", "label": "探测窗口", "note": "她现在有没有兴趣、想不想谈恋爱、处在什么处境。方法：给一个小钩子（朋友圈/第三方话题），看她接不接、接多长。"}, {"id": "p4-1-2", "label": "释放价值", "note": "吸引的本质是「你的价值刚好是她的需求」。三条路径：朋友圈释放、聊天中带出、框架（奖品性）。"}, {"id": "p4-1-3", "label": "升级关系", "note": "推拉 + 按对方反馈校准 + 让她「加入」对话（她只回「哦」= 没加入）。"}]}, {"id": "p4-2", "label": "三条禁忌", "note": "①刚认识暴露需求感（=低价值）②连环问（她不回不取决于你发多少）③一个话题没聊完就跳到下一个。"}, {"id": "p4-3", "label": "关键词联想", "note": "聊不下去时用词延伸：吃的→美食→披萨/蛋糕/火锅→哪家店→一起去过哪。避免大脑空白。"}, {"id": "p4-4", "label": "每次提问必须带出价值", "note": "问之前先想好「她怎么回，我怎么接出价值」。问完她答完立刻问下一个 = 查户口。"}, {"id": "p4-5", "label": "奖品性框架", "note": "「机会是我给你的，不是你给我的」。例：她说我适合做饭 → 你说「看来你需要一个机会」。核心是不追、不解释、把自己的时间当资源。", "children": [{"id": "p4-5-1", "label": "框架争夺", "note": "她说「你是不是想泡我」→ 不否认不承认，改问题：「你先说说你哪里值得我泡」。"}, {"id": "p4-5-2", "label": "新手红线", "note": "课程自己承认：推拉与框架新手把握不好尺度——推一下推开、拉一下跪舔。新手先做「渐进探测」。"}]}, {"id": "p4-6", "label": "推拉", "note": "先给一点再收回，制造情绪落差。例：「你怎么这么会聊」+「可惜我打游戏不理人」。课程原话：适当推适当拉有利于升级，但新手慎用。"}, {"id": "p4-7", "label": "五维话术", "note": "五维=陈述/提问/情绪/价值/场景 五个维度的话术组合。核心是别只用「提问」这一个维度。"}, {"id": "p4-8", "label": "推进阶梯（第三方→我→她→我们→私密）", "note": "这是整套聊天流程的骨架，跳步 = 侵犯性。", "children": [{"id": "p4-8-1", "label": "①第三方话题", "note": "美食/旅行/宠物/天气——跟你跟她都无关，载体作用。目的：让对话有话题不尴尬。"}, {"id": "p4-8-2", "label": "②我的话题", "note": "带出你的生活、价值观、趣味。这一步决定她觉不觉得你有意思。"}, {"id": "p4-8-3", "label": "③她的话题", "note": "让她多说、说出情绪而不是信息。信号：她开始主动讲自己的事。"}, {"id": "p4-8-4", "label": "④我们", "note": "把两个人放进同一个句子：「我们这种人」「下次我们」。信号：她不排斥「我们」这个词。"}, {"id": "p4-8-5", "label": "⑤私密话题", "note": "情感、身体、性。进入条件：前四层都通过 + 她在④层主动升级。课程案例：「我有一点不好」→「我那方面能力特别强」。"}]}, {"id": "p4-9", "label": "方向感", "note": "聊天要有一个「往哪去」的方向（邀约/定关系/只是玩）。没有方向的聊天，聊得再好也会冷掉。"}, {"id": "p4-10", "label": "让她「加入」对话", "note": "她只回「啊」「哦」= 没加入。处理：「你感觉好敷衍」「我想听听你的想法」——课程原句，把球踢回去。"}]}, {"id": "p5", "label": "05 推进流程", "cat": "技术", "note": "从「加到微信」到「确定关系」的标准流程，速约五术是主干：撒网→强筛→引诱→破局→关系定位。", "children": [{"id": "p5-1", "label": "第一术 撒网", "note": "扩大入口：渠道、频率、开场模板。目的不是转化，是样本量。"}, {"id": "p5-2", "label": "第二术 强筛", "note": "用明确标准筛掉不合适的（不是冷落，是给标准）：你筛她，她才觉得你有标准。"}, {"id": "p5-3", "label": "第三术 引诱", "note": "给诱饵而不是给承诺：制造好奇、留白、给她一个「想见你」的理由。补丁课《话题引导》讲怎么把话题引到见面。"}, {"id": "p5-4", "label": "第四术 破局", "note": "突破当前关系层级的那一下：邀约、肢体升级、明确表态。要点是给一个「合理的台阶」。"}, {"id": "p5-5", "label": "第五术 关系定位", "note": "定关系后立刻定义关系性质（长期/短期/暧昧），否则她会自己定义，通常对你不利。"}, {"id": "p5-6", "label": "20 句话定关系", "note": "一天聊成女朋友的核心：控制信息密度、每句都推进、不给她冷却时间。"}, {"id": "p5-7", "label": "控心禁术 1.0", "note": "价值模块建设 → 精准解剖核心需求 → 走进内心世界。本质是「先给对的东西，再要」。", "children": [{"id": "p5-7-1", "label": "价值模块", "note": "把你的价值拆成可展示的模块（能力/生活/社交/审美），聊天时按需调用。"}, {"id": "p5-7-2", "label": "解剖需求", "note": "从她讲的事里找「她缺什么」，然后你恰好有。"}, {"id": "p5-7-3", "label": "走进内心", "note": "用共情 + 具体化：「你说你习惯一个人扛，是从什么时候开始的」。"}]}, {"id": "p5-8", "label": "控心禁术 2.0", "note": "属性释放与属性颠覆、价值观碾压。技术性最强、也最容易被读成操控的一段——见「09 风险」。", "children": [{"id": "p5-8-1", "label": "释放属性", "note": "在该冷的时候冷、该暖的时候暖，让她无法归类你。"}, {"id": "p5-8-2", "label": "属性颠覆", "note": "在她已经形成的判断上做一个反向动作，制造「我好像不了解他」的张力。频率过高=不稳定信号。"}, {"id": "p5-8-3", "label": "价值观碾压", "note": "课程原话。实际做法是用你的标准重新定义问题；风险：变成否定她，长期关系里反噬最快。"}]}, {"id": "p5-9", "label": "邀约与约会全流程", "note": "邀约的合理性设计 → 约会地点选择（能自然转场）→ 现场节奏 → 转场 → 收尾。见《约会全套攻略》。"}, {"id": "p5-10", "label": "陌陌 / 探探 / 社交软件攻略", "note": "平台差异：陌陌偏即时、探探偏照片、微信偏关系。开场、资料、节奏各不相同。"}]}, {"id": "p6", "label": "06 案例库", "cat": "素材", "note": "真实聊天录音 + 长截图（已 OCR 成 19 个案例、6665 句对话，见 notes/20）。这是这套资料里最有价值的部分：能看到「他到底说了什么」。", "children": [{"id": "p6-1", "label": "直播案例（12 集）", "note": "19岁小可爱 / 宁波小白领 / 长沙168 / 龙岗健身教练 / 珠海金融女 / 大战拜金女 / 长期关系框架 / 一天聊成的核心逻辑。每集一个完整链条。"}, {"id": "p6-2", "label": "楚王实战录音", "note": "一次性TD（上/下）、佛系少女、微商高分妹、破框架废测、5小时压迫表白、两天叫老公。风格更硬，作为对照。"}, {"id": "p6-3", "label": "长截图 OCR 案例", "note": "186 张图里含数十张 4 万像素高的完整聊天记录，已按左右分说话人整理成 cases.jsonl。"}, {"id": "p6-4", "label": "复盘模板（四行）", "note": "核心判断 / 成立前提 / 我能用的动作 / 失效条件。积满 20 张后你会发现真正能用的不超过 30 条。"}]}, {"id": "p7", "label": "07 亲密体验", "cat": "技术", "note": "9 篇技术 PDF 整理。原文核心：女性体验 = 腰部运动 × 节奏 × 速度，不是力度和时长。", "children": [{"id": "p7-1", "label": "前戏：脱衣 + 14 站爱抚路线", "note": "从推开门就开始。脱到哪打到哪；路线两次折返吊胃口；内裤最后脱。"}, {"id": "p7-2", "label": "四个快感点 C/U/G/A", "note": "C=阴蒂（浅、快）、U=尿道口旁2.5cm（尿意）、G=3–5cm前壁10–2点（潮吹）、A=宫颈口（全身电流）。每天敏感点不同，先指交测。"}, {"id": "p7-3", "label": "中戏：腰部四法 + 节奏", "note": "压迫/斜向/回转/前后交替；三浅一深、九浅三深；她越兴奋越增加深度。"}, {"id": "p7-4", "label": "换姿势：流畅不断开", "note": "每次重进=不及格。课程给了一条 6 段连贯转换链。"}, {"id": "p7-5", "label": "延时三法", "note": "看片脱敏（改看法）/分心法（接近前，不是临界）/体位法。两个偏方被明确否定：先自慰、捏龟头。"}, {"id": "p7-6", "label": "后戏与健康", "note": "抱→直接帮她擦（不问）→赞美；20分钟后排尿、40分钟后温水澡、不抽烟不冷饮。"}]}, {"id": "p8", "label": "08 长期关系", "cat": "技术", "note": "《长期关系框架的设定》。课程逻辑：关系性质要在开始时由你定义，否则会被对方定义。", "children": [{"id": "p8-1", "label": "框架设定时机", "note": "在关系升温后、她开始试探「我们算什么」之前。"}, {"id": "p8-2", "label": "边界与预期管理", "note": "先说清你的底线和节奏，比事后吵架有效。"}, {"id": "p8-3", "label": "零成本恋爱（课程说法）", "note": "把「花钱」替换成「设计体验」。风险：容易被理解成吝啬，需要真诚打底。"}]}, {"id": "p9", "label": "09 风险与失效点", "cat": "红线", "note": "这一支是整套笔记里我加得最多的部分。课程录制于 2018–2021，直接照搬会翻车。", "children": [{"id": "p9-1", "label": "同意与边界（最重要）", "note": "任何技术的前提：对方清醒、明确同意、随时可撤回。「象征性抵抗」「LMR 处理」这类原书说法在现代同意权语境下必须重写。"}, {"id": "p9-2", "label": "已失效的平台话术", "note": "查户口式提问、刻意冷淡、打压式调侃（neg）在熟人圈与 2025 年后的社交软件里多数会反噬。"}, {"id": "p9-3", "label": "操控性技术的反噬", "note": "属性颠覆/价值观碾压/嫉妒情节短期有效、长期摧毁信任；且被识破后名声成本极高。"}, {"id": "p9-4", "label": "过度分类的危害", "note": "把 ABCD 当人格标签 → 你会停止观察真实的人，只用标签反应。分类只是当下的判断工具。"}, {"id": "p9-5", "label": "身心成本", "note": "171 小时课程 + 大量话术记忆的投入产出要算清：真正有效的是少数原则 + 大量真实互动。"}]}, {"id": "p10", "label": "10 知识库（机器可读）", "cat": "工具", "note": "给人看的是 notes/ 下的笔记；给 skill 和 App 吃的是 kb/ 下的 JSON。同一批内容两套形态，第 2、3 项直接复用。", "children": [{"id": "p10-1", "label": "stages.json · 阶段机", "note": "S0 未建立联系 → S9 长期关系共 10 个阶段：动作、进入信号、升级条件、风险信号、降级策略。附 pos/neg 信号字典（回复长度、反问、已读不回、连续推约…）。"}, {"id": "p10-2", "label": "rules.json · 回应决策表", "note": "14 类意图（冷淡/废测/IOI/倾诉/暧昧试探/见面暗示/拒绝/边界测试/提别的男生/已读不回…）：她想要什么 → 策略 → 可用方向 → 禁忌。"}, {"id": "p10-3", "label": "kb_chat.json · 聊天技术", "note": "三目的、14 条禁忌、7 类开场、15 条技巧、5 个框架、4 组推拉、5 级阶梯、五维话术、14 种死法、15 条失效点。"}, {"id": "p10-4", "label": "kb_advance.json · 推进流程", "note": "速约五术、引诱术机制、20 句话 22 个动作、属性释放与颠覆、8 段流程、18 种死法、同意权重写。"}, {"id": "p10-5", "label": "kb_classify.json · 分类判断", "note": "三轴八类、15 行信号表（含反例与可信度）、人格颠覆、常见误判、失效点。"}, {"id": "p10-6", "label": "kb_m3.json · 迷男方法", "note": "M3 九阶段、35 个概念、47 条原书台词、28 个失败模式。"}, {"id": "p10-7", "label": "kb_selfbuild.json · 自我建设", "note": "18 条姿势清单、呼吸练习、展示面、13 项外形、8 类话题库、14 条失效点。"}, {"id": "p10-8", "label": "kb_cases.json / cases.jsonl", "note": "直播案例复盘 + 29 个真实聊天案例（OCR 自 158 张长截图，约 1 万句对话）。"}]}], "id": "root", "label": "魅男体系 · 知识图谱"};
+const COLORS = ["--c1","--c2","--c3","--c4","--c5","--c6"];
+const svg = document.getElementById('svg');
+const viewport = document.getElementById('viewport');
+const gLinks = document.getElementById('links');
+const gNodes = document.getElementById('nodes');
+const stage = document.getElementById('stage');
+const panel = document.getElementById('panel');
+const pbody = document.getElementById('pbody');
+
+let state = {x:0,y:0,k:1};
+let selectedId = null;
+let collapsed = new Set();
+const index = new Map();
+const parentOf = new Map();
+
+(function build(node, parent, depth){
+  node._d = depth; node._kids = node.children||[];
+  index.set(node.id, node);
+  if(parent) parentOf.set(node.id, parent);
+  (node.children||[]).forEach(c=>build(c, node, depth+1));
+})(DATA,null,0);
+
+function visibleKids(n){ return collapsed.has(n.id) ? [] : (n._kids||[]); }
+
+// --- 布局：横向树 ---
+const NODE_H = 32, V_GAP = 8, H_GAP = 56, PAD = 16, CHAR_W = 13.2;
+function textW(s){
+  let w = 0;
+  for(const ch of String(s == null ? '' : s)){ w += /[\u4e00-\u9fa5\uff00-\uffef]/.test(ch) ? CHAR_W : 7.2; }
+  return w;
+}
+function layout(){
+  const pos = new Map();
+  let cursorY = 0;
+  const maxDepthX = [];
+  function walk(n){
+    const kids = visibleKids(n);
+    let y;
+    if(!kids.length){
+      y = cursorY;
+      cursorY += NODE_H + V_GAP;
+    } else {
+      const ys = kids.map(walk);
+      y = (ys[0] + ys[ys.length-1]) / 2;
+    }
+    pos.set(n.id, {x:0, y});
+    return y;
+  }
+  walk(DATA);
+  // x 按层，宽度取该层最大
+  const depthW = [];
+  index.forEach(n=>{
+    if(!isVisible(n)) return;
+    const w = textW(n.label) + (n._kids&&n._kids.length ? 46 : 30);
+    depthW[n._d] = Math.max(depthW[n._d]||0, w);
+  });
+  const xOf = [];
+  let acc = 0;
+  for(let d=0; d<depthW.length; d++){ xOf[d] = acc; acc += (depthW[d]||80) + H_GAP; }
+  return {pos, xOf, width: acc, height: cursorY};
+}
+function isVisible(n){
+  let cur = n;
+  while(parentOf.has(cur.id)){
+    const p = parentOf.get(cur.id);
+    if(collapsed.has(p.id)) return false;
+    cur = p;
+  }
+  return true;
+}
+const BRANCH_ORDER = new Map();
+(DATA.children||[]).forEach((c,i)=>BRANCH_ORDER.set(c.id, i));
+function colorOf(n){
+  let c = n;
+  while(parentOf.has(c.id) && c._d > 1) c = parentOf.get(c.id);
+  const idx = BRANCH_ORDER.has(c.id) ? BRANCH_ORDER.get(c.id) : 0;
+  return getComputedStyle(document.documentElement).getPropertyValue(COLORS[idx % COLORS.length]).trim() || '#4ea1ff';
+}
+
+function render(){
+  const {pos, xOf, width, height} = layout();
+  gLinks.innerHTML = ''; gNodes.innerHTML = '';
+  const NS = 'http://www.w3.org/2000/svg';
+
+  index.forEach(n=>{
+    if(!isVisible(n)) return;
+    const p = parentOf.get(n.id);
+    if(!p) return;
+    const a = pos.get(p.id), b = pos.get(n.id);
+    const w = textW(p.label) + ((p._kids||[]).length ? 46 : 30);
+    const x1 = xOf[p._d] + w, y1 = a.y + NODE_H/2;
+    const x2 = xOf[n._d], y2 = b.y + NODE_H/2;
+    const mx = (x1 + x2) / 2;
+    const path = document.createElementNS(NS,'path');
+    path.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+    path.setAttribute('class','link' + (selectedId===n.id?' sel':''));
+    gLinks.appendChild(path);
+  });
+
+  index.forEach(n=>{
+    if(!isVisible(n)) return;
+    const p = pos.get(n.id);
+    const kids = n._kids||[];
+    const w = textW(n.label) + (kids.length ? 46 : 30);
+    const g = document.createElementNS(NS,'g');
+    g.setAttribute('class','node' + (collapsed.has(n.id)?' collapsed':'') + (selectedId===n.id?' sel':''));
+    g.setAttribute('transform', `translate(${xOf[n._d]},${p.y})`);
+    g.dataset.id = n.id;
+    const rect = document.createElementNS(NS,'rect');
+    rect.setAttribute('width', w); rect.setAttribute('height', NODE_H);
+    rect.setAttribute('rx', 10);
+    rect.style.stroke = colorOf(n);
+    rect.style.strokeOpacity = '0.55';
+    g.appendChild(rect);
+    const t = document.createElementNS(NS,'text');
+    t.setAttribute('x', 12); t.setAttribute('y', NODE_H/2 + 1);
+    t.textContent = n.label;
+    g.appendChild(t);
+    if(kids.length){
+      const c = document.createElementNS(NS,'text');
+      c.setAttribute('x', w - 26); c.setAttribute('y', NODE_H/2+1);
+      c.setAttribute('class','cnt');
+      c.textContent = collapsed.has(n.id) ? '+' + countAll(n) : kids.length;
+      g.appendChild(c);
+    }
+    const dot = document.createElementNS(NS,'rect');
+    dot.setAttribute('x', -3); dot.setAttribute('y', NODE_H/2-3);
+    dot.setAttribute('width', 5); dot.setAttribute('height', 6);
+    dot.setAttribute('fill', colorOf(n)); dot.setAttribute('rx', 2);
+    g.appendChild(dot);
+    g.addEventListener('click', ev=>{
+      ev.stopPropagation();
+      selectedId = n.id;
+      showPanel(n);
+      if(kids.length){ if(collapsed.has(n.id)) collapsed.delete(n.id); else collapsed.add(n.id); }
+      render();
+      if(!collapsed.has(n.id)) centerOn(n.id);
+    });
+    gNodes.appendChild(g);
+  });
+  applyTransform();
+  return {width, height};
+}
+function countAll(n){ let c=0; (n._kids||[]).forEach(k=>{c += 1 + countAll(k);}); return c; }
+
+function applyTransform(){
+  viewport.setAttribute('transform', `translate(${state.x},${state.y}) scale(${state.k})`);
+}
+
+function showPanel(n){
+  const p = parentOf.get(n.id);
+  pbody.innerHTML =
+    (n.cat? `<div class="cat">${esc(n.cat)}</div>`:'') +
+    `<h3>${esc(n.label)}</h3>` +
+    (p? `<div style="color:#7d8fa3;font-size:12px;margin-bottom:6px">上级：${esc(p.label)}</div>`:'') +
+    `<div class="note">${esc(n.note||'（暂无补充说明）')}</div>`;
+  panel.style.display = 'block';
+}
+function esc(s){ return String(s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+function fit(){
+  const b = render();
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const k = Math.min(1.15, Math.min((W - 60)/Math.max(b.width,1), (H - 140)/Math.max(b.height,1)));
+  state.k = k;
+  state.x = Math.max(30, (W - b.width*k)/2 * 0.55);
+  state.y = (H - b.height*k)/2 + 10;
+  applyTransform();
+}
+function centerOn(id){
+  const n = index.get(id);
+  if(!n) return;
+  const {pos, xOf} = layout();
+  const p = pos.get(id);
+  if(!p) return;
+  const w = textW(n.label) + ((n._kids||[]).length ? 46 : 30);
+  state.x = 60 - xOf[n._d] * state.k;
+  state.y = stage.clientHeight/2 - (p.y + NODE_H/2) * state.k;
+  applyTransform();
+}
+
+// 拖拽 / 缩放
+let drag = null;
+stage.addEventListener('pointerdown', e=>{
+  if(e.target.closest('#hud')||e.target.closest('#panel')) return;
+  drag = {x:e.clientX, y:e.clientY, ox:state.x, oy:state.y, moved:false};
+  stage.classList.add('drag');
+});
+stage.addEventListener('pointermove', e=>{
+  if(!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if(Math.abs(dx)+Math.abs(dy) > 3) drag.moved = true;
+  state.x = drag.ox + dx; state.y = drag.oy + dy;
+  applyTransform();
+});
+stage.addEventListener('pointerup', ()=>{ drag=null; stage.classList.remove('drag'); });
+stage.addEventListener('pointercancel', ()=>{ drag=null; stage.classList.remove('drag'); });
+stage.addEventListener('wheel', e=>{
+  e.preventDefault();
+  zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.12 : 1/1.12);
+}, {passive:false});
+function zoomAt(cx, cy, f){
+  const k2 = Math.min(3.2, Math.max(0.12, state.k * f));
+  const r = k2 / state.k;
+  state.x = cx - (cx - state.x) * r;
+  state.y = cy - (cy - state.y) * r;
+  state.k = k2;
+  applyTransform();
+}
+// 双指缩放
+let pinch = null;
+stage.addEventListener('touchstart', e=>{
+  if(e.touches.length===2){
+    const [a,b] = e.touches;
+    pinch = {d: Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY), k: state.k,
+             cx:(a.clientX+b.clientX)/2, cy:(a.clientY+b.clientY)/2};
+  }
+}, {passive:true});
+stage.addEventListener('touchmove', e=>{
+  if(e.touches.length===2 && pinch){
+    const [a,b] = e.touches;
+    const d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
+    const f = d / pinch.d;
+    const k2 = Math.min(3.2, Math.max(0.12, pinch.k * f));
+    const r = k2 / state.k;
+    state.x = pinch.cx - (pinch.cx - state.x) * r;
+    state.y = pinch.cy - (pinch.cy - state.y) * r;
+    state.k = k2;
+    applyTransform();
+  }
+}, {passive:true});
+stage.addEventListener('touchend', ()=>{ pinch=null; }, {passive:true});
+
+// 搜索
+const search = document.getElementById('search');
+search.addEventListener('input', ()=>{
+  const q = search.value.trim().toLowerCase();
+  document.querySelectorAll('.node').forEach(g=>g.classList.remove('hit'));
+  if(!q) return;
+  let first = null;
+  index.forEach(n=>{
+    if(String(n.label).toLowerCase().includes(q) || String(n.note||'').toLowerCase().includes(q)){
+      // 展开祖先
+      let cur = n;
+      while(parentOf.has(cur.id)){ cur = parentOf.get(cur.id); collapsed.delete(cur.id); }
+      if(!first) first = n;
+    }
+  });
+  render();
+  document.querySelectorAll('.node').forEach(g=>{
+    const n = index.get(g.dataset.id);
+    if(String(n.label).toLowerCase().includes(q) || String(n.note||'').toLowerCase().includes(q))
+      g.classList.add('hit');
+  });
+  if(first){
+    const el = [...document.querySelectorAll('.node')].find(g=>g.dataset.id===first.id);
+    if(el){
+      const tr = /translate\(([-\d.]+),([-\d.]+)\)/.exec(el.getAttribute('transform'));
+      if(tr){
+        const x = parseFloat(tr[1]) * state.k, y = parseFloat(tr[2]) * state.k;
+        state.x = stage.clientWidth/2 - x - 80;
+        state.y = stage.clientHeight/2 - y;
+        applyTransform();
+      }
+    }
+    showPanel(first);
+  }
+});
+
+document.getElementById('btnFit').onclick = fit;
+document.getElementById('btnExpand').onclick = ()=>{ collapsed.clear(); render(); fit(); };
+document.getElementById('btnCollapse').onclick = ()=>{
+  collapsed.clear();
+  index.forEach(n=>{ if(n._d >= 2) collapsed.add(n.id); });
+  render(); fit();
+};
+document.getElementById('pclose').onclick = ()=>{ panel.style.display='none'; };
+stage.addEventListener('click', e=>{ if(!drag && !e.target.closest('.node')) panel.style.display='none'; });
+
+// legend
+(function(){
+  const lg = document.getElementById('legend');
+  const roots = DATA.children||[];
+  roots.slice(0,8).forEach((r,i)=>{
+    const s = document.createElement('span');
+    s.innerHTML = `<i style="background:${getComputedStyle(document.documentElement).getPropertyValue(COLORS[i%COLORS.length])}"></i>${esc(r.label)}`;
+    lg.appendChild(s);
+  });
+})();
+
+// 初始：只展开根节点，其余折叠（点一下展开一支，视角自动跟随）
+index.forEach(n=>{ if((n._kids||[]).length) collapsed.add(n.id); });
+collapsed.delete(DATA.id);
+fit();
+window.addEventListener('resize', ()=>{ fit(); });
+</script>
+</body>
+</html>

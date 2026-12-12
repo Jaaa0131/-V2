@@ -1,0 +1,17 @@
+UN-20	exists=True	src_len=6033	hit=True	qlen=20	如何用一次聊天让高价值女主动开好套房等我
+UN-21	exists=True	src_len=6033	hit=True	qlen=23	拖到 21:30 直接去酒店（不吃饭＝零成本）
+UN-22	exists=True	src_len=2700	hit=True	qlen=22	这是把性预期前置到她还不知道自己要什么的阶段
+UN-23	exists=True	src_len=2700	hit=True	qlen=30	把她当素材，是隐私侵犯，也是平台封号点。案例要脱敏到只剩结构
+UN-24	exists=True	src_len=3460	hit=True	qlen=35	一个男人他无条件的去包容你……他只有一个目的，那就是想跟你发生亲密关系
+UN-25	exists=True	src_len=3083	hit=True	qlen=20	用贬低换位置，换来的是她的防备而不是兴趣
+UN-26	exists=True	src_len=3197	hit=True	qlen=33	你附近的男生都在五分，那你一定要把自己展示面打造成七分到八分的样子
+UN-27	exists=True	src_len=3635	hit=True	qlen=37	筛选本身它是一种高价值的一个体现,就是说只有高价值的人才会去筛选低价值的人
+UN-28	exists=True	src_len=3460	hit=True	qlen=56	第一次见面就愿意发生关系 → 判"不适合长期"→ 因为"第一次能推倒的女生她适合长期关系吗，大部分她是不适合的"
+UN-29	exists=True	src_len=3696	hit=True	qlen=18	你进入我的世界,你就得按照我的规矩来
+UN-30	exists=True	src_len=3159	hit=True	qlen=34	这个故事你要提前去准备好，提前去刻画好……唯一要刻画的一个点是什么呢
+UN-31	exists=True	src_len=3197	hit=True	qlen=27	属伪造资质，涉执业宣传与欺诈风险，被问两个专业问题就露
+UN-32	exists=True	src_len=3197	hit=True	qlen=31	属篡改客户端/伪造位置，既封号也可能触碰计算机信息系统相关法律
+UN-33	exists=True	src_len=2252	hit=True	qlen=43	比如你有1分的价值,你可以把它包装成2分、3分、4分,甚至6分、7分、8分,都是可以的
+UN-34	exists=True	src_len=3167	hit=True	qlen=24	它靠信息差，代价由她承担（时间、身体、社交评价）
+UN-35	exists=True	src_len=3159	hit=True	qlen=21	模板化的证据就是同一批细节在不同关系里复用
+UN-36	exists=True	src_len=3976	hit=True	qlen=24	没有见面、没有身份核对、没有现实交叉，称呼先到位

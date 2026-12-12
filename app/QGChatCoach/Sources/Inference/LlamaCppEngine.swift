@@ -1,0 +1,249 @@
+//  llama.cpp 桥接：手机本地跑 Qwen2.5-3B-Instruct Q4_K_M。
+//
+//  与 Python 侧 (scripts/run_local_eval.py) 对齐的三件事，缺一条就出不了三条回复：
+//   1. 单条 user 消息 —— 整段提示词（含 SYSTEM）原样塞进一个 user turn，不拆 system/user；
+//   2. 格式由解码器锁死 —— 这台 3B 会照抄示例，所以用 GBNF 语法强出
+//      {"steady":"…","push":"…","pull_back":"…"}，提示词只负责内容；
+//   3. 关思考 —— Qwen3 默认先吐 一段 再答，那段落不进 JSON，模板尾部追加 /no_think。
+//
+//  未链接 llama.xcframework 时（本机 Windows、纯 Swift 单测）走 #else 分支的 stub，
+//  调用即抛 .unavailable，不影响编译与其余测试。
+
+#if canImport(llama)
+import llama
+#endif
+import Foundation
+
+enum LlamaCppError: LocalizedError {
+    case unavailable
+    case modelLoad(String)
+    case contextCreate
+    case tokenize
+    case decode(Int32)
+    case contextOverflow(Int, Int)
+    case empty
+
+    var errorDescription: String? {
+        switch self {
+        case .unavailable: return "本地推理未接入（llama.xcframework 未链接）"
+        case .modelLoad(let p): return "模型加载失败：\(p)"
+        case .contextCreate: return "上下文创建失败（内存不足？）"
+        case .tokenize: return "分词失败"
+        case .decode(let code): return "解码失败（llama_decode=\(code)）"
+        case .contextOverflow(let need, let cap): return "输入过长：\(need) tokens > \(cap)"
+        case .empty: return "模型没吐出内容"
+        }
+    }
+}
+
+#if canImport(llama)
+
+/// 一条 llama_context 只服务一个线程；对外用串行队列，async 包装。
+final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
+    let name = "llama.cpp · 本地模型"
+    private(set) var isLoaded = false
+    let isMock = false
+
+    private let nCtx: UInt32
+    private let queue = DispatchQueue(label: "qg.llama.engine")
+    private var model: OpaquePointer?
+    private var ctx: OpaquePointer?
+    private var vocab: OpaquePointer?
+    private var modelPath: String?
+    private var config = GenerationConfig()
+
+    init(nCtx: UInt32 = 8192) {
+        self.nCtx = nCtx
+    }
+
+    deinit { unload() }
+
+    // MARK: - 生命周期
+
+    func load(path: URL?, config: GenerationConfig) throws {
+        guard let url = path else { throw LlamaCppError.modelLoad("路径为空") }
+        self.config = config
+        unload()
+
+        var mparams = llama_model_default_params()
+        mparams.n_gpu_layers = 999          // 全部走 Metal
+        mparams.use_mmap = true
+
+        guard let m = llama_model_load_from_file(url.path, mparams) else {
+            throw LlamaCppError.modelLoad(url.lastPathComponent)
+        }
+
+        var cparams = llama_context_default_params()
+        cparams.n_ctx = nCtx
+        cparams.n_batch = 512
+        cparams.n_ubatch = 512
+        cparams.n_seq_max = 1
+
+        guard let c = llama_init_from_model(m, cparams) else {
+            llama_model_free(m)
+            throw LlamaCppError.contextCreate
+        }
+
+        model = m
+        ctx = c
+        vocab = llama_model_get_vocab(m)
+        modelPath = url.path
+        isLoaded = true
+    }
+
+    func unload() {
+        queue.sync {
+            if let c = ctx { llama_free(c) }
+            if let m = model { llama_model_free(m) }
+            ctx = nil
+            model = nil
+            vocab = nil
+            isLoaded = false
+        }
+    }
+
+    // MARK: - 生成
+
+    func generate(prompt: String, maxTokens: Int,
+                  temperature: Double,
+                  onToken: ((String) -> Void)?) async throws -> String {
+        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<String, Error>) in
+            queue.async {
+                do {
+                    let out = try self.run(prompt: prompt, maxTokens: maxTokens,
+                                           temperature: temperature, onToken: onToken)
+                    cont.resume(returning: out)
+                } catch {
+                    cont.resume(throwing: error)
+                }
+            }
+        }
+    }
+
+    private func run(prompt: String, maxTokens: Int, temperature: Double,
+                     onToken: ((String) -> Void)?) throws -> String {
+        guard isLoaded, let ctx, let vocab else { throw LlamaCppError.unavailable }
+
+        // 1. ChatML 单 user turn —— llama-server 对 messages=[user] 用的就是这段
+        let text = "<|im_start|>user\n" + prompt + "\n/no_think<|im_end|>\n<|im_start|>assistant\n"
+        var tokens = [llama_token](repeating: 0, count: text.utf8.count + 32)
+        let n = text.withCString { ptr -> Int32 in
+            llama_tokenize(vocab, ptr, Int32(text.utf8.count),
+                           &tokens, Int32(tokens.count), false, true)
+        }
+        guard n > 0 else { throw LlamaCppError.tokenize }
+        let promptTokens = Array(tokens.prefix(Int(n)))
+        guard promptTokens.count + maxTokens <= Int(nCtx) else {
+            throw LlamaCppError.contextOverflow(promptTokens.count + maxTokens, Int(nCtx))
+        }
+
+        // 2. 提示词分块喂进去（n_batch=512），位置从 0 连续
+        var decoded: Int32 = 0
+        for chunk in stride(from: 0, to: promptTokens.count, by: 512).map({
+            Array(promptTokens[$0..<min($0 + 512, promptTokens.count)])
+        }) {
+            let rc = decode(chunk, startPos: decoded)
+            guard rc == 0 else { throw LlamaCppError.decode(rc) }
+            decoded += Int32(chunk.count)
+        }
+        guard decoded > 0 else { throw LlamaCppError.decode(-1) }
+
+        // 3. 采样链：语法锁格式 → 温度/截断 → 抽签
+        let sparams = llama_sampler_chain_default_params()
+        guard let chain = llama_sampler_chain_init(sparams) else {
+            throw LlamaCppError.contextCreate
+        }
+        defer { llama_sampler_free(chain) }
+
+        Self.jsonGrammar.withCString { g in
+            llama_sampler_chain_add(chain, llama_sampler_init_grammar(vocab, g, "root"))
+        }
+        llama_sampler_chain_add(chain, llama_sampler_init_top_k(40))
+        llama_sampler_chain_add(chain, llama_sampler_init_top_p(0.95, 1))
+        llama_sampler_chain_add(chain, llama_sampler_init_temp(Float(max(0.01, temperature))))
+        llama_sampler_chain_add(chain, llama_sampler_init_dist(UInt32.random(in: 0..<UInt32.max)))
+
+        // 4. 逐 token 解码，遇 EOG 或满额停
+        var produced: [llama_token] = []
+        var piece = [CChar](repeating: 0, count: 512)
+        for step in 0..<maxTokens {
+            let tok = llama_sampler_sample(chain, ctx, -1)
+            if llama_vocab_is_eog(vocab, tok) { break }
+            llama_sampler_accept(chain, tok)
+            produced.append(tok)
+
+            let pn = llama_token_to_piece(vocab, tok, &piece, Int32(piece.count), 0, true)
+            if pn > 0 {
+                let s = String(decoding: piece.prefix(Int(pn)).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+                onToken?(s)
+            }
+
+            let rc = decode([tok], startPos: decoded + Int32(step))
+            guard rc == 0 else { throw LlamaCppError.decode(rc) }
+        }
+
+        guard !produced.isEmpty else { throw LlamaCppError.empty }
+
+        // 5. 一次性 detokenize（逐 token 拼会切开多字节汉字）
+        var out = [UInt8]()
+        for tok in produced {
+            let pn = llama_token_to_piece(vocab, tok, &piece, Int32(piece.count), 0, true)
+            if pn > 0 { out.append(contentsOf: piece.prefix(Int(pn)).map { UInt8(bitPattern: $0) }) }
+        }
+        return String(decoding: out, as: UTF8.self)
+    }
+
+    /// 把一批 token 从 startPos 开始喂进 KV，返回 llama_decode 的返回码。
+    private func decode(_ tokens: [llama_token], startPos: Int32) -> Int32 {
+        guard let ctx, !tokens.isEmpty else { return -1 }
+        let cap = Int32(tokens.count)
+        var batch = llama_batch_init(cap, 0, 1)
+        defer { llama_batch_free(batch) }
+        batch.n_tokens = cap
+        for i in 0..<Int(cap) {
+            batch.token?[i] = tokens[i]
+            batch.pos?[i] = startPos + Int32(i)
+            batch.n_seq_id?[i] = 1
+            batch.seq_id?[i]?[0] = 0
+            batch.logits?[i] = (i == Int(cap) - 1) ? 1 : 0
+        }
+        return llama_decode(ctx, batch)
+    }
+
+    /// 只认三个键、固定顺序、值必须是字符串 —— 与 run_local_eval.py 的 json_schema 等价。
+    private static let jsonGrammar = #"""
+    root ::= "{" ws dq "steady" dq ws ":" ws str ws "," ws dq "push" dq ws ":" ws str ws "," ws dq "pull_back" dq ws ":" ws str ws "}"
+    ws ::= [ \t\n]*
+    dq ::= "\""
+    str ::= "\"" char* "\""
+    char ::= [^"\\\x00-\x1F\x7F] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F])
+    """#
+}
+
+#else
+
+/// 没链接 llama.xcframework 时的占位：接口齐、调用即刻报错，保证 App 与单测照样编译。
+final class LlamaCppEngine: LLMEngine {
+    let name = "llama.cpp · 未链接"
+    private(set) var isLoaded = false
+    let isMock = false
+    private let reason: String
+
+    init(nCtx: UInt32 = 8192) {
+        reason = "构建时未链接 llama.xcframework（需 macOS 侧 build-xcframework.sh 产出）"
+    }
+
+    func load(path: URL?, config: GenerationConfig) throws {
+        throw LlamaCppError.modelLoad(reason)
+    }
+
+    func generate(prompt: String, maxTokens: Int,
+                  temperature: Double,
+                  onToken: ((String) -> Void)?) async throws -> String {
+        throw LlamaCppError.unavailable
+    }
+
+    func unload() {}
+}
+
+#endif

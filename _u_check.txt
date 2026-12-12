@@ -1,0 +1,6 @@
+json.loads OK, items=36, bytes=53127
+ids continuous: True
+cat counts: 成瘾链条=6, 创伤锚定=6, 边界瓦解=7, 成本转移=4, 人格贬损=6, 信息控制=7
+field issues: none
+quote hit: 36/36
+quote present in chapter md: 36/36

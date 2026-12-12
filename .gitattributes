@@ -1,0 +1,10 @@
+# 统一 LF：Swift / YAML / Python 在 macOS CI 上按 LF 解析最稳；二进制不碰
+* -text
+*.swift text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.plist text eol=lf

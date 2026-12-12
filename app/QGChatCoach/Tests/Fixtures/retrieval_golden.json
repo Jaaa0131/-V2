@@ -1,0 +1,265 @@
+{
+ "version": 1,
+ "source": "scripts/retrieve.py Index.search on app kb",
+ "meta": {
+  "n_docs": 29,
+  "avgdl": 1077.7,
+  "k1": 1.5,
+  "b": 0.75,
+  "top": 3
+ },
+ "cases": [
+  {
+   "query": "算了，改天吧，最近太忙",
+   "tag": "拒绝",
+   "hits": [
+    {
+     "id": "case-012",
+     "score": 5.46,
+     "kind": "chat"
+    },
+    {
+     "id": "case-001",
+     "score": 3.19,
+     "kind": "chat"
+    },
+    {
+     "id": "case-019",
+     "score": 2.69,
+     "kind": "chat"
+    }
+   ]
+  },
+  {
+   "query": "嗯",
+   "tag": "冷淡",
+   "hits": [
+    {
+     "id": "case-010",
+     "score": 2.81,
+     "kind": "chat"
+    },
+    {
+     "id": "case-013",
+     "score": 2.6,
+     "kind": "chat"
+    },
+    {
+     "id": "case-014",
+     "score": 2.12,
+     "kind": "chat"
+    }
+   ]
+  },
+  {
+   "query": "哦",
+   "tag": "冷淡",
+   "hits": [
+    {
+     "id": "case-018",
+     "score": 4.47,
+     "kind": "chat"
+    },
+    {
+     "id": "case-012",
+     "score": 0.58,
+     "kind": "chat"
+    },
+    {
+     "id": "case-011",
+     "score": 0.57,
+     "kind": "chat"
+    }
+   ]
+  },
+  {
+   "query": "这周末有空吗，请你吃个饭",
+   "tag": "邀约",
+   "hits": [
+    {
+     "id": "case-011",
+     "score": 5.18,
+     "kind": "chat"
+    },
+    {
+     "id": "case-020",
+     "score": 4.99,
+     "kind": "chat"
+    },
+    {
+     "id": "case-019",
+     "score": 4.36,
+     "kind": "chat"
+    }
+   ]
+  },
+  {
+   "query": "你多大了，做什么工作的",
+   "tag": "试探",
+   "hits": [
+    {
+     "id": "case-017",
+     "score": 8.34,
+     "kind": "chat"
+    },
+    {
+     "id": "case-011",
+     "score": 7.21,
+     "kind": "chat"
+    },
+    {
+     "id": "case-014",
+     "score": 5.17,
+     "kind": "chat"
+    }
+   ]
+  },
+  {
+   "query": "睡不着，几点了",
+   "tag": "深夜",
+   "hits": [
+    {
+     "id": "case-011",
+     "score": 9.63,
+     "kind": "chat"
+    },
+    {
+     "id": "case-020",
+     "score": 2.94,
+     "kind": "chat"
+    },
+    {
+     "id": "case-012",
+     "score": 2.39,
+     "kind": "chat"
+    }
+   ]
+  },
+  {
+   "query": "突然有点想你了",
+   "tag": "暧昧",
+   "hits": [
+    {
+     "id": "case-011",
+     "score": 5.51,
+     "kind": "chat"
+    },
+    {
+     "id": "case-020",
+     "score": 4.78,
+     "kind": "chat"
+    },
+    {
+     "id": "case-021",
+     "score": 2.75,
+     "kind": "chat"
+    }
+   ]
+  },
+  {
+   "query": "今天加班到十点，累死了，你呢",
+   "tag": "自述",
+   "hits": [
+    {
+     "id": "case-011",
+     "score": 7.1,
+     "kind": "chat"
+    },
+    {
+     "id": "case-012",
+     "score": 3.3,
+     "kind": "chat"
+    },
+    {
+     "id": "case-015",
+     "score": 3.15,
+     "kind": "chat"
+    }
+   ]
+  },
+  {
+   "query": "刚下班，路上堵了四十分钟",
+   "tag": "自述",
+   "hits": [
+    {
+     "id": "case-015",
+     "score": 5.5,
+     "kind": "chat"
+    },
+    {
+     "id": "case-011",
+     "score": 4.92,
+     "kind": "chat"
+    },
+    {
+     "id": "case-022",
+     "score": 3.81,
+     "kind": "chat"
+    }
+   ]
+  },
+  {
+   "query": "哈哈哈你怎么这么可爱",
+   "tag": "闲聊",
+   "hits": [
+    {
+     "id": "case-020",
+     "score": 6.01,
+     "kind": "chat"
+    },
+    {
+     "id": "case-019",
+     "score": 4.71,
+     "kind": "chat"
+    },
+    {
+     "id": "case-021",
+     "score": 4.6,
+     "kind": "chat"
+    }
+   ]
+  },
+  {
+   "query": "在吗",
+   "tag": "主动",
+   "hits": [
+    {
+     "id": "case-012",
+     "score": 0.58,
+     "kind": "chat"
+    },
+    {
+     "id": "case-011",
+     "score": 0.57,
+     "kind": "chat"
+    },
+    {
+     "id": "case-022",
+     "score": 0.56,
+     "kind": "chat"
+    }
+   ]
+  },
+  {
+   "query": "我妈又催我相亲了",
+   "tag": "自述",
+   "hits": [
+    {
+     "id": "case-012",
+     "score": 3.97,
+     "kind": "chat"
+    },
+    {
+     "id": "case-019",
+     "score": 2.62,
+     "kind": "chat"
+    },
+    {
+     "id": "case-020",
+     "score": 2.05,
+     "kind": "chat"
+    }
+   ]
+  }
+ ]
+}
