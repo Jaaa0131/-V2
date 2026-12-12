@@ -92,7 +92,7 @@ qg-study/
 
 ---
 
-## 4. 脚本清单：常用的 14 个，其余都是一次性
+## 4. 脚本清单：常用的十几个，其余都是一次性
 
 | 脚本 | 干什么 |
 |---|---|
@@ -110,6 +110,7 @@ qg-study/
 | `build_app_kb.py` | 把 `kb/` 裁成 App 用的 8 份，落 `app/QGChatCoach/Resources/kb/` |
 | `retrieve.py` / `retrieve_pairs.py` | 三腿检索（判断链 / 真实案例 / 改写对） |
 | `ci_push_log.sh` / `ci_push_ipa.sh` | CI 日志与产物回传（走 git 分支，绕开 Actions API） |
+| `handoff.py` / `check_handoff.py` | §5 那五组函数的可跑实现 + 自检（18 条断言，改了要一起改） |
 
 其余（`fix_*.py` `qc_*.py` `patch_*.py` `_*.py`）都是历史一次性脚本，已挪到 `scripts/scratch/`，别当入口用。
 
@@ -132,6 +133,9 @@ qg-study/
 **契约**：主生成只能出 `{"steady":"…","push":"…","pull_back":"…"}`；重写只能出 `{"reply":"…"}`。
 **grammar 必须跟提示词一致** —— 提示词要单键、解码器逼三键，输出会退化成乱码
 （12-12 就这么废掉 119 次重写：`她委屈哭了呢。'}ofirefoxuserchema={`）。
+
+**上面这些函数的可跑实现**：`scripts/handoff.py`（自包含、无依赖、20 分钟读完）；
+`python scripts/check_handoff.py` 必须 **18/18**，改实现不改它 = 文档开始撒谎。
 
 ---
 
