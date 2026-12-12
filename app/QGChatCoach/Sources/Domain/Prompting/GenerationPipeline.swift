@@ -56,7 +56,8 @@ enum GenerationPipeline {
         }
 
         let raw = await call(prompt, config.maxTokens, config.temperature)
-        let parsed = ReplyMetrics.extractObject(raw).map(ReplyMetrics.normKeys) ?? [:]
+        let parsedOpt = ReplyMetrics.extractObject(raw)
+        let parsed = parsedOpt.map(ReplyMetrics.normKeys) ?? [:]
         var byBand: [String: String] = [:]
         for band in bands {
             let txt = ReplyMetrics.vals(parsed[band]).joined()
@@ -110,7 +111,7 @@ enum GenerationPipeline {
 
         let replies = bands.compactMap { byBand[$0] }
         return Draft(replies: replies, byBand: byBand, repairs: repairs,
-                     anchors: words, parsedFirstPass: parsed != nil)
+                     anchors: words, parsedFirstPass: parsedOpt != nil)
     }
 
     // MARK: - 重写提示词（对应 gen_pipeline.repair_prompt / repair_prompt_echo）
