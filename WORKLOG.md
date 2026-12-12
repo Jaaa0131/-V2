@@ -1,7 +1,7 @@
 # 工作日志 · qg-study
 
-> 这份文件是**交接文档**：换新对话、换 agent、换人接手，读完这一篇就能接着干。
-> 最后更新：**2026-12-12 02:00**（今天把命令行与评测并成一条链路、加了道对拍闸门、用真实对话测出手感问题、测完并否决了 4B。手机档锁定 Qwen2.5-3B；**下一步是 M4：让 App 调这条链路**，不是继续调模型）
+> **新对话先读 `HANDOFF.md`**（一页看完就能干活）；这一篇是编年史，按时间倒查用。
+> 最后更新：**2026-12-13 00:20**（首编通过 + 未签名 ipa 出厂；只剩真机验收一格空着）
 
 ---
 
@@ -16,10 +16,13 @@
 | 知识库 | 完整。122 集转写（100.7h）/ 1663 条判断链 / 29 段真实对话 9389 轮 / 36 条高阶手法 / 312 题题库 / 20 类改写 597 条 |
 | 规则引擎 | 完整。`scripts/engine_ref.py`（Python 参考实现）+ `check_*` 五道闸全绿 |
 | skill | 已装。`C:\Users\CorniceCat\.dsh\skills\chat-reply-coach.md`，本会话可调用 |
-| iOS 工程 | M0–M3 代码写完（26 文件约 1800 行），**从未编译过** |
+| iOS 工程 | **首编通过**。32 文件 2487 行 Sources + 3 文件 417 行 Tests；CI 编译 + 26 项测试全绿（§16） |
 | 本地推理 | 跑通。llama.cpp 1.1.0 + Qwen2.5-3B / 7B q4，按 schema 出三档 JSON |
+| 未签名 ipa | **已出厂**。`ipa` 分支 → `local/build/QGChatCoach-unsigned.ipa` 4.19MB（§17） |
 
-**今晚（12-10 夜 → 12-11 凌晨）跑出来的结论**：
+**唯一还空着的一格：真机上 3B 到底吐出什么。** 模拟器跑不了 2GB 模型，这一段只能真机看。
+
+**12-10/11 跑出来的手感结论（仍然成立）**：
 
 - **3B**：11.6 秒/条，格式 100%，但三档趋同、问号成瘾、复述成瘾、偶发幻觉。
 - **7B**：24–30 秒/条，幻觉明显减少、句子更自然，但**答非所问**没解决（她说「是大一点点」，它回「你今天看起来不错」）。
@@ -27,11 +30,11 @@
 - `<method>` 里的课程例句会被模型原样抄走（和 few-shot 泄漏同一个病），已加禁令但只能部分压住。
 - 禁句清单能拦住整句，拦不住变体。
 
-**未做**：提示词定稿、Swift 侧同步、macOS 首编、iPhone 侧载。
-
 ---
 
-## 0.5 下次开工：从这里开始（2026-12-12 版，照做即可）
+## 0.5 下次开工：从这里开始（2026-12-13 版，照做即可）
+
+> 全景与函数级对照见 `HANDOFF.md`；这一节只给「今天先做什么」。
 
 **第一步，自检环境**：
 
@@ -42,31 +45,29 @@ P="C:/Users/CorniceCat/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python
 ls local/models/                  # 3B 1.96GB / 7B 4.36GB（两片）/ Qwen3-4B 2.5GB（已否决，留着别用）
 ```
 
-**第二步，跑当前基准（全 50 条，3B 约 15 分钟）**：
+**第二步，取最新 ipa 装真机**（本机读不到 Actions artifact API，产物走 `ipa` 分支）：
 
 ```bash
-"$P" -u scripts/run_local_eval.py --model qwen2.5-3b-instruct-q4_k_m.gguf \
-  --anchor 3 --rag 3 --repair --temp 0.5 --label base > local/_base.log 2>&1
+G=local/git/cmd/git.exe
+export GIT_SSH_COMMAND='ssh -i "local/ssh/id_ed25519" -o UserKnownHostsFile="local/ssh/known_hosts" -o BatchMode=yes'
+"$G" fetch -q origin ipa:ipa --force && "$G" show ipa:commit-meta.txt
+"$G" show ipa:QGChatCoach-unsigned.ipa > local/build/QGChatCoach-unsigned.ipa
 ```
 
-**必须 `-u` + 重定向到文件，再用 `tail` 看**。管道接 `tail` / `grep` 会把输出全缓冲，长跑看不到进度
-（12-12 为这个白等 54 分钟）。**只用 20 条选型会骗人**：同配置 20 条的 steady 在 65–95 摆动，选型只认全 50 条。
+装法两条路：TrollStore（iOS ≤17.0）直接装；否则 AltStore / Sideloadly / 轻松签 重签（7 天续）。
+模型：手机 Safari 下 `https://modelscope.cn/models/Qwen/Qwen2.5-3B-Instruct-GGUF` 的
+`qwen2.5-3b-instruct-q4_k_m.gguf`（1.96GB），App → 设置 → 导入模型（走 Files 的 fileImporter）。
 
-**第三步，命令行试手感**（与评测同一条链路，数字对得上）：
-
-```bash
-"$P" scripts/local_chat.py --file local/chats/probe_1201.txt --model phone --anchor 3 --rag 3
-```
-
-产物落 `local/chats/<时间>.md`。要看的是三条能不能直接发，不是指标。
+**第三步，真机验收**：贴一句真话，看是不是出 `{"steady","push","pull_back"}` 三键、三条能不能直接发。
+出不来就把**原始输出**贴回来 —— 能直接对到 grammar 与提示词，不用猜。
 
 **第四步，接下来的三件（按优先级）**：
 
-1. **M4：让 App 调这条链路** —— 把 `gen_pipeline.generate()` 的输入输出契约（`{steady,push,pull_back}` 三键 + 候选抓手词）抄进 Swift 的 `LLMEngine`，先 macOS 首编把 M0–M3 的编译错误清掉（见第 9 节）。
-2. **v10 数字复核后定稿** —— 若全 50 条贴率不低于 v8（82%）、软问句明显下降，就把 RULES 定稿，Python 与 `PromptAssembler.swift` 两份逐字同步，`check_swift_constants.py` 必须绿。
-3. **7B 云端档** —— 桌面/局域网走 7B（净贴 84%、37 秒/条），手机档固定 3B。云端接入是独立任务，别混进手机档。
+1. **`push` 档贴内容 0.42 → 0.6+**（全 50 条重跑，净贴率不低于 v8 的 82%）。
+2. **v10 提示词定稿** —— 复核后 Python 与 `PromptText.swift` 逐字同步，`check_swift_constants.py` 必须绿。
+3. **云端 7B 档**（桌面/局域网）—— 独立任务，别混进手机档。
 
-**别做（今天用时间换来的四条）**：
+**别做（用时间换来的四条）**：
 
 - **别再试 Qwen3-4B**：关思考后它写第三人称叙述（「她现在在吃饭」），36 秒/条。要看 4B 档就换厂商，别在这条链上耗。
 - **别给 llama-server 加 `--jinja`**：3B 会慢 3–5 倍，一次 50 条跑 54 分钟还不结束。
@@ -182,6 +183,10 @@ mindmap.html  77,569 B / 17 顶层分支 / 150 节点
 
 ## 6. 脚本清单（`qg-study/scripts/`）
 
+> **2026-12-13 整理**：仓库根目录原来堆着 99 个一次性探针（`_*.py` `fix_*.py` `qc_*.py` 与各种 `.txt`），
+> 已全部挪进 `scripts/scratch/`（md 留档进 `notes/_archive/`），根目录只留源码 / 交付物 / 日志。
+> **常用入口见 `HANDOFF.md` §4 那 14 条，别从 scratch 里找。**
+
 | 脚本 | 作用 |
 |---|---|
 | `inventory.py` | 源目录清单 + mutagen 时长 → `data/inventory.json` |
@@ -252,7 +257,7 @@ mindmap.html  77,569 B / 17 顶层分支 / 150 节点
 
 ---
 
-## 9. 第 3 项：iOS App（已开工 — M0/M1/M2/M3 完成，M4 未做）
+## 9. 第 3 项：iOS App（M0–M4 完成，首编与 ipa 已出厂，见 §16/§17）
 
 **已确认的需求**：iPhone 16 Pro / iOS 26.x / 不上架 / 零花费安装；核心=贴聊天→状态判断+兴趣分+三条回复；多女生档案+历史；语音输入；截图 OCR；隐私（Face ID、图标名伪装、加密导出）；学用户语气；离线为主、联网可切换；入口=分享+复制。
 
@@ -341,18 +346,18 @@ cd C:\Users\CorniceCat\Documents\deepseek-harness\default-workspace\qg-study
 
 ## 10. 未完成 / 下一步（按优先级）
 
-**2026-12-12 优先级（覆盖下面 12-10 版的顺序）**：①M4 让 App 调本地链路 ②v10 定稿并双端同步 ③7B 云端档选型。下面 1–6 条仍是有效细节，只是顺序在 12-12 之后。
+**2026-12-13 优先级（覆盖下面所有旧顺序）**：①真机验收（装 ipa + 导 3B，看三键 JSON）②`push` 档贴内容 0.42→0.6+（全 50 条）③v10 定稿并双端同步 ④7B 云端档选型。下面 1–6 条是历史细节，其中 1、4 已完成（见 §16/§17）。
 
 **2026-12-10 评测结论（决定后面所有优先级）**：`kb/eval_set.json` 50 条真实口语跑下来 —— 意图命中率 **2%**（1/50，不含兜底），兜底率 **94%**，方向吻合率 10%。根因不是 pattern 写少了，是**真实口语里根本不出现那些典型句式**（「吃饭不能说话！」「委屈哭了」「我想养猫」）。靠关键词匹配判意图这条路到顶了。
 
 架构分工因此定死：**意图与情绪判定交给模型（看全文 + 上下文），规则引擎只负责客观信号**（分数、阶段、失误、压制）。`IntentMatcher` 保留作快速预筛 + 兜底（pattern 全不命中且有实质内容 → `NEUTRAL_TALK`），App 的报告里意图那一栏要标注「规则初判 / 模型确认」。
 
-1. **首编修复（阻塞项，必须在 macOS 上做）**：`cd app/QGChatCoach && xcodegen generate` → 开工程点编译 → 按报错逐条修。这是唯一能暴露类型/API 层问题的一步，不要绕过。预期会踩：SwiftUI `.fileImporter` 的 UTType 导入、`@Observable`/`ObservableObject` 与 `@EnvironmentObject` 的组合、`Budget(cases:record:output:)` 的成员初始化顺序。
+1. ~~**首编修复（阻塞项，必须在 macOS 上做）**~~ → **已完成（§16）**：`cd app/QGChatCoach && xcodegen generate` → 开工程点编译 → 按报错逐条修。这是唯一能暴露类型/API 层问题的一步，不要绕过。预期会踩：SwiftUI `.fileImporter` 的 UTType 导入、`@Observable`/`ObservableObject` 与 `@EnvironmentObject` 的组合、`Budget(cases:record:output:)` 的成员初始化顺序。
 2. **M4 llama.cpp 桥接**：`Sources/Inference/LLMEngine.swift` 现在是协议 + `MockEngine`。要接真模型：加 llama.cpp 的 xcframework（或源码 + Metal 后端），实现 `LLMEngine.generate(prompt:maxTokens:onToken:)`，把 `PromptAssembler.build` 的输出喂进去，`OutputValidator` 收结果。TTFT 靠 KV 前缀复用（system + rules 段固定，可只算一次）。
 
    **M4 已有实测依据（2026-12-11 凌晨）**：Windows 上同一套 prompt 跑通了 3B 与 7B，数字见第 13.5 节。给 Swift 侧的三个直接结论：①**格式必须靠约束解码**，llama.cpp 侧用 json_schema / GBNF，Swift 侧对应 llama.cpp 的 grammar 参数，不能靠提示词；②**prompt 里不能出现任何能直接发出去的好句子**，否则模型照抄；③ 7B 比 3B 好但仍答非所问，**iPhone 上跑 7B 不现实（4.36GB + 25 秒/条）**，App 端要重新算预算：要么 3B 起步接受质量，要么走「手机端规则引擎 + 局域网 PC 推理」或云端 API 的分工。
 3. **M5 周边能力**：Share Extension（从微信直接分享文本进来）、截图 OCR（Vision framework，`VNRecognizeTextRequest`）、Face ID 锁（LocalAuthentication）、图标名伪装（`CFBundleDisplayName` + 备用图标）、加密导出。
-4. **M6 出 ipa**：CI 加 `xcodebuild archive` + 未签名 ipa 打包；Sideloadly/AltStore 7 天重签 SOP 写进 `notes/`。
+4. ~~**M6 出 ipa**~~ → **已完成（§17）**：CI 用 `xcodebuild build -sdk iphoneos CODE_SIGNING_ALLOWED=NO` + `Payload/` 打包，产物推 `ipa` 分支；侧载 SOP 在 `HANDOFF.md` §1/§10。
 5. **skill 实战**：等用户贴真实聊天记录，按 `_skill_test*.md` 的判定标准持续修 —— 这是唯一能验证"回复真的能用"的方式，优先级高于任何代码优化。
 6. ~~**补台词**~~ → **改成：让模型学会生成，不再补台词**。大王 2026-12-10 明确否掉了这条路：他要的是「融会贯通后举一反三自己给答案」，不是从库里挑句子。`rules.json` 的 `lines` 字段保留但只作参考示例，不再当唯一来源。真正要做的是：把 1663 条判断链 + 36 条手法 + 9 份模块稿的**机制**喂给模型，让它按六问推演（她在做什么 / 实际要什么 / 这阶段允许到哪 / 谁在解释 / 她给了多少 / 这句往哪推）生成回复。评测用 `kb/eval_set.json` 50 条比特征，不用句子相似度。
 
@@ -390,7 +395,7 @@ cd C:\Users\CorniceCat\Documents\deepseek-harness\default-workspace\qg-study
 local\bin\mingw64\bin\llama-server.exe --version                            # 7. 推理环境还在（应 1.1.0-dev）
 ```
 
-读的顺序：本文件 → `README.md` → `notes/00_学习总览.md` → `notes/_skill_test3.md`（最近一轮质量问题）→ `design/ios-local-llm-spec.md`。
+读的顺序：**`HANDOFF.md`（一页全景）** → 本文件 → `notes/00_学习总览.md` → `notes/_skill_test3.md`（最近一轮质量问题）→ `design/ios-local-llm-spec.md`。
 
 ---
 
@@ -785,7 +790,7 @@ P="C:/Users/CorniceCat/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python
 
 ---
 
-## 12.3 首编通过（2026-12-12，GitHub Actions）
+## 16. 首编通过（2026-12-12，GitHub Actions）
 
 **结果**：`swift-tests` 在 macOS 15 模拟器上 **编译 + 26 项测试全绿**（79 条引擎 fixtures 对拍、
 12 条检索金标准、提示词预算表、输出校验、少样本开关）。App target 与 `llama.xcframework`
@@ -815,7 +820,7 @@ P="C:/Users/CorniceCat/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python
 模型落地路径与设置页导入按 `3.4` 的口径走。
 ---
 
-## 12.4 未签名 ipa 出厂（2026-12-12，run 48993787874 / sha f3f0e9c）
+## 17. 未签名 ipa 出厂（2026-12-12，run 48993787874 / sha f3f0e9c）
 
 **产物**：`ipa` 分支 → 本机 `local/build/QGChatCoach-unsigned.ipa`
 （4,189,191 字节，sha256 `bf8758e8…3dd3f77`；App 内已确认含 `Frameworks/llama.framework/llama`
