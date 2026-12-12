@@ -93,7 +93,10 @@ enum AnchorExtractor {
     static func anchors(_ text: String, k: Int = 3, hits: [ReplyPairSearch.Hit] = [],
                         index: ReplyPairSearch.Index?) -> Result {
         let adf = index?.anchorDf ?? [:]
-        let known = Set(adf.keys).union(index?.df.keys ?? [])
+        // 不能用 `Set(adf.keys).union(index?.df.keys ?? [])`：`?? []` 推不出 Dictionary.Keys，
+        // 编译器会把它当成 [Any]，报 cannot convert '[Any]' to 'Dictionary<String, Int>.Keys'。
+        var known = Set(adf.keys)
+        if let df = index?.df { known.formUnion(df.keys) }
         let n = Double(index?.anchorCorpusDocs ?? 1)
 
         var words: [String] = []
