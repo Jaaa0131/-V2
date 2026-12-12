@@ -1,0 +1,5 @@
+717:/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/BM25GoldenTests.swift:110: error: -[QGChatCoachTests.BM25GoldenTests testSnippetWindow] : failed - 「在吗」没产出片段
+733:/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/EngineParityTests.swift:187: error: -[QGChatCoachTests.EngineParityTests testShortPatternFillerRules] : XCTAssertEqual failed: ("["CHECK_IN"]") is not equal to ("[]") - 以「在」开头但她在问我，不能判成冷淡
+734:/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/EngineParityTests.swift:188: error: -[QGChatCoachTests.EngineParityTests testShortPatternFillerRules] : XCTAssertEqual failed: ("["EMOTIONAL"]") is not equal to ("[]") - 残留超 4 字不判敷衍
+735:/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/EngineParityTests.swift:189: error: -[QGChatCoachTests.EngineParityTests testShortPatternFillerRules] : XCTAssertEqual failed: ("["NEUTRAL_TALK"]") is not equal to ("[]") - 不能因为含「啊」就判冷淡
+763:/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/PromptBudgetTests.swift:128: error: -[QGChatCoachTests.PromptBudgetTests testValidatorAcceptsWellFormed] : XCTAssertFalse failed

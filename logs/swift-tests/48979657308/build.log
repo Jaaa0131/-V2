@@ -1,0 +1,800 @@
+== runner ==
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+Xcode 16.4
+Build version 16F6
+== brew install ==
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest xcodegen (2.49.0)
+[32m==>[0m [1mFetching downloads for: [32mxcodegen[39m[0m
+✔︎ Bottle xcodegen (2.49.0)
+[34m==>[0m [1mPouring xcodegen--2.49.0.arm64_sequoia.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/xcodegen/2.49.0: 38 files, 9.8MB
+== xcodegen ==
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/runner/work/-V2/-V2/app/QGChatCoach/QGChatCoach.xcodeproj
+== pbxproj 资源断言 ==
+0
+0
+== Frameworks ==
+total 0
+drwxr-xr-x  3 runner  staff   96 Dec 12 13:26 .
+drwxr-xr-x  9 runner  staff  288 Dec 12 13:27 ..
+drwxr-xr-x  5 runner  staff  160 Dec 12 13:26 llama.xcframework
+== simulator ==
+device=iPhone 16 Pro
+== xcodebuild test ==
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test -project QGChatCoach.xcodeproj -scheme QGChatCoach -destination "platform=iOS Simulator,name=iPhone 16 Pro" -resultBundlePath TestResults.xcresult CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/runner/work/-V2/-V2/app/QGChatCoach/TestResults.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:4E659F3F-EEF9-4988-9BD5-ED9A1E34CEF5, OS:26.2, name:iPhone 16 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:4E659F3F-EEF9-4988-9BD5-ED9A1E34CEF5, OS:26.2, name:iPhone 16 Pro }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'QGChatCoachTests' in project 'QGChatCoach'
+        ➜ Explicit dependency on target 'QGChatCoach' in project 'QGChatCoach'
+    Target 'QGChatCoach' in project 'QGChatCoach' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 0a341c4108af381f281cef4c39d67a84
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/XCBuildData/0a341c4108af381f281cef4c39d67a84.xcbuilddata
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach/QGChatCoach.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach/QGChatCoach.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach/QGChatCoach.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach/QGChatCoach.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach-7db1aaa05866502676c750d1b21cd441-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach/QGChatCoach.xcodeproj
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach-7db1aaa05866502676c750d1b21cd441-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach/QGChatCoach.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/empty-QGChatCoachTests.plist (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/empty-QGChatCoachTests.plist
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests.hmap (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests.DependencyStaticMetadataFileList (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests.DependencyMetadataFileList (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-project-headers.hmap (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-own-target-headers.hmap (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-generated-files.hmap (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-all-target-headers.hmap (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-all-non-framework-target-headers.hmap (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests_const_extract_protocols.json (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.SwiftFileList (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.SwiftConstValuesFileList (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.LinkFileList (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests-OutputFileMap.json (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests-OutputFileMap.json
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest
+
+ProcessXCFramework /Users/runner/work/-V2/-V2/app/QGChatCoach/Frameworks/llama.xcframework /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/llama.framework ios simulator
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach/QGChatCoach.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/work/-V2/-V2/app/QGChatCoach/Frameworks/llama.xcframework --platform ios --environment simulator --target-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach.DependencyStaticMetadataFileList (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach.hmap (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach.DependencyMetadataFileList (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-project-headers.hmap (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-own-target-headers.hmap (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-generated-files.hmap (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-all-target-headers.hmap (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-all-non-framework-target-headers.hmap (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-DebugDylibPath-normal-arm64.txt (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-DebugDylibInstallName-normal-arm64.txt (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.SwiftFileList (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach_const_extract_protocols.json (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.SwiftConstValuesFileList (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.LinkFileList (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach-OutputFileMap.json (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach-OutputFileMap.json
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app
+
+Ld /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/__preview.dylib normal (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -FFrameworks -install_name @rpath/QGChatCoach.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach_dependency_info.dat -o /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/__preview.dylib
+
+CpResource /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/kb /Users/runner/work/-V2/-V2/app/QGChatCoach/Resources/kb (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/-V2/-V2/app/QGChatCoach/Resources/kb /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks/libXCTestBundleInject.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks/XCUnit.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks/XCTestSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks/XCTestCore.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks/XCTest.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks/Testing.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks
+
+SwiftDriver QGChatCoach normal arm64 com.apple.xcode.tools.swift.compiler (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name QGChatCoach -Onone -enforce-exclusivity\=checked @/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Index.noindex/DataStore -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -F /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -F Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach-Swift.h -working-directory /Users/runner/work/-V2/-V2/app/QGChatCoach -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ QGChatCoach (in target 'QGChatCoach' from project 'QGChatCoach')
+
+EmitSwiftModule normal arm64 (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 Compiling\ FeatureExtractor.swift,\ GenerationPipeline.swift,\ HistoryView.swift,\ IntentMatcher.swift,\ LLMEngine.swift,\ LlamaCppEngine.swift,\ MockEngine.swift,\ ModelManager.swift,\ Models.swift,\ OutputValidator.swift,\ PromptAssembler.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/FeatureExtractor.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/GenerationPipeline.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/HistoryView.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/IntentMatcher.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LLMEngine.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/MockEngine.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/ModelManager.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Models/Models.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/OutputValidator.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/PromptAssembler.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/FeatureExtractor.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:206:21: warning: 'llama_batch_init' is deprecated: use llama_batch_ext_init instead
+        var batch = llama_batch_init(cap, 0, 1)
+                    ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:207:17: warning: 'llama_batch_free' is deprecated: use llama_batch_ext_free instead
+        defer { llama_batch_free(batch) }
+                ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:216:16: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead
+        return llama_decode(ctx, batch)
+               ^
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/GenerationPipeline.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:206:21: warning: 'llama_batch_init' is deprecated: use llama_batch_ext_init instead
+        var batch = llama_batch_init(cap, 0, 1)
+                    ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:207:17: warning: 'llama_batch_free' is deprecated: use llama_batch_ext_free instead
+        defer { llama_batch_free(batch) }
+                ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:216:16: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead
+        return llama_decode(ctx, batch)
+               ^
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/HistoryView.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:206:21: warning: 'llama_batch_init' is deprecated: use llama_batch_ext_init instead
+        var batch = llama_batch_init(cap, 0, 1)
+                    ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:207:17: warning: 'llama_batch_free' is deprecated: use llama_batch_ext_free instead
+        defer { llama_batch_free(batch) }
+                ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:216:16: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead
+        return llama_decode(ctx, batch)
+               ^
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/IntentMatcher.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:206:21: warning: 'llama_batch_init' is deprecated: use llama_batch_ext_init instead
+        var batch = llama_batch_init(cap, 0, 1)
+                    ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:207:17: warning: 'llama_batch_free' is deprecated: use llama_batch_ext_free instead
+        defer { llama_batch_free(batch) }
+                ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:216:16: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead
+        return llama_decode(ctx, batch)
+               ^
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LLMEngine.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:206:21: warning: 'llama_batch_init' is deprecated: use llama_batch_ext_init instead
+        var batch = llama_batch_init(cap, 0, 1)
+                    ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:207:17: warning: 'llama_batch_free' is deprecated: use llama_batch_ext_free instead
+        defer { llama_batch_free(batch) }
+                ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:216:16: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead
+        return llama_decode(ctx, batch)
+               ^
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:206:21: warning: 'llama_batch_init' is deprecated: use llama_batch_ext_init instead
+        var batch = llama_batch_init(cap, 0, 1)
+                    ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:207:17: warning: 'llama_batch_free' is deprecated: use llama_batch_ext_free instead
+        defer { llama_batch_free(batch) }
+                ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:216:16: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead
+        return llama_decode(ctx, batch)
+               ^
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/MockEngine.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:206:21: warning: 'llama_batch_init' is deprecated: use llama_batch_ext_init instead
+        var batch = llama_batch_init(cap, 0, 1)
+                    ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:207:17: warning: 'llama_batch_free' is deprecated: use llama_batch_ext_free instead
+        defer { llama_batch_free(batch) }
+                ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:216:16: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead
+        return llama_decode(ctx, batch)
+               ^
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/ModelManager.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:206:21: warning: 'llama_batch_init' is deprecated: use llama_batch_ext_init instead
+        var batch = llama_batch_init(cap, 0, 1)
+                    ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:207:17: warning: 'llama_batch_free' is deprecated: use llama_batch_ext_free instead
+        defer { llama_batch_free(batch) }
+                ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:216:16: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead
+        return llama_decode(ctx, batch)
+               ^
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Models/Models.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:206:21: warning: 'llama_batch_init' is deprecated: use llama_batch_ext_init instead
+        var batch = llama_batch_init(cap, 0, 1)
+                    ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:207:17: warning: 'llama_batch_free' is deprecated: use llama_batch_ext_free instead
+        defer { llama_batch_free(batch) }
+                ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:216:16: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead
+        return llama_decode(ctx, batch)
+               ^
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/OutputValidator.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:206:21: warning: 'llama_batch_init' is deprecated: use llama_batch_ext_init instead
+        var batch = llama_batch_init(cap, 0, 1)
+                    ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:207:17: warning: 'llama_batch_free' is deprecated: use llama_batch_ext_free instead
+        defer { llama_batch_free(batch) }
+                ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:216:16: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead
+        return llama_decode(ctx, batch)
+               ^
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/PromptAssembler.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:206:21: warning: 'llama_batch_init' is deprecated: use llama_batch_ext_init instead
+        var batch = llama_batch_init(cap, 0, 1)
+                    ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:207:17: warning: 'llama_batch_free' is deprecated: use llama_batch_ext_free instead
+        defer { llama_batch_free(batch) }
+                ^
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Inference/LlamaCppEngine.swift:216:16: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead
+        return llama_decode(ctx, batch)
+               ^
+
+SwiftCompile normal arm64 Compiling\ PromptText.swift,\ ReplyMetrics.swift,\ ReplyPairSearch.swift,\ ReportView.swift,\ RootView.swift,\ Scorer.swift,\ SettingsView.swift,\ StageJudge.swift,\ TextNorm.swift,\ Tokenizer.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/PromptText.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/ReplyMetrics.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/ReplyPairSearch.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/ReportView.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/RootView.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/Scorer.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/SettingsView.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/StageJudge.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/TextNorm.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/Tokenizer.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/PromptText.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/ReplyMetrics.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/ReplyPairSearch.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/ReportView.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/RootView.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/Scorer.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/SettingsView.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/StageJudge.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/TextNorm.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/Tokenizer.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 Compiling\ AnchorExtractor.swift,\ AppState.swift,\ BM25Index.swift,\ BundleResource.swift,\ CaseRetriever.swift,\ CaseStore.swift,\ ChatCoachApp.swift,\ ChatParser.swift,\ CoachEngine.swift,\ ComposeView.swift,\ EngineConfig.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/AnchorExtractor.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/App/AppState.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/BM25Index.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/BundleResource.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/CaseRetriever.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/CaseStore.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/App/ChatCoachApp.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/ChatParser.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/CoachEngine.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/ComposeView.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/EngineConfig.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/AnchorExtractor.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/App/AppState.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/BM25Index.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/BundleResource.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/CaseRetriever.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/CaseStore.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/App/ChatCoachApp.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/ChatParser.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/CoachEngine.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/ComposeView.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Rules/EngineConfig.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for QGChatCoach (in target 'QGChatCoach' from project 'QGChatCoach')
+
+SwiftDriver\ Compilation\ Requirements QGChatCoach normal arm64 com.apple.xcode.tools.swift.compiler (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name QGChatCoach -Onone -enforce-exclusivity\=checked @/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Index.noindex/DataStore -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -F /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -F Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach-Swift.h -working-directory /Users/runner/work/-V2/-V2/app/QGChatCoach -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling AnchorExtractor.swift, AppState.swift, BM25Index.swift, BundleResource.swift, CaseRetriever.swift, CaseStore.swift, ChatCoachApp.swift, ChatParser.swift, CoachEngine.swift, ComposeView.swift, EngineConfig.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PromptText.swift, ReplyMetrics.swift, ReplyPairSearch.swift, ReportView.swift, RootView.swift, Scorer.swift, SettingsView.swift, StageJudge.swift, TextNorm.swift, Tokenizer.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.swiftdoc (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+SwiftMergeGeneratedHeaders /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/DerivedSources/QGChatCoach-Swift.h /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach-Swift.h (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach-Swift.h -o /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/DerivedSources/QGChatCoach-Swift.h
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.swiftmodule (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.abi.json (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.abi.json /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.swiftsourceinfo (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.swiftsourceinfo /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver QGChatCoachTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name QGChatCoachTests -Onone -enforce-exclusivity\=checked @/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Index.noindex/DataStore -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests-Swift.h -working-directory /Users/runner/work/-V2/-V2/app/QGChatCoach -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling FeatureExtractor.swift, GenerationPipeline.swift, HistoryView.swift, IntentMatcher.swift, LLMEngine.swift, LlamaCppEngine.swift, MockEngine.swift, ModelManager.swift, Models.swift, OutputValidator.swift, PromptAssembler.swift (in target 'QGChatCoach' from project 'QGChatCoach')
+
+SwiftDriver\ Compilation QGChatCoach normal arm64 com.apple.xcode.tools.swift.compiler (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name QGChatCoach -Onone -enforce-exclusivity\=checked @/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Index.noindex/DataStore -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -F /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -F Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach-Swift.h -working-directory /Users/runner/work/-V2/-V2/app/QGChatCoach -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ QGChatCoachTests (in target 'QGChatCoachTests' from project 'QGChatCoach')
+
+EmitSwiftModule normal arm64 (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 Compiling\ PromptBudgetTests.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/PromptBudgetTests.swift (in target 'QGChatCoachTests' from project 'QGChatCoach')
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/PromptBudgetTests.swift (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftCompile normal arm64 Compiling\ BM25GoldenTests.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/BM25GoldenTests.swift (in target 'QGChatCoachTests' from project 'QGChatCoach')
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/BM25GoldenTests.swift (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+Ld /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/QGChatCoach.debug.dylib normal (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -FFrameworks -filelist /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.LinkFileList -install_name @rpath/QGChatCoach.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach_dependency_info.dat -fobjc-link-runtime -fprofile-instr-generate -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -framework llama -o /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/QGChatCoach.debug.dylib
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for QGChatCoachTests (in target 'QGChatCoachTests' from project 'QGChatCoach')
+
+SwiftDriver\ Compilation\ Requirements QGChatCoachTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name QGChatCoachTests -Onone -enforce-exclusivity\=checked @/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Index.noindex/DataStore -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests-Swift.h -working-directory /Users/runner/work/-V2/-V2/app/QGChatCoach -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ EngineParityTests.swift /Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/EngineParityTests.swift (in target 'QGChatCoachTests' from project 'QGChatCoach')
+SwiftCompile normal arm64 /Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/EngineParityTests.swift (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/DerivedSources/QGChatCoachTests-Swift.h /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests-Swift.h (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests-Swift.h -o /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/DerivedSources/QGChatCoachTests-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling PromptBudgetTests.swift (in target 'QGChatCoachTests' from project 'QGChatCoach')
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoachTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.swiftmodule (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoachTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoachTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.swiftdoc (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoachTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoachTests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.abi.json (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.abi.json /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoachTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoachTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.swiftsourceinfo (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.swiftsourceinfo /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoachTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+ConstructStubExecutorLinkFileList /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-ExecutorLinkFileList-normal-arm64.txt (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    construct-stub-executor-link-file-list /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/QGChatCoach.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'QGChatCoach' from project 'QGChatCoach')
+
+Ld /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/QGChatCoach normal (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -FFrameworks -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach-ExecutorLinkFileList-normal-arm64.txt /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/QGChatCoach.debug.dylib -o /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/QGChatCoach
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks/llama.framework /Users/runner/work/-V2/-V2/app/QGChatCoach/Frameworks/llama.xcframework/ios-arm64_x86_64-simulator/llama.framework (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/-V2/-V2/app/QGChatCoach/Frameworks/llama.xcframework/ios-arm64_x86_64-simulator/llama.framework /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks
+
+SwiftDriverJobDiscovery normal arm64 Compiling BM25GoldenTests.swift (in target 'QGChatCoachTests' from project 'QGChatCoach')
+
+ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Info.plist /Users/runner/work/-V2/-V2/app/QGChatCoach/Resources/Info.plist (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-infoPlistUtility /Users/runner/work/-V2/-V2/app/QGChatCoach/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -scanforprivacyfile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks/llama.framework -o /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name QGChatCoach --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.qgstudy.coach --output /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/QGChatCoach --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/Objects-normal/arm64/QGChatCoach.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-12 13:28:15.716 appintentsmetadataprocessor[2415:11124] Starting appintentsmetadataprocessor export
+2026-12-12 13:28:15.730 appintentsmetadataprocessor[2415:11124] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/QGChatCoach.debug.dylib --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/ssu --bundle-id com.qgstudy.coach --product-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/Metadata.appintents --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoach.build/QGChatCoach.DependencyMetadataFileList --archive-ssu-assets
+2026-12-12 13:28:15.771 appintentsnltrainingprocessor[2417:11132] Parsing options for appintentsnltrainingprocessor
+2026-12-12 13:28:15.774 appintentsnltrainingprocessor[2417:11132] No AppShortcuts found - Skipping.
+
+ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/Info.plist /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/empty-QGChatCoachTests.plist (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-infoPlistUtility /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/empty-QGChatCoachTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/Info.plist
+
+CpResource /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/kb /Users/runner/work/-V2/-V2/app/QGChatCoach/Resources/kb (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/-V2/-V2/app/QGChatCoach/Resources/kb /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest
+
+CpResource /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/Fixtures /Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/Fixtures (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/Fixtures /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest
+
+SwiftDriverJobDiscovery normal arm64 Compiling EngineParityTests.swift (in target 'QGChatCoachTests' from project 'QGChatCoach')
+
+SwiftDriver\ Compilation QGChatCoachTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name QGChatCoachTests -Onone -enforce-exclusivity\=checked @/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Index.noindex/DataStore -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests-Swift.h -working-directory /Users/runner/work/-V2/-V2/app/QGChatCoach -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/QGChatCoachTests normal (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -bundle_loader /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/QGChatCoach -Xlinker -object_path_lto -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests_dependency_info.dat -fobjc-link-runtime -fprofile-instr-generate -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.swiftmodule -framework XCTest -lXCTestSwiftSupport /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/QGChatCoach.debug.dylib -o /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/QGChatCoachTests
+
+ExtractAppIntentsMetadata (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name QGChatCoachTests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.qgstudy.coach.tests --output /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/QGChatCoachTests --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/Objects-normal/arm64/QGChatCoachTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-12 13:28:16.597 appintentsmetadataprocessor[2422:11161] Starting appintentsmetadataprocessor export
+2026-12-12 13:28:16.599 appintentsmetadataprocessor[2422:11161] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/QGChatCoachTests --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/ssu --bundle-id com.qgstudy.coach.tests --product-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Intermediates.noindex/QGChatCoach.build/Debug-iphonesimulator/QGChatCoachTests.build/QGChatCoachTests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-12 13:28:16.629 appintentsnltrainingprocessor[2425:11170] Parsing options for appintentsnltrainingprocessor
+2026-12-12 13:28:16.630 appintentsnltrainingprocessor[2425:11170] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest
+
+Touch /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest (in target 'QGChatCoachTests' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app/PlugIns/QGChatCoachTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app
+
+Validate /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    builtin-validationUtility /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app (in target 'QGChatCoach' from project 'QGChatCoach')
+    cd /Users/runner/work/-V2/-V2/app/QGChatCoach
+    /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/QGChatCoach-dsktykyljdqwrxbfobxmhlpwnpig/Build/Products/Debug-iphonesimulator/QGChatCoach.app
+
+2026-12-12 13:34:18.254233+0000 QGChatCoach[14363:45193] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-12 13:34:18.348876+0000 QGChatCoach[14363:45193] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'All tests' started at 2026-12-12 13:34:19.753.
+Test Suite 'QGChatCoachTests.xctest' started at 2026-12-12 13:34:19.755.
+Test Suite 'BM25GoldenTests' started at 2026-12-12 13:34:19.756.
+Test Case '-[QGChatCoachTests.BM25GoldenTests testFeatureHintScoringActuallyBites]' started.
+Test Case '-[QGChatCoachTests.BM25GoldenTests testFeatureHintScoringActuallyBites]' passed (0.182 seconds).
+Test Case '-[QGChatCoachTests.BM25GoldenTests testIndexMeta]' started.
+Test Case '-[QGChatCoachTests.BM25GoldenTests testIndexMeta]' passed (0.170 seconds).
+Test Case '-[QGChatCoachTests.BM25GoldenTests testOnlyChatDocsRetrieved]' started.
+Test Case '-[QGChatCoachTests.BM25GoldenTests testOnlyChatDocsRetrieved]' passed (0.186 seconds).
+Test Case '-[QGChatCoachTests.BM25GoldenTests testSnippetWindow]' started.
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/BM25GoldenTests.swift:110: error: -[QGChatCoachTests.BM25GoldenTests testSnippetWindow] : failed - 「在吗」没产出片段
+Test Case '-[QGChatCoachTests.BM25GoldenTests testSnippetWindow]' failed (1.098 seconds).
+Test Case '-[QGChatCoachTests.BM25GoldenTests testTopHitsMatchPython]' started.
+Test Case '-[QGChatCoachTests.BM25GoldenTests testTopHitsMatchPython]' passed (0.227 seconds).
+Test Suite 'BM25GoldenTests' failed at 2026-12-12 13:34:21.622.
+	 Executed 5 tests, with 1 failure (0 unexpected) in 1.863 (1.866) seconds
+Test Suite 'EngineParityTests' started at 2026-12-12 13:34:21.622.
+Test Case '-[QGChatCoachTests.EngineParityTests testDeterminism]' started.
+Test Case '-[QGChatCoachTests.EngineParityTests testDeterminism]' passed (0.334 seconds).
+Test Case '-[QGChatCoachTests.EngineParityTests testFeatureParity]' started.
+Test Case '-[QGChatCoachTests.EngineParityTests testFeatureParity]' passed (0.192 seconds).
+Test Case '-[QGChatCoachTests.EngineParityTests testFixturesCoverage]' started.
+Test Case '-[QGChatCoachTests.EngineParityTests testFixturesCoverage]' passed (0.181 seconds).
+Test Case '-[QGChatCoachTests.EngineParityTests testScoreIntentStageParity]' started.
+Test Case '-[QGChatCoachTests.EngineParityTests testScoreIntentStageParity]' passed (0.417 seconds).
+Test Case '-[QGChatCoachTests.EngineParityTests testShortPatternFillerRules]' started.
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/EngineParityTests.swift:187: error: -[QGChatCoachTests.EngineParityTests testShortPatternFillerRules] : XCTAssertEqual failed: ("["CHECK_IN"]") is not equal to ("[]") - 以「在」开头但她在问我，不能判成冷淡
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/EngineParityTests.swift:188: error: -[QGChatCoachTests.EngineParityTests testShortPatternFillerRules] : XCTAssertEqual failed: ("["EMOTIONAL"]") is not equal to ("[]") - 残留超 4 字不判敷衍
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/EngineParityTests.swift:189: error: -[QGChatCoachTests.EngineParityTests testShortPatternFillerRules] : XCTAssertEqual failed: ("["NEUTRAL_TALK"]") is not equal to ("[]") - 不能因为含「啊」就判冷淡
+Test Case '-[QGChatCoachTests.EngineParityTests testShortPatternFillerRules]' failed (0.434 seconds).
+Test Case '-[QGChatCoachTests.EngineParityTests testThresholdTableMatchesFixture]' started.
+Test Case '-[QGChatCoachTests.EngineParityTests testThresholdTableMatchesFixture]' passed (0.207 seconds).
+Test Suite 'EngineParityTests' failed at 2026-12-12 13:34:23.389.
+	 Executed 6 tests, with 3 failures (0 unexpected) in 1.765 (1.767) seconds
+Test Suite 'PromptBudgetTests' started at 2026-12-12 13:34:23.389.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testAllowedEntitiesCoverRecordBigrams]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testAllowedEntitiesCoverRecordBigrams]' passed (0.240 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testCaseBlockIsToneRefOnly]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testCaseBlockIsToneRefOnly]' passed (0.258 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testEmptySnippetsOmitCaseBlock]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testEmptySnippetsOmitCaseBlock]' passed (0.218 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testFewShotDisabledByDefault]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testFewShotDisabledByDefault]' passed (0.214 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testLongRecordStillFitsBudget]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testLongRecordStillFitsBudget]' passed (0.173 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testMethodBlockCarriesStrategy]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testMethodBlockCarriesStrategy]' passed (0.181 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testNormalPromptFitsBudget]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testNormalPromptFitsBudget]' passed (0.228 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testOutputReserveNeverTrimmed]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testOutputReserveNeverTrimmed]' passed (0.188 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testProfileBFitsWhenEnabled]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testProfileBFitsWhenEnabled]' passed (0.215 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testRecordKeepsTail]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testRecordKeepsTail]' passed (0.180 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testValidatorAcceptsWellFormed]' started.
+/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/PromptBudgetTests.swift:128: error: -[QGChatCoachTests.PromptBudgetTests testValidatorAcceptsWellFormed] : XCTAssertFalse failed
+Test Case '-[QGChatCoachTests.PromptBudgetTests testValidatorAcceptsWellFormed]' failed (0.176 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testValidatorFallsBackOnGarbage]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testValidatorFallsBackOnGarbage]' passed (0.181 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testValidatorHandlesFence]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testValidatorHandlesFence]' passed (0.219 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testValidatorRejectsTooFewReplies]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testValidatorRejectsTooFewReplies]' passed (0.199 seconds).
+Test Case '-[QGChatCoachTests.PromptBudgetTests testValidatorStripsHallucinatedName]' started.
+Test Case '-[QGChatCoachTests.PromptBudgetTests testValidatorStripsHallucinatedName]' passed (0.147 seconds).
+Test Suite 'PromptBudgetTests' failed at 2026-12-12 13:34:26.449.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 3.017 (3.060) seconds
+Test Suite 'QGChatCoachTests.xctest' failed at 2026-12-12 13:34:26.450.
+	 Executed 26 tests, with 5 failures (0 unexpected) in 6.645 (6.694) seconds
+Test Suite 'All tests' failed at 2026-12-12 13:34:26.450.
+	 Executed 26 tests, with 5 failures (0 unexpected) in 6.645 (6.696) seconds
+2026-12-12 13:35:22.793 xcodebuild[2104:9685] [MT] IDETestOperationsObserverDebug: 426.029 elapsed -- Testing started completed.
+2026-12-12 13:35:22.798 xcodebuild[2104:9685] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-12 13:35:22.798 xcodebuild[2104:9685] [MT] IDETestOperationsObserverDebug: 426.030 sec, +426.030 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/-V2/-V2/app/QGChatCoach/TestResults.xcresult
+
+Failing tests:
+	BM25GoldenTests.testSnippetWindow()
+	EngineParityTests.testShortPatternFillerRules()
+	EngineParityTests.testShortPatternFillerRules()
+	EngineParityTests.testShortPatternFillerRules()
+	PromptBudgetTests.testValidatorAcceptsWellFormed()
+
+** TEST FAILED **
+
+Testing started
+xcodebuild rc=65
+通过: 23 失败: 3
+- testShortPatternFillerRules(): XCTAssertEqual failed: ("["CHECK_IN"]") is not equal to ("[]") - 以「在」开头但她在问我，不能判成冷淡
+- testSnippetWindow(): failed - 「在吗」没产出片段
+- testValidatorAcceptsWellFormed(): XCTAssertFalse failed
