@@ -18,6 +18,15 @@ set -euo pipefail
 IPA="${1:?用法: ci_push_ipa.sh <ipa 文件> [sha256 文件]}"
 SUMF="${2:-}"
 
+# 参数是相对路径的话，先转绝对 —— 脚本后面会 cd 到临时仓库，
+# 相对路径会在那里失效（表现：`cp: app/...ipa: No such file or directory`）。
+IPA="$(cd "$(dirname "$IPA")" && pwd)/$(basename "$IPA")"
+if [ -n "$SUMF" ]; then
+  SUMF="$(cd "$(dirname "$SUMF")" && pwd)/$(basename "$SUMF")"
+fi
+echo "ipa=$IPA"
+test -s "$IPA" || { echo "ipa 文件不存在或为空：$IPA"; exit 2; }
+
 # —— 在「当前仓库」里取信息，必须放在 cd 之前 ——
 SHA="$(git rev-parse --short HEAD 2>/dev/null || echo nogit)"
 RUN="${GITHUB_RUN_ID:-local}"
