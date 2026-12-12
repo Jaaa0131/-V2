@@ -1,0 +1,5 @@
+job=llama-xcframework
+sha=32d0f6f
+run=48968846406
+ref=refs/heads/main
+time=2026-12-12T11:37:57Z

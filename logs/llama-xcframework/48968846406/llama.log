@@ -1,0 +1,25 @@
+Checking for required tools...
+Detected Xcode version: 16.4
+Building: ios-sim ios-device (max 1 at a time, -j 3 each)...
+Starting build: build_ios_sim (log: build_ios_sim.log, -j 3)
+Starting build: build_ios_device (log: build_ios_device.log, -j 3)
+Setting up framework structures...
+Creating ios-style framework structure for build-ios-sim
+Creating ios-style framework structure for build-ios-device
+Creating dynamic libraries from static libraries...
+Creating dynamic library for ios.
+Undefined symbols for architecture arm64:
+  "_wuffs_image_free", referenced from:
+      mtmd_helper_bitmap_init_impl(mtmd_context const*, char const*, unsigned char const*, unsigned long, bool, mtmd_helper_init_opt) in combined.a[arm64][130](mtmd-helper.o)
+  "_wuffs_image_info_from_memory", referenced from:
+      _mtmd_helper_get_media_meta in combined.a[arm64][130](mtmd-helper.o)
+  "_wuffs_image_load_rgb_from_memory", referenced from:
+      mtmd_helper_bitmap_init_impl(mtmd_context const*, char const*, unsigned char const*, unsigned long, bool, mtmd_helper_init_opt) in combined.a[arm64][130](mtmd-helper.o)
+ld: symbol(s) not found for architecture arm64
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+=== pwd ===
+/Users/runner/work/-V2/-V2
+=== 找 xcframework ===
+=== build-apple 内容 ===
+ls: llama.cpp/build-apple: No such file or directory
+bbad387 ui: open the /cwd suggestions above the chat form (#34473)
