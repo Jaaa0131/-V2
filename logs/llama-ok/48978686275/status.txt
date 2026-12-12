@@ -1,0 +1,7 @@
+xcframework OK
+total 0
+drwxr-xr-x   3 runner  staff    96 Dec 12 11:45 .
+drwxr-xr-x  63 runner  staff  2016 Dec 12 13:16 ..
+drwxr-xr-x   5 runner  staff   160 Dec 12 11:45 llama.xcframework
+217M	/Users/runner/work/-V2/-V2/llama.cpp/build-apple
+e3473aa llama4: read rope_pattern and fix all-RoPE layouts (#33758)
