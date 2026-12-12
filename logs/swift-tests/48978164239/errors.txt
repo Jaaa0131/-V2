@@ -1,0 +1,5 @@
+570:/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/PromptBudgetTests.swift:51:49: error: cannot find 'i' in scope
+572:/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/PromptBudgetTests.swift:51:35: error: contextual type for closure argument list expects 1 argument, which cannot be implicitly ignored
+574:/Users/runner/work/-V2/-V2/app/QGChatCoach/Tests/PromptBudgetTests.swift:109:36: error: contextual type for closure argument list expects 1 argument, which cannot be implicitly ignored
+591:Testing failed:
+600:The following build commands failed:
