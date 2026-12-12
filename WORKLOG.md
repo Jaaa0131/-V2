@@ -758,3 +758,27 @@ P="C:/Users/CorniceCat/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python
    ModelScope 10.7MB/s（4 分钟）。
    `https://modelscope.cn/api/v1/models/Qwen/<repo>/repo?Revision=master&FilePath=<file>.gguf`
 
+
+### 15.6 首编前置体检（没有 macOS 时能做的那一半）
+
+不能编译不等于不能查错。这台机器上没有 swift/swiftc/clang，但有三样东西能替编译器挡掉
+「第一次上 CI 就炸」的低级错：
+
+1. **`scripts/audit_swift.py`**（已进 `status.py`，第 15 项契约）
+   结构（括号/`#if` 配平）、符号（用到的类型是否声明过，拼错给近似名）、
+   C 契约（`llama_*` 函数与 `mparams./cparams.` 字段必须存在于本机 `local/bin/mingw64/include/llama.h`）。
+2. **`local/_probe_grammar.py`**（一次性探针，保留可复跑）
+   拿真 `llama-server` 装上 Swift 里那两条 GBNF：三键语法出 `{"steady","push","pull_back"}`、
+   单键语法出 `{"reply"}` —— 两条都 OK，说明「语法锁格式」不是纸面设计。
+3. **`local/_cmp_prompts.py`**（一次性探针）
+   把 Swift `PromptText.system/rules` 与 `scripts/render_prompt.py` 的同名常量逐字比对：两边 591 / 498 字，**逐字一致**。
+
+**当场查出的真错**：`LlamaCppEngine.swift` 里 `mparams.use_mmap = true` —— 新版 llama.cpp 已把
+`use_mmap/use_mlock` 换成 `load_mode` 枚举，这行在 CI 上是硬编译错误。已删，并加契约防回归。
+
+**顺手补的口径**：`PromptAssembler` 的 `<out>` 段原来只写「稳 / 进 / 退 三个键」，
+没给 JSON 骨架；3B 靠语法能兜住，但提示词该像 Python 侧一样把骨架写死，已改成
+`{"steady":"","push":"","pull_back":""}` 原样展示。
+
+> 结论：静态层面 `ios contract 16/16 OK`、六道闸全绿、GBNF 实机可解析。
+> 剩下唯一要外部的：一个 macOS 编译环境（GitHub Actions）。
