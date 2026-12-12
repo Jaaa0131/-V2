@@ -181,6 +181,11 @@ jobs:
             brew install xcodegen
             echo "== xcodegen =="
             xcodegen generate
+            echo "== pbxproj 资源断言 =="
+            # 资源静默丢过一次：工程里没有 kb 的 Copy Bundle Resources 条目，
+            # 测试才好端端跑起来却报「知识库资源未打进 bundle」。这里当面数一遍。
+            grep -c "kb/rules.json" QGChatCoach.xcodeproj/project.pbxproj || true
+            grep -c "engine_fixtures.json" QGChatCoach.xcodeproj/project.pbxproj || true
             echo "== Frameworks =="
             ls -la Frameworks 2>&1 || true
             echo "== simulator =="

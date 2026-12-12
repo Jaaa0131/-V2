@@ -21,8 +21,12 @@ targets:
     platform: iOS
     sources:
       - path: Sources
-    resources:
+      # 知识库用 sources+buildPhase:resources 显式声明。`resources:` 这种写法在
+      # xcodegen 2.49 上会被静默吃掉（工程里根本没有 Copy Bundle Resources 项），
+      # 表现就是测试跑起来但 KnowledgeBase.load() 恒 nil、报「资源未打进 bundle」。
       - path: Resources/kb
+        buildPhase: resources
+        type: folder
     info:
       path: Resources/Info.plist
       properties:
@@ -50,15 +54,19 @@ targets:
   QGChatCoachTests:
     type: bundle.unit-test
     platform: iOS
+    # 测试进程的 Bundle.main 不是 App bundle，所以 kb 与 fixtures 都要显式进测试 bundle ——
+    # BundleResource 会遍历所有已加载 bundle，缺这一步 setUp 会恒报「资源未打进 bundle」。
+    # 同主 target：用 sources+buildPhase:resources，`resources:` 在本版 xcodegen 会被静默忽略。
     sources:
       - path: Tests
         excludes:
           - "Fixtures/**"
-    # 测试进程的 Bundle.main 不是 App bundle，所以 kb 与 fixtures 都要显式进测试 bundle ——
-    # BundleResource 会遍历所有已加载 bundle，缺这一步 setUp 会恒报「资源未打进 bundle」。
-    resources:
       - path: Resources/kb
+        buildPhase: resources
+        type: folder
       - path: Tests/Fixtures
+        buildPhase: resources
+        type: folder
     dependencies:
       - target: QGChatCoach
     settings:
