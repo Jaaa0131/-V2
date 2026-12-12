@@ -298,6 +298,7 @@ jobs:
         working-directory: app/QGChatCoach
         run: |
           set -euo pipefail
+          exec > >(tee -a build.log) 2>&1
           APP=$(ls -d build/Build/Products/Release-iphoneos/*.app | head -1)
           echo "app = $APP"
           ls -la "$APP" | head -20
@@ -317,9 +318,18 @@ jobs:
       - name: 推到 ipa 分支（本机取产物用）
         working-directory: .
         run: |
+          set +e
           bash scripts/ci_push_ipa.sh \
             app/QGChatCoach/QGChatCoach-unsigned.ipa \
-            app/QGChatCoach/QGChatCoach-unsigned.ipa.sha256
+            app/QGChatCoach/QGChatCoach-unsigned.ipa.sha256 2>&1 | tee /tmp/push.log
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" -ne 0 ]; then
+            echo "::error title=推 ipa 分支失败::rc=$rc"
+            mkdir -p /tmp/out
+            cp /tmp/push.log /tmp/out/push.log
+            bash scripts/ci_push_log.sh ipa-push-fail /tmp/out || true
+            exit "$rc"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
