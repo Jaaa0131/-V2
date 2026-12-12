@@ -6,6 +6,9 @@
 #    本机没有 Xcode，所以把这一步搬到 CI，产物当构件传给 3。
 # 3. Swift 编译 + 单测（分钟级，macos）：对拍 79 条 fixtures、12 条检索金标准、预算与校验。
 #
+# 日志回传：本机读不到 Actions API（token 无 actions 权限），所以**失败时把日志推回
+# `ci-logs` 分支**，我 git fetch 就能看。心跳文件用来区分「没跑」和「跑了但失败」。
+#
 # 触发路径：本 workflow 假定仓库根 = qg-study/。若把整个 workspace 推上去，
 # 把 paths 与各 working-directory 各加一层 qg-study/ 前缀。
 name: ios
@@ -23,6 +26,9 @@ on:
       - "scripts/**"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
@@ -39,19 +45,27 @@ jobs:
           python-version: "3.12"
 
       - name: 规则引擎 fixtures 未过期
-        run: python scripts/gen_engine_fixtures.py --check
+        run: python scripts/gen_engine_fixtures.py --check 2>&1 | tee -a gates.log
 
       - name: 检索金标准未过期
-        run: python scripts/gen_retrieval_golden.py --check
+        run: python scripts/gen_retrieval_golden.py --check 2>&1 | tee -a gates.log
 
       - name: Swift 常量与 Python 一致
-        run: python scripts/check_swift_constants.py
+        run: python scripts/check_swift_constants.py 2>&1 | tee -a gates.log
 
       - name: App 内置知识库与 kb 同步
-        run: python scripts/build_app_kb.py --check
+        run: python scripts/build_app_kb.py --check 2>&1 | tee -a gates.log
 
       - name: Swift 静态符号体检（无编译器可跑）
-        run: python scripts/lint_swift_symbols.py --strict
+        run: python scripts/lint_swift_symbols.py --strict 2>&1 | tee -a gates.log
+
+      - name: 回传日志
+        if: failure()
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          mkdir -p /tmp/out && cp gates.log /tmp/out/gates.log 2>/dev/null || true
+          bash scripts/ci_push_log.sh python-gates /tmp/out
 
   llama-xcframework:
     name: llama.cpp 框架
@@ -64,15 +78,28 @@ jobs:
           ref: master
           path: llama.cpp
 
+      # 本仓库的另一份 checkout，只为拿 scripts/ci_push_log.sh 回传日志
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+
       - name: 构建 xcframework（设备 + 模拟器切片）
         working-directory: llama.cpp
-        run: ./build-xcframework.sh
+        run: ./build-xcframework.sh 2>&1 | tee /tmp/llama-build.log
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: llama-xcframework
           path: llama.cpp/build-apple/llama.xcframework
           retention-days: 3
+
+      - name: 回传日志
+        if: failure()
+        run: |
+          mkdir -p /tmp/out && cp /tmp/llama-build.log /tmp/out/llama.log 2>/dev/null || true
+          (cd llama.cpp && git log -1 --oneline >> /tmp/out/llama.log 2>/dev/null) || true
+          (cd repo && bash scripts/ci_push_log.sh llama-xcframework /tmp/out)
 
   swift-tests:
     name: Swift 单测
@@ -91,7 +118,7 @@ jobs:
 
       - name: 生成工程
         working-directory: app/QGChatCoach
-        run: xcodegen generate
+        run: xcodegen generate 2>&1 | tee build.log
 
       - name: 选模拟器
         id: sim
@@ -110,7 +137,7 @@ jobs:
             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.device }}" \
             -resultBundlePath TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO \
-            | xcbeautify --renderer github-actions
+            2>&1 | tee -a build.log | xcbeautify --renderer github-actions
 
       - name: 汇总失败用例
         if: failure()
@@ -118,7 +145,7 @@ jobs:
         run: |
           xcrun xcresulttool get test-results summary \
             --path TestResults.xcresult --format json > summary.json 2>/dev/null || true
-          python3 - <<'PY'
+          python3 - <<'PY' 2>&1 | tee -a build.log
           import json, pathlib
           p = pathlib.Path("summary.json")
           if p.exists():
@@ -134,3 +161,18 @@ jobs:
           name: xcresult
           path: app/QGChatCoach/TestResults.xcresult
           retention-days: 7
+
+      - name: 回传日志（失败）
+        if: failure()
+        run: |
+          mkdir -p /tmp/out
+          cp app/QGChatCoach/build.log /tmp/out/build.log 2>/dev/null || true
+          grep -E "error:|warning:|FAILED|Testing failed" /tmp/out/build.log | head -200 > /tmp/out/errors.txt 2>/dev/null || true
+          bash scripts/ci_push_log.sh swift-tests /tmp/out
+
+      - name: 回传日志（成功）
+        if: success()
+        run: |
+          mkdir -p /tmp/out
+          printf 'PASSED\n' > /tmp/out/status.txt
+          bash scripts/ci_push_log.sh swift-tests-ok /tmp/out
