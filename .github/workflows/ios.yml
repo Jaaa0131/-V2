@@ -80,20 +80,33 @@ jobs:
       - uses: actions/cache@v4
         id: llama-cache
         with:
-          path: llama.cpp/build-apple/llama.xcframework
+          path: llama.cpp/build-apple
           # 静态 key：改 workflow / 改 Swift 都不重建；换了上游 ref 再手动升版本号
-          key: llama-xcframework-master-v1
+          key: llama-xcframework-master-v2-ios
 
-      - name: 构建 xcframework（设备 + 模拟器切片）
+      # 只编 iOS 模拟器 + 设备两个切片：全平台（visionOS/tvOS/macOS）要 35 分钟，这里只要几分钟
+      - name: 构建 xcframework（iOS 设备 + 模拟器）
         if: steps.llama-cache.outputs.cache-hit != 'true'
         working-directory: llama.cpp
-        run: ./build-xcframework.sh 2>&1 | tee /tmp/llama-build.log
+        run: ./build-xcframework.sh ios-sim ios-device 2>&1 | tee /tmp/llama-build.log
+
+      - name: 输出位置自检（缺了就在这里报错，别带到下游）
+        run: |
+          {
+            echo "=== pwd ==="; pwd
+            echo "=== 找 xcframework ==="
+            find . -maxdepth 4 -name "*.xcframework" -print
+            echo "=== build-apple 内容 ==="
+            ls -la llama.cpp/build-apple 2>&1 || true
+          } 2>&1 | tee -a /tmp/llama-build.log
+          test -d llama.cpp/build-apple/llama.xcframework
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: llama-xcframework
-          path: llama.cpp/build-apple/llama.xcframework
+          path: llama.cpp/build-apple
+          if-no-files-found: error
           retention-days: 3
 
       - name: 回传日志
@@ -102,6 +115,18 @@ jobs:
           mkdir -p /tmp/out && cp /tmp/llama-build.log /tmp/out/llama.log 2>/dev/null || true
           (cd llama.cpp && git log -1 --oneline >> /tmp/out/llama.log 2>/dev/null) || true
           (cd repo && bash scripts/ci_push_log.sh llama-xcframework /tmp/out)
+
+      - name: 回传状态（成功）
+        if: success()
+        run: |
+          mkdir -p /tmp/out
+          {
+            echo "xcframework OK"
+            ls -la "$GITHUB_WORKSPACE/llama.cpp/build-apple" 2>&1 || true
+            du -sh "$GITHUB_WORKSPACE/llama.cpp/build-apple" 2>&1 || true
+            (cd llama.cpp && git log -1 --oneline) 2>&1 || true
+          } > /tmp/out/status.txt
+          (cd repo && bash scripts/ci_push_log.sh llama-ok /tmp/out)
 
   swift-tests:
     name: Swift 单测
@@ -114,6 +139,12 @@ jobs:
         with:
           name: llama-xcframework
           path: app/QGChatCoach/Frameworks
+
+      - name: 框架落位自检
+        run: |
+          ls -la app/QGChatCoach/Frameworks
+          ls app/QGChatCoach/Frameworks/llama.xcframework
+          test -d app/QGChatCoach/Frameworks/llama.xcframework/ios-arm64
 
       # 整段构建输出（含 brew / xcodegen / xcodebuild）都进 build.log，
       # 成功或失败都上传，失败时再推回 ci-logs 分支
@@ -129,6 +160,8 @@ jobs:
             brew install xcodegen xcbeautify
             echo "== xcodegen =="
             xcodegen generate
+            echo "== Frameworks =="
+            ls -la Frameworks 2>&1 || true
             echo "== simulator =="
             DEVICE=$(xcrun simctl list devices available -j \
               | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(dd['name'] for rt,v in d.items() if 'iOS' in rt for dd in v if dd['name'].startswith('iPhone')))")
