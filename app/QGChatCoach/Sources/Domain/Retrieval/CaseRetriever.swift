@@ -63,7 +63,7 @@ final class CaseRetriever {
             sc /= (1 + 0.0015 * Double(text.count))
             // 召回到了案例却一个查询词都不重合（「在吗」这类全是虚词的短句）时，
             // 仍然要把窗口给出去：空片段等于这条案例白召回，语气参考整段消失。
-            if best.text.isEmpty || sc > best.0 { best = (sc, text) }
+            if best.1.isEmpty || sc > best.0 { best = (sc, text) }
             if end == turns.count { break }
             start += 3
         }
