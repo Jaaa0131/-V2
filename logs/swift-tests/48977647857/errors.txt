@@ -1,0 +1,3 @@
+472:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/AnchorExtractor.swift:96:59: error: cannot convert value of type '[Any]' to expected argument type 'Dictionary<String, Int>.Keys'
+528:Testing failed:
+535:The following build commands failed:
