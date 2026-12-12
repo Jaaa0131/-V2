@@ -1,0 +1,3 @@
+494:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Retrieval/CaseRetriever.swift:66:21: error: value of tuple type '(Double, String)' has no member 'text'
+534:Testing failed:
+541:The following build commands failed:
