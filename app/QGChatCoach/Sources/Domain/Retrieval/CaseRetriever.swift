@@ -61,7 +61,9 @@ final class CaseRetriever {
             var sc = q.filter { toks.contains($0) }
                 .reduce(0.0) { $0 + idfDefault($1) }
             sc /= (1 + 0.0015 * Double(text.count))
-            if sc > best.0 { best = (sc, text) }
+            // 召回到了案例却一个查询词都不重合（「在吗」这类全是虚词的短句）时，
+            // 仍然要把窗口给出去：空片段等于这条案例白召回，语气参考整段消失。
+            if best.text.isEmpty || sc > best.0 { best = (sc, text) }
             if end == turns.count { break }
             start += 3
         }

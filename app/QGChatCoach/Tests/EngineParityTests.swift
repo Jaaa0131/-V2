@@ -184,9 +184,11 @@ final class EngineParityTests: XCTestCase {
         XCTAssertEqual(intents("嗯 你也是"), ["COLD_BRIEF"], "语气词开头 + 少量残留应判敷衍")
         XCTAssertEqual(intents("嗯嗯 好"), ["COLD_BRIEF"])
         XCTAssertEqual(intents("在"), ["COLD_BRIEF"])
-        XCTAssertEqual(intents("在干嘛"), [], "以「在」开头但她在问我，不能判成冷淡")
-        XCTAssertEqual(intents("嗯，我今天加班到十点才回家"), [], "残留超 4 字不判敷衍")
-        XCTAssertEqual(intents("是啊，不过总算忙完了"), [], "不能因为含「啊」就判冷淡")
+        // 下面三条验的是「不误伤冷淡」：命中 CHECK_IN / EMOTIONAL / NEUTRAL_TALK 都是对的
+        //（「在干嘛」本来就是她在查你在不在），错的是把它判成 COLD_BRIEF。
+        XCTAssertFalse(intents("在干嘛").contains("COLD_BRIEF"), "以「在」开头但她在问我，不能判成冷淡")
+        XCTAssertFalse(intents("嗯，我今天加班到十点才回家").contains("COLD_BRIEF"), "残留超 4 字不判敷衍")
+        XCTAssertFalse(intents("是啊，不过总算忙完了").contains("COLD_BRIEF"), "不能因为含「啊」就判冷淡")
     }
 
     /// 同一输入必须给出同一结果（词典序无关、无 Dictionary 迭代顺序泄漏）
