@@ -15,5 +15,6 @@ __pycache__/
 Thumbs.db
 *.log
 
-# 本机 ASR 模型（faster-whisper，3GB），仓库不需要
-models/
+# 本机 ASR 权重（faster-whisper，几个 GB）只放 local/models/，
+# 注意写成 local/models/ 而不是 models/：后者会连源码目录 Sources/Domain/Models/ 一起忽略。
+/local/models/
