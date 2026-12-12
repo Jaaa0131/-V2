@@ -51,6 +51,8 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
     private var vocab: OpaquePointer?
     private var modelPath: String?
     private var config = GenerationConfig()
+    /// Qwen3 系才认 `/no_think`（关思考链）。对 Qwen2.5 它是普通正文，会污染输入。
+    private var thinkingModel = false
 
     init(nCtx: UInt32 = 8192) {
         self.nCtx = nCtx
@@ -64,6 +66,8 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
         guard let url = path else { throw LlamaCppError.modelLoad("路径为空") }
         self.config = config
         unload()
+        let lowered = url.lastPathComponent.lowercased()
+        thinkingModel = lowered.contains("qwen3") || lowered.contains("qwen-3")
 
         var mparams = llama_model_default_params()
         mparams.n_gpu_layers = 999          // 全部走 Metal
@@ -125,8 +129,10 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
                      onToken: ((String) -> Void)?) throws -> String {
         guard isLoaded, let ctx, let vocab else { throw LlamaCppError.unavailable }
 
-        // 1. ChatML 单 user turn —— llama-server 对 messages=[user] 用的就是这段
-        let text = "<|im_start|>user\n" + prompt + "\n/no_think<|im_end|>\n<|im_start|>assistant\n"
+        // 1. ChatML 单 user turn —— llama-server 对 messages=[user] 用的就是这段。
+        //    `/no_think` 只给 Qwen3（它的开关）；喂给 Qwen2.5 会被当成正文的一部分。
+        let guardFlag = thinkingModel ? "\n/no_think" : ""
+        let text = "<|im_start|>user\n" + prompt + guardFlag + "\n<|im_end|>\n<|im_start|>assistant\n"
         var tokens = [llama_token](repeating: 0, count: text.utf8.count + 32)
         let n = text.withCString { ptr -> Int32 in
             llama_tokenize(vocab, ptr, Int32(text.utf8.count),
