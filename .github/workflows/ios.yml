@@ -154,23 +154,28 @@ jobs:
 
   swift-tests:
     name: Swift 单测
-    needs: [python-gates]
+    # 等 llama 那就是为了它把缓存写完（第一次跑）；平时它 skipped，这里直接用缓存。
+    needs: [python-gates, llama-xcframework]
+    if: always() && needs.python-gates.result == 'success' && (needs.llama-xcframework.result == 'success' || needs.llama-xcframework.result == 'skipped')
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
-      # 框架直接在缓存里取，不再依赖 llama 那个 job 先跑 —— 一次 push 只花这一份 macOS 时间。
+      # 框架直接在缓存里取，不再依赖 artifact —— 一次 push 只花这一份 macOS 时间。
       - uses: actions/cache/restore@v4
         id: llama-cache
         with:
-          path: app/QGChatCoach/Frameworks
+          path: llama-fw
           key: llama-xcframework-master-v3-ios
 
       - name: 框架落位自检
         run: |
+          mkdir -p app/QGChatCoach/Frameworks
+          echo "== 缓存内容 =="; ls -la llama-fw || true
+          if [ -d llama-fw/llama.xcframework ]; then cp -R llama-fw/llama.xcframework app/QGChatCoach/Frameworks/; fi
           ls -la app/QGChatCoach/Frameworks || true
           if [ ! -d app/QGChatCoach/Frameworks/llama.xcframework/ios-arm64 ]; then
-            echo "::error title=缺框架::缓存里没有 llama.xcframework，先在 Actions 里手动跑一次 workflow（会重编并写缓存）"
+            echo "::error title=缺框架::缓存里没有 llama.xcframework，先用 [rebuild-llama] 提交重编一次"
             exit 1
           fi
 
@@ -268,7 +273,7 @@ jobs:
   ipa:
     # 出包是「要用的时候才跑」，不跟每次 push（每次多花 5–8 分钟 macOS）
     if: github.event_name == 'workflow_dispatch'
-    needs: [python-gates]
+    needs: [python-gates, llama-xcframework]
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -276,8 +281,15 @@ jobs:
       - name: 取 llama 框架（缓存）
         uses: actions/cache/restore@v4
         with:
-          path: app/QGChatCoach/Frameworks
+          path: llama-fw
           key: llama-xcframework-master-v3-ios
+
+      - name: 框架落位
+        run: |
+          mkdir -p app/QGChatCoach/Frameworks
+          ls -la llama-fw || true
+          if [ -d llama-fw/llama.xcframework ]; then cp -R llama-fw/llama.xcframework app/QGChatCoach/Frameworks/; fi
+          test -d app/QGChatCoach/Frameworks/llama.xcframework/ios-arm64
 
       - name: 安装 xcodegen
         run: brew install xcodegen
