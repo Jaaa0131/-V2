@@ -63,9 +63,8 @@ jobs:
 
   llama-xcframework:
     name: llama.cpp 框架
-    # 编一次就进缓存，日常 push 不重编（macOS 分钟按 10 倍计，这一条能省掉每次 8–9 分钟）。
-    # 需要重编时：Actions 页面点 Run workflow，或提交信息里带 [rebuild-llama]。
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[rebuild-llama]')
+    # 每次都跑，但命中缓存就不重编（约 1–2 分钟）—— 比缓存跨 job 取值可靠，
+    # 之后 swift-tests 直接从本次 run 的 artifact 取框架。
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -154,26 +153,22 @@ jobs:
 
   swift-tests:
     name: Swift 单测
-    # 等 llama 那就是为了它把缓存写完（第一次跑）；平时它 skipped，这里直接用缓存。
     needs: [python-gates, llama-xcframework]
-    if: always() && needs.python-gates.result == 'success' && (needs.llama-xcframework.result == 'success' || needs.llama-xcframework.result == 'skipped')
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
-      # 框架直接在缓存里取，不再依赖 artifact —— 一次 push 只花这一份 macOS 时间。
-      - uses: actions/cache/restore@v4
-        id: llama-cache
+      # 直接用本次 run 里 llama job 传下来的 artifact（缓存跨 job 取过一次是空的，不再赌）
+      - uses: actions/download-artifact@v4
         with:
+          name: llama-xcframework
           path: llama-fw
-          key: llama-xcframework-master-v3-ios
 
       - name: 框架落位自检
         working-directory: app/QGChatCoach
         run: |
           set +e
           {
-            echo "== cache hit =="; echo "hit=${{ steps.llama-cache.outputs.cache-hit }}"
             echo "== llama-fw 内容 =="; ls -la "$GITHUB_WORKSPACE/llama-fw" || true
             echo "== 找 xcframework =="; find "$GITHUB_WORKSPACE/llama-fw" -maxdepth 3 -name "*.xcframework" -print 2>/dev/null || true
             mkdir -p Frameworks
@@ -183,7 +178,6 @@ jobs:
             echo "== Frameworks =="; ls -la Frameworks || true
           } > build.log 2>&1
           cat build.log
-          # 缓存里如果没有，就用 [rebuild-llama] 提交重编一次
           test -d Frameworks/llama.xcframework/ios-arm64
 
       # 整段构建输出（含 brew / xcodegen / xcodebuild）都进 build.log，
@@ -285,11 +279,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 取 llama 框架（缓存）
-        uses: actions/cache/restore@v4
+      - name: 取 llama 框架
+        uses: actions/download-artifact@v4
         with:
+          name: llama-xcframework
           path: llama-fw
-          key: llama-xcframework-master-v3-ios
 
       - name: 框架落位
         run: |
