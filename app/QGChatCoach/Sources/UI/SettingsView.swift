@@ -29,9 +29,12 @@ struct SettingsView: View {
                                 if state.models.active?.id == f.id {
                                     Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
                                 } else {
-                                    Button("加载") { state.models.load(f) }
-                                        .buttonStyle(.bordered)
-                                        .controlSize(.small)
+                                    Button(state.models.isLoading ? "加载中…" : "加载") {
+                                        Task { await state.models.load(f) }
+                                    }
+                                    .buttonStyle(.bordered)
+                                    .controlSize(.small)
+                                    .disabled(state.models.isLoading)
                                 }
                             }
                         }

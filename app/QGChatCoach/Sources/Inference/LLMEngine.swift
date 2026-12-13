@@ -30,7 +30,7 @@ struct GenerationConfig {
     var topP: Double = 0.9
     var topK: Int = 40
     var repeatPenalty: Double = 1.1
-    var nCtx: Int = 4096
+    var nCtx: Int = 3072
     /// 输出是固定 JSON（三条回复），正常 200 token 内写完；
     /// 留 400 是因为小模型偶尔会用前言铺垫，硬截断会把 JSON 截成废串。
     var maxTokens: Int = 400
@@ -38,10 +38,15 @@ struct GenerationConfig {
     /// 模型卡在复读时无限重写，比给个兜底句糟得多。
     var repairSends: Int = 6
     var kvQuantized: Bool = true
+    /// 有几层放 Metal。0 = 纯 CPU。
+    ///
+    /// 2026-12-13 真机：999（全 Metal）+ ctx 4096 在 iPhone 16 Pro 上加载后三秒被系统杀，
+    /// 默认改 0 —— 慢一点，但内存峰值最低、不碰 GPU 分配。要换速度就调回去并同步降 ctx。
+    var nGpuLayers: Int32 = 0
 
-    /// 实测（scripts/check_budget.py + 20 轮真实对话 case-006）：提示词 1574 字 + 输出 400 = 1974，
-    /// 4K 占 48%。够用，且给长对话留了余量。
+    /// 实测（scripts/check_budget.py + 20 轮真实对话 case-006）：提示词 1574 字 + 输出 400 = 1974。
+    /// ctx 3072 覆盖它还留约 1000 余量；KV 按 Qwen2.5-3B 算 ≈ 113MB，对 8GB 机友好。
     static let profileA = GenerationConfig()
-    /// 长对话模式：ctx 翻倍，record 可放到 60 轮。8GB 机型才开。
-    static let profileB = GenerationConfig(nCtx: 8192)
+    /// 长对话模式：record 可放到 60 轮，代价是 KV 翻倍 —— 只在内存确实富余时开。
+    static let profileB = GenerationConfig(nCtx: 4096)
 }

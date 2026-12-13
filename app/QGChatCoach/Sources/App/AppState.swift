@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import Combine
 
 /// 应用状态：知识库、规则引擎、模型管理器、当前报告、历史。
 ///
@@ -22,13 +23,20 @@ final class AppState: ObservableObject {
     private var retriever: CaseRetriever?
     /// 回复对检索索引：244 对，100 KB 级，一次读进内存
     private lazy var pairIndex = ReplyPairSearch.loadBundled()
+    private var bag = Set<AnyCancellable>()
 
     init() {
         kb = KnowledgeBase.load()
         if let kb {
             retriever = CaseRetriever(index: kb.index)
         }
+        // models 是一个独立 ObservableObject，挂在 AppState 上（不是 @Published）。
+        // 不转发的话设置页永远显示「未加载」—— 用户点加载看不到任何变化，就是 2026-12-13 那次真机反馈。
+        models.objectWillChange
+            .sink { [weak self] _ in self?.objectWillChange.send() }
+            .store(in: &bag)
         models.refresh()
+        QLog.step("kb=\(kb == nil ? "缺失" : "已加载") 模型=\(models.installed.count) 个")
     }
 
     var kbReady: Bool { kb != nil }
@@ -55,6 +63,7 @@ final class AppState: ObservableObject {
         analyzeOnly()
         guard var rep = report else { return }
         isGenerating = true
+        errorText = nil
         defer { isGenerating = false }
 
         let turns = ChatParser.parse(rawInput)
@@ -62,6 +71,7 @@ final class AppState: ObservableObject {
         let config = models.longContextMode ? GenerationConfig.profileB : .profileA
         let engine = models.current
         let index = pairIndex
+        QLog.step("生成开始 engine=\(engine.name) mock=\(engine.isMock) 轮次=\(turns.count) 余量=\(QLog.memGB())GB")
 
         let draft = await GenerationPipeline.generate(
             her: rep.lastHer,
@@ -80,6 +90,8 @@ final class AppState: ObservableObject {
         statusText = draft.repairs.isEmpty ? "" : draft.repairs.joined(separator: "；")
         report = rep
         history.insert(rep, at: 0)
+        if history.count > 50 { history.removeLast(history.count - 50) }
+        QLog.step("生成完成 行数=\(draft.replies.count) 重写=\(draft.repairs.count) 余量=\(QLog.memGB())GB")
     }
 
     private func hourOfNow() -> Int {

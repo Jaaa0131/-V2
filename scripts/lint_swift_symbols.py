@@ -30,7 +30,8 @@ SYSTEM_TYPES = {
     "LocalizedError", "Sequence", "CaseIterable", "CustomStringConvertible", "Mirror",
     # Foundation
     "Bundle", "Calendar", "CharacterSet", "Data", "Date", "DateFormatter", "DispatchQueue",
-    "FileManager", "JSONDecoder", "JSONEncoder", "JSONSerialization", "Locale", "NSLock",
+    "FileManager", "FileHandle", "JSONDecoder", "JSONEncoder", "JSONSerialization", "Locale", "NSLock",
+    "NSSetUncaughtExceptionHandler", "NSException", "utsname", "uname",
     "NSObject", "NotificationCenter", "ProcessInfo", "String", "TimeInterval", "Timer",
     "URL", "URLComponents", "URLRequest", "URLSession", "URLResourceValues", "UUID",
     "UserDefaults", "os", "OSLog", "Logger", "Task", "MainActor", "Sendable", "Autoreleasepool",

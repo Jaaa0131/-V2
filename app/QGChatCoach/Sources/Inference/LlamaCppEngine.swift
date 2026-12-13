@@ -45,6 +45,9 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
     let isMock = false
 
     private let nCtx: UInt32
+    /// n_batch 与「喂提示词」的步长必须一致：按 128 分块喂，就不该让 llama 一次算 512。
+    /// 512 会在 8GB 机上把计算缓冲顶到几百 MB，是 2026-12-13 那次真机闪退的嫌疑之一。
+    private let nBatch: Int32 = 128
     private let queue = DispatchQueue(label: "qg.llama.engine")
     private var model: OpaquePointer?
     private var ctx: OpaquePointer?
@@ -70,24 +73,29 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
         thinkingModel = lowered.contains("qwen3") || lowered.contains("qwen-3")
 
         var mparams = llama_model_default_params()
-        mparams.n_gpu_layers = 999          // 全部走 Metal
+        mparams.n_gpu_layers = config.nGpuLayers   // 默认 0：纯 CPU，峰值内存最低
         // 不要设 use_mmap / use_mlock：llama.cpp 新版把这两个字段换成了 load_mode 枚举，
         // 写了就编译不过（本地 llama.h 已核实无 use_mmap）。默认本来就是 mmap 加载。
 
+        QLog.step("llama 加载模型 gpu_layers=\(config.nGpuLayers) ctx=\(nCtx) 余量=\(QLog.memGB())GB")
         guard let m = llama_model_load_from_file(url.path, mparams) else {
+            QLog.step("llama 模型加载失败 \(url.lastPathComponent)")
             throw LlamaCppError.modelLoad(url.lastPathComponent)
         }
+        QLog.step("llama 模型就绪 余量=\(QLog.memGB())GB")
 
         var cparams = llama_context_default_params()
         cparams.n_ctx = nCtx
-        cparams.n_batch = 512
-        cparams.n_ubatch = 512
+        cparams.n_batch = UInt32(nBatch)
+        cparams.n_ubatch = UInt32(nBatch)
         cparams.n_seq_max = 1
 
         guard let c = llama_init_from_model(m, cparams) else {
             llama_model_free(m)
+            QLog.step("llama 上下文创建失败（内存不足）")
             throw LlamaCppError.contextCreate
         }
+        QLog.step("llama 上下文就绪 余量=\(QLog.memGB())GB")
 
         model = m
         ctx = c
@@ -144,13 +152,17 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
             throw LlamaCppError.contextOverflow(promptTokens.count + maxTokens, Int(nCtx))
         }
 
-        // 2. 提示词分块喂进去（n_batch=512），位置从 0 连续
+        // 2. 提示词分块喂进去（n_batch=128），位置从 0 连续
+        QLog.step("llama 提示词 \(promptTokens.count) tokens / ctx \(nCtx)")
         var decoded: Int32 = 0
-        for chunk in stride(from: 0, to: promptTokens.count, by: 512).map({
-            Array(promptTokens[$0..<min($0 + 512, promptTokens.count)])
+        for chunk in stride(from: 0, to: promptTokens.count, by: Int(nBatch)).map({
+            Array(promptTokens[$0..<min($0 + Int(nBatch), promptTokens.count)])
         }) {
             let rc = decode(chunk, startPos: decoded)
-            guard rc == 0 else { throw LlamaCppError.decode(rc) }
+            guard rc == 0 else {
+                QLog.step("llama 预填失败 rc=\(rc)")
+                throw LlamaCppError.decode(rc)
+            }
             decoded += Int32(chunk.count)
         }
         guard decoded > 0 else { throw LlamaCppError.decode(-1) }
@@ -176,6 +188,7 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
         llama_sampler_chain_add(chain, llama_sampler_init_dist(UInt32.random(in: 0..<UInt32.max)))
 
         // 4. 逐 token 解码，遇 EOG 或满额停
+        let started = Date()
         var produced: [llama_token] = []
         var piece = [CChar](repeating: 0, count: 512)
         for step in 0..<maxTokens {
@@ -191,8 +204,14 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
             }
 
             let rc = decode([tok], startPos: decoded + Int32(step))
-            guard rc == 0 else { throw LlamaCppError.decode(rc) }
+            guard rc == 0 else {
+                QLog.step("llama 解码失败 step=\(step) rc=\(rc) 余量=\(QLog.memGB())GB")
+                throw LlamaCppError.decode(rc)
+            }
         }
+        let secs = Date().timeIntervalSince(started)
+        let rate = secs > 0 ? Double(produced.count) / secs : 0
+        QLog.step("llama 生成 \(produced.count) tokens \(String(format: "%.1f", rate)) tok/s 余量=\(QLog.memGB())GB")
 
         guard !produced.isEmpty else { throw LlamaCppError.empty }
 
