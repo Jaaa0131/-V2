@@ -11,7 +11,7 @@
 |---|---|
 | 文件 | `qg-study/local/build/QGChatCoach-unsigned.ipa` |
 | **以哪份为准** | `ipa` 分支的 `commit-meta.txt`（每次构建会覆盖，sha 会变）；下表是写这份 SOP 时的版本 |
-| 大小 / 指纹 | 4,189,191 字节 · sha256 `bf8758e8f760ca1c1afae5f9412673c8f4b75f00abdd1d44886cc71b5bdd3f77` |
+| 大小 / 指纹 | 4,189,394 字节 · sha256 `ac19b40d00e89d4c97e397372b8505cf5b952fa3449f0bc09ffc635276d101e8`（run 49074935621 / sha ccef788） |
 | Bundle ID | `com.qgstudy.coach` |
 | 显示名 | 聊天教练 |
 | 最低系统 | iOS 17.0（你的 27 没问题） |
@@ -146,10 +146,8 @@
 
 ---
 
-## 9. 已知待修（不影响这次安装）
+## 9. 已修：Info.plist 键丢失（这一版 ipa 已修好）
 
-这一版 ipa 的 `Info.plist` 里**丢了** `UIFileSharingEnabled`，原因是 `project.yml` 的 `info.properties` 只写了显示名，
-CI 上 xcodegen 重新生成 plist 时把手工加的键覆盖掉了。后果：`文件` App 里看不到「聊天教练」文件夹，
-所以模型只能走 **App 内 → 设置 → 导入模型**（这条通，够用）。
-
-下一版把键搬进 `project.yml` 后，`文件` 里就能直接拖 gguf 进去，导入更省事。修法见提交记录（`project.yml` 的 `info.properties`）。
+旧版 ipa 的 `Info.plist` 里丢了 `UIFileSharingEnabled`（`project.yml` 的 `info.properties` 只写了显示名，CI 上 xcodegen 重新生成时覆盖掉手工键）。
+**2026-12-13 起已修**：键搬到 `project.yml` 的 `info.properties`，新 ipa（run 49074935621）实测六个键齐全。
+所以现在两条导入路径都通：`文件` App 里能看到「聊天教练」文件夹直接拖 gguf，或用 **App 内 → 设置 → 导入模型**。
