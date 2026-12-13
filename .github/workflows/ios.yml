@@ -169,15 +169,22 @@ jobs:
           key: llama-xcframework-master-v3-ios
 
       - name: 框架落位自检
+        working-directory: app/QGChatCoach
         run: |
-          mkdir -p app/QGChatCoach/Frameworks
-          echo "== 缓存内容 =="; ls -la llama-fw || true
-          if [ -d llama-fw/llama.xcframework ]; then cp -R llama-fw/llama.xcframework app/QGChatCoach/Frameworks/; fi
-          ls -la app/QGChatCoach/Frameworks || true
-          if [ ! -d app/QGChatCoach/Frameworks/llama.xcframework/ios-arm64 ]; then
-            echo "::error title=缺框架::缓存里没有 llama.xcframework，先用 [rebuild-llama] 提交重编一次"
-            exit 1
-          fi
+          set +e
+          {
+            echo "== cache hit =="; echo "hit=${{ steps.llama-cache.outputs.cache-hit }}"
+            echo "== llama-fw 内容 =="; ls -la "$GITHUB_WORKSPACE/llama-fw" || true
+            echo "== 找 xcframework =="; find "$GITHUB_WORKSPACE/llama-fw" -maxdepth 3 -name "*.xcframework" -print 2>/dev/null || true
+            mkdir -p Frameworks
+            SRC=$(find "$GITHUB_WORKSPACE/llama-fw" -maxdepth 3 -type d -name "llama.xcframework" | head -1)
+            echo "src=$SRC"
+            if [ -n "$SRC" ]; then cp -R "$SRC" Frameworks/; fi
+            echo "== Frameworks =="; ls -la Frameworks || true
+          } > build.log 2>&1
+          cat build.log
+          # 缓存里如果没有，就用 [rebuild-llama] 提交重编一次
+          test -d Frameworks/llama.xcframework/ios-arm64
 
       # 整段构建输出（含 brew / xcodegen / xcodebuild）都进 build.log，
       # 成功或失败都上传，失败时再推回 ci-logs 分支
@@ -288,7 +295,9 @@ jobs:
         run: |
           mkdir -p app/QGChatCoach/Frameworks
           ls -la llama-fw || true
-          if [ -d llama-fw/llama.xcframework ]; then cp -R llama-fw/llama.xcframework app/QGChatCoach/Frameworks/; fi
+          SRC=$(find llama-fw -maxdepth 3 -type d -name "llama.xcframework" | head -1)
+          echo "src=$SRC"
+          if [ -n "$SRC" ]; then cp -R "$SRC" app/QGChatCoach/Frameworks/; fi
           test -d app/QGChatCoach/Frameworks/llama.xcframework/ios-arm64
 
       - name: 安装 xcodegen
