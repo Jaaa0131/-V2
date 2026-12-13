@@ -73,8 +73,8 @@ struct ImportView: View {
     @ViewBuilder
     private var parsedSection: some View {
         Section("识别结果（\(totalMessages) 条）") {
-            ForEach(Array(parsed.enumerated()), id: \.element.id) { pair in
-                row(index: pair.offset, item: pair.element)
+            ForEach(parsed) { item in
+                row(item: item)
             }
             Button("自动重排") {
                 parsed = ScreenshotImporter.order(parsed)
@@ -83,7 +83,8 @@ struct ImportView: View {
     }
 
     @ViewBuilder
-    private func row(index: Int, item: ParsedScreenshot) -> some View {
+    private func row(item: ParsedScreenshot) -> some View {
+        let index = parsed.firstIndex(where: { $0.id == item.id }) ?? 0
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name).font(.system(size: 14))
