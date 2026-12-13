@@ -264,3 +264,4 @@ enum UIPasteboardShim {
         #endif
     }
 }
+// ci-trigger 2026-12-13: v1.3 首编验证
