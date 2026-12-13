@@ -39,11 +39,10 @@ enum QLog {
 
     /// 未捕获异常（NSException）—— Swift 的 fatalError 走信号，这条兜不住，
     /// 但 Objective-C / 框架层抛的能抓到，值这几行。
+    /// 注意：NSSetUncaughtExceptionHandler 要的是 C 函数指针，闭包一律编译不过（captures context），
+    /// 必须是顶层函数或 `@convention(c)` 的函数引用。
     static func installCrashHooks() {
-        NSSetUncaughtExceptionHandler { e in
-            let syms = e.callStackSymbols.prefix(24).joined(separator: "\n")
-            step("UNCAUGHT \(e.name.rawValue): \(e.reason ?? "-")\n\(syms)")
-        }
+        NSSetUncaughtExceptionHandler(qgUncaughtExceptionHandler)
         step("app start \(appVersion()) device=\(deviceModel())")
     }
 
@@ -72,4 +71,10 @@ enum QLog {
         f.dateFormat = "MM-dd HH:mm:ss.SSS"
         return f.string(from: Date())
     }
+}
+
+/// C 函数指针要求：顶层函数、不捕获任何上下文。
+private func qgUncaughtExceptionHandler(_ e: NSException) {
+    let syms = e.callStackSymbols.prefix(24).joined(separator: "\n")
+    QLog.step("UNCAUGHT \(e.name.rawValue): \(e.reason ?? "-")\n\(syms)")
 }
