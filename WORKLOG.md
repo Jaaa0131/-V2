@@ -844,3 +844,15 @@ CODE_SIGNING_ALLOWED=NO` 编 Release，`Payload/` 打包 zip，再 `scripts/ci_p
 开关，喂给 Qwen2.5 会当成正文的一部分。改成按模型文件名判断（含 `qwen3`/`qwen-3` 才加）。
 
 **下一步**：装真机 + 从文件 App 导入 3B GGUF，验三键 JSON。
+## 2026-12-13 UI v1.2 第一步：数据层落盘
+
+**做了什么**：新增 `app/QGChatCoach/Sources/Domain/Profile/` 四个文件，把 v1.2 的实体全部写成可编译的 Swift：
+
+- `GirlType.swift`：三轴（时间线/性爱线/身份线）→ 八类 `player/socialite/romantic/cinderella/privateDancer/fox/connoisseur/modern`，`tempoHint` 由轴推出来而不是每类硬写；`WantHorizon`（短期/长期/没定）单独一层，与八类正交；`SuspicionAxis`（AB/CD）正交加一维。
+- `ChatMessage.swift`：`MessageKind` 四型（text/image/sticker/screenshot）、`MessageSide`、`ChatMessage`（assetName 只存文件名）、`ReplyCandidate`（带 `originalText`，改过字可回看）。
+- `Sticker.swift`：`Sticker` 带情绪/意图/阶段标签，`usable` 闸门（`unsendableReason == nil && !emotions.isEmpty`）；`ImportJob` + `ImportFormat`（images/zip/text）。
+- `ProfileStore.swift`：全量快照 `profile-store.json` 落在 `Application Support/QGChatCoach/`，`ProfileSnapshot` 各字段 `decodeIfPresent` 容错；`AppSettings`（默认八类、我要的、候选条数、允许挑表情包）；增删改、消息排序 `(sentAt, orderKey)`、`markRead`、候选读写、`pickableStickers(stage:emotion:)`、导入任务状态机。
+
+**闸**：`check_swift_constants.py` 38 文件全一致；`check_pipeline_parity.py` 一致（不一致 0 处）；`check_budget.py` 只有既有的 17/50 方法层预算告警（与本次无关）。
+
+**下一步**：四 tab 骨架（消息/通讯录/发现/设置，图标照微信）→ 消息列表 + 对话页（输入框 + ＋，三条候选带改字/复制，右下展开分析）→ 出 ipa。
