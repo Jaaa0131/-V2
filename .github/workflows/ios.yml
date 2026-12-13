@@ -273,7 +273,8 @@ jobs:
   # ---------------------------------------------------------------------------
   ipa:
     # 出包是「要用的时候才跑」，不跟每次 push（每次多花 5–8 分钟 macOS）
-    if: github.event_name == 'workflow_dispatch'
+    # 手动触发，或提交信息里带 [ipa] —— 平时 push 不出包，省 macOS 分钟
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ipa]')
     needs: [python-gates, llama-xcframework]
     runs-on: macos-15
     steps:
