@@ -19,60 +19,19 @@ struct ImportView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    PhotosPicker(selection: $pickerItems, maxSelectionCount: 9, matching: .images) {
-                        Label("选截图（最多 9 张）", systemImage: "photo.stack")
-                    }
-                    Button { showingFiles = true } label: {
-                        Label(zipName.isEmpty ? "选 ZIP" : "ZIP：\(zipName)", systemImage: "doc.zipper")
-                    }
-                } footer: {
-                    Text("截图按微信气泡左右分她说/我说；ZIP 里的图片按文件名自然序切。识别不出文字的那张会标出来，可单独删掉。")
-                }
-
+                sourceSection
                 if !parsed.isEmpty {
-                    Section("识别结果（\(parsed.reduce(0) { $0 + $1.messages.count }) 条）") {
-                        ForEach(Array(parsed.enumerated()), id: \.element.id) { idx, p in
-                            HStack {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(p.name).font(.system(size: 14))
-                                    Text(subtitle(p)).font(.system(size: 11.5)).foregroundStyle(Theme.sub)
-                                }
-                                Spacer()
-                                HStack(spacing: 4) {
-                                    Button { move(idx, by: -1) } label: { Image(systemName: "arrow.up") }
-                                        .disabled(idx == 0)
-                                    Button { move(idx, by: 1) } label: { Image(systemName: "arrow.down") }
-                                        .disabled(idx == parsed.count - 1)
-                                    Button(role: .destructive) { parsed.remove(at: idx) } label: {
-                                        Image(systemName: "trash")
-                                    }
-                                }
-                                .buttonStyle(.borderless)
-                            }
-                        }
-                        Button("自动重排") { parsed = ScreenshotImporter.order(parsed) }
-                    }
-
-                    Section {
-                        Button {
-                            commit()
-                        } label: {
-                            Text(busy ? "导入中…" : "导入这 \(parsed.count) 张")
-                                .frame(maxWidth: .infinity)
-                        }
-                        .disabled(busy)
-                    }
+                    parsedSection
+                    commitSection
                 }
-
-                if let e = errorText {
-                    Section { Text(e).font(.system(size: 13)).foregroundStyle(.red) }
-                }
+                errorSection
             }
             .navigationTitle("导入聊天记录")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { Button("关闭") { dismiss() } }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("关闭") { dismiss() }
+                }
             }
             .fileImporter(isPresented: $showingFiles,
                           allowedContentTypes: [.zip, .plainText, .data],
@@ -82,6 +41,98 @@ struct ImportView: View {
             .onChange(of: pickerItems) { _, items in
                 guard !items.isEmpty else { return }
                 Task { await loadScreenshots(items) }
+            }
+        }
+    }
+
+    // 拆成小段：整块 body 交给类型检查器一次推，会超时（CI 报 ImportView.swift:19 unable to type-check）。
+    private var totalMessages: Int {
+        parsed.reduce(0) { partial, item in partial + item.messages.count }
+    }
+
+    @ViewBuilder
+    private var sourceSection: some View {
+        Section {
+            PhotosPicker(selection: $pickerItems, maxSelectionCount: 9, matching: .images) {
+                Label("选截图（最多 9 张）", systemImage: "photo.stack")
+            }
+            Button {
+                showingFiles = true
+            } label: {
+                Label(zipLabel, systemImage: "doc.zipper")
+            }
+        } footer: {
+            Text("截图按微信气泡左右分她说/我说；ZIP 里的图片按文件名自然序切。识别不出文字的那张会标出来，可单独删掉。")
+        }
+    }
+
+    private var zipLabel: String {
+        zipName.isEmpty ? "选 ZIP" : "ZIP：" + zipName
+    }
+
+    @ViewBuilder
+    private var parsedSection: some View {
+        Section("识别结果（\(totalMessages) 条）") {
+            ForEach(Array(parsed.enumerated()), id: \.element.id) { pair in
+                row(index: pair.offset, item: pair.element)
+            }
+            Button("自动重排") {
+                parsed = ScreenshotImporter.order(parsed)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func row(index: Int, item: ParsedScreenshot) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.name).font(.system(size: 14))
+                Text(subtitle(item)).font(.system(size: 11.5)).foregroundStyle(Theme.sub)
+            }
+            Spacer()
+            HStack(spacing: 4) {
+                Button {
+                    move(index, by: -1)
+                } label: {
+                    Image(systemName: "arrow.up")
+                }
+                .disabled(index == 0)
+
+                Button {
+                    move(index, by: 1)
+                } label: {
+                    Image(systemName: "arrow.down")
+                }
+                .disabled(index == parsed.count - 1)
+
+                Button(role: .destructive) {
+                    parsed.remove(at: index)
+                } label: {
+                    Image(systemName: "trash")
+                }
+            }
+            .buttonStyle(.borderless)
+        }
+    }
+
+    @ViewBuilder
+    private var commitSection: some View {
+        Section {
+            Button {
+                commit()
+            } label: {
+                Text(busy ? "导入中…" : "导入这 \(parsed.count) 张")
+                    .frame(maxWidth: .infinity)
+            }
+            .disabled(busy)
+        }
+    }
+
+    @ViewBuilder
+    private var errorSection: some View {
+        if let text = errorText {
+            Section {
+                Text(text).font(.system(size: 13)).foregroundStyle(.red)
             }
         }
     }
