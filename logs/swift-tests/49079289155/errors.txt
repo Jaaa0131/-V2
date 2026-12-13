@@ -1,0 +1,3 @@
+493:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/App/QLog.swift:43:39: error: a C function pointer cannot be formed from a closure that captures context
+539:Testing failed:
+546:The following build commands failed:
