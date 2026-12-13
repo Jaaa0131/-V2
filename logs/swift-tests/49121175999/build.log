@@ -1,0 +1,12 @@
+== cache hit ==
+hit=
+== llama-fw 内容 ==
+ls: /Users/runner/work/-V2/-V2/llama-fw: No such file or directory
+== 找 xcframework ==
+find: /Users/runner/work/-V2/-V2/llama-fw: No such file or directory
+src=
+== Frameworks ==
+total 0
+drwxr-xr-x  2 runner  staff   64 Dec 13 14:24 .
+drwxr-xr-x  8 runner  staff  256 Dec 13 14:24 ..
+（没有 xcresult 摘要，编译阶段就失败了）
