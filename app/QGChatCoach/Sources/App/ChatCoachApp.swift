@@ -2,7 +2,7 @@ import SwiftUI
 
 @main
 struct ChatCoachApp: App {
-    @StateObject private var state = AppState()
+    @StateObject private var store = ChatStore()
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -12,14 +12,14 @@ struct ChatCoachApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
-                .environmentObject(state)
-                .preferredColorScheme(.dark)
+                .environmentObject(store)
+                .preferredColorScheme(.light)
         }
         .onChange(of: scenePhase) { _, phase in
-            // 进后台卸模型：jetsam 不会等你保存状态。
-            // 但生成中不能卸 —— unload 会 queue.sync 等解码线程，主线程跟着卡住（看门狗直接杀）。
-            if phase == .background, !state.isGenerating { state.models.unload() }
-            if phase == .active { state.models.refresh() }
+            // 进后台才卸模型：jetsam 不会等你保存状态。
+            // 生成中绝不卸 —— unload 会 queue.sync 等解码线程，主线程跟着卡住（看门狗直接杀）。
+            if phase == .background, !store.generating { store.models.unload() }
+            if phase == .active { store.models.refresh() }
         }
     }
 }

@@ -1,19 +1,43 @@
 import SwiftUI
 
-/// 三屏骨架（mockup 01/02/03 的落点）。复盘与知识库留占位 —— 先把「粘贴 → 出报」
-/// 这条主动线跑通，其余屏在它稳定后接。
+/// 四 tab 骨架。消息 / 通讯录 / 发现 / 设置。
 struct RootView: View {
-    @EnvironmentObject private var state: AppState
+    @EnvironmentObject private var store: ChatStore
+    @State private var tab: Int = 0
 
     var body: some View {
-        TabView {
-            ComposeView()
-                .tabItem { Label("教练", systemImage: "bubble.left.and.bubble.right") }
-            HistoryView()
-                .tabItem { Label("历史", systemImage: "clock.arrow.circlepath") }
-            SettingsView()
-                .tabItem { Label("设置", systemImage: "slider.horizontal.3") }
+        TabView(selection: $tab) {
+            NavigationStack {
+                ChatView()
+                    .navigationDestination(for: UUID.self) { id in
+                        ProfileView(girlID: id)
+                    }
+            }
+            .tabItem { Label("消息", systemImage: "bubble.left.fill") }
+            .tag(0)
+
+            NavigationStack {
+                ContactsView()
+            }
+            .tabItem { Label("通讯录", systemImage: "person.2.fill") }
+            .tag(1)
+
+            NavigationStack {
+                DiscoverView()
+            }
+            .tabItem { Label("发现", systemImage: "safari.fill") }
+            .tag(2)
+
+            NavigationStack {
+                SettingsView()
+            }
+            .tabItem { Label("设置", systemImage: "gearshape.fill") }
+            .tag(3)
         }
-        .tint(.accentColor)
+        .tint(Theme.green)
+        .task {
+            // 模型状态与知识库的加载都在 ChatStore.init 里做过，这里只补一次刷新
+            store.models.refresh()
+        }
     }
 }

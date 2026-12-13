@@ -43,6 +43,8 @@ struct GirlProfile: Codable, Identifiable, Hashable {
 
     /// 八类主分类；nil 表示还没判出来
     var type8: GirlType? = nil
+    /// ABCD 底子；与八类正交，是她的自有属性
+    var baseline: SheBaseline? = nil
     var typeNote: String = ""
     /// 我要的（短期 / 长期）—— 与八类正交，不互相顶替
     var want: WantHorizon = .undecided
@@ -64,7 +66,7 @@ struct GirlProfile: Codable, Identifiable, Hashable {
 
     enum CodingKeys: String, CodingKey {
         case id, name, alias, region, channel, metAt, zodiac, birthdayText, heightCm, weightKg
-        case type8, typeNote, want, suspicion, stageID, score, derived, overrides
+        case type8, baseline, typeNote, want, suspicion, stageID, score, derived, overrides
         case unread, createdAt, updatedAt, lastMessageAt
     }
 
@@ -85,6 +87,7 @@ struct GirlProfile: Codable, Identifiable, Hashable {
         heightCm = try c.decodeIfPresent(Double.self, forKey: .heightCm)
         weightKg = try c.decodeIfPresent(Double.self, forKey: .weightKg)
         type8 = try c.decodeIfPresent(GirlType.self, forKey: .type8)
+        baseline = try c.decodeIfPresent(SheBaseline.self, forKey: .baseline)
         typeNote = try c.decodeIfPresent(String.self, forKey: .typeNote) ?? ""
         want = try c.decodeIfPresent(WantHorizon.self, forKey: .want) ?? .undecided
         suspicion = try c.decodeIfPresent(SuspicionAxis.self, forKey: .suspicion) ?? .none
@@ -109,16 +112,22 @@ struct GirlProfile: Codable, Identifiable, Hashable {
         return false
     }
 
-    /// 分类展示串，如「浪漫女 · 我要的：长期」
+    /// 三个字段的展示串：八类 · ABCD · 阶段（长短不再出现在这里）
     var categorySummary: String {
         var parts: [String] = []
-        if let t = type8 {
-            parts.append(t.displayName)
-            if !typeNote.isEmpty { parts.append(typeNote) }
-        } else if !typeNote.isEmpty {
-            parts.append(typeNote)
-        }
-        if want != .undecided { parts.append("我要的：\(want.displayName)") }
+        if let t = type8 { parts.append(t.displayName) }
+        if let b = baseline { parts.append(b.shortName) }
+        if !stageID.isEmpty { parts.append(stageID) }
+        if parts.isEmpty && !typeNote.isEmpty { parts.append(typeNote) }
         return parts.joined(separator: " · ")
+    }
+
+    /// 短 chips 用
+    var chips: [(String, Bool)] {
+        var out: [(String, Bool)] = []
+        if let t = type8 { out.append((t.displayName, true)) }
+        if let b = baseline { out.append((b.shortName, false)) }
+        if !stageID.isEmpty { out.append((stageID, false)) }
+        return out
     }
 }
