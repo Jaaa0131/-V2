@@ -1,0 +1,5 @@
+459:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/ImportView.swift:76:27: error: missing argument label '_immutableCocoaArray:' in call
+463:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/ImportView.swift:76:34: error: argument type 'EnumeratedSequence<[ParsedScreenshot]>' expected to be an instance of a class or class-constrained type
+466:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/ImportView.swift:76:53: error: cannot infer key path type from context; consider explicitly specifying a root type
+532:Testing failed:
+541:The following build commands failed:
