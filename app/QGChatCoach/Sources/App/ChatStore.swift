@@ -265,3 +265,4 @@ enum UIPasteboardShim {
     }
 }
 // ci-trigger 2026-12-13: v1.3 首编验证
+// [rebuild-llama] 缓存里没有 xcframework，重编一次并写回缓存
