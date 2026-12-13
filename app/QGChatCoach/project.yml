@@ -29,8 +29,23 @@ targets:
         type: folder
     info:
       path: Resources/Info.plist
+      # 这里是**唯一来源**：xcodegen 会用这份 properties 重写 Resources/Info.plist。
+      # 手工加在 plist 里的键会被覆盖掉（12-13 就是这么丢了 UIFileSharingEnabled，
+      # 表现是 ipa 装完「文件」App 里看不到聊天教练目录）。新键一律加在这里。
       properties:
         CFBundleDisplayName: 聊天教练
+        CFBundleDevelopmentRegion: zh_Hans
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UIUserInterfaceStyle: Dark
+        ITSAppUsesNonExemptEncryption: false
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UILaunchScreen:
+          UIColorName: ""
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.qgstudy.coach
