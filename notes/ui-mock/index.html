@@ -133,6 +133,35 @@
   .sw::after{content:"";position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:11px;background:#fff}
   .sw.off{background:#e2e2e2}
   .sw.off::after{right:auto;left:2px}
+
+/* 微信式输入栏：语音 / 输入框(内麦克风) / 笑脸 / ＋ */
+.inputbar{gap:10px}
+.voice,.face{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.6px solid #2b2b2b;display:flex;align-items:center;justify-content:center;color:#2b2b2b}
+.voice svg,.face svg{width:16px;height:16px}
+.inputbar .field{flex:1;display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:8px;padding:9px 10px;color:#b9bdc4;font-size:14px;border:none}
+.inputbar .field .mic{width:15px;height:15px;color:#9aa0a8;flex:0 0 auto}
+.inputbar .plus{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.6px solid #2b2b2b;color:#2b2b2b;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;background:none}
+/* ＋ 面板：4 列两行 + 分页点 */
+.panel{position:static;flex:0 0 auto;border-top:.5px solid #dcdcdc;box-shadow:0 -1px 0 #e6e6e6 inset;left:0;right:0;bottom:60px;background:#f2f2f2;padding:14px 10px 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;z-index:4}
+.panel .pi{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;color:#5a5f66}
+.panel .pi .tile{width:56px;height:56px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center}
+.panel .pi .tile svg{width:26px;height:26px;color:#4a4f56}
+.panel .pi.off .tile{opacity:.38}
+.panel .pi.off{color:#b0b4ba}
+.panel .dots{grid-column:1/-1;display:flex;justify-content:center;gap:7px;padding:7px 0 4px}
+.panel .dots i{width:6px;height:6px;border-radius:50%;background:#c9ccd1}
+.panel .dots i.on{background:#7d838b}
+/* 分类说明 */
+.cls-row{display:flex;align-items:center;gap:10px;padding:13px 14px;background:#fff;border-bottom:.5px solid var(--line)}
+.cls-row .nm{font-size:15.5px;color:#1b1e22}
+.cls-row .ax{font-size:11px;color:#8a9098;margin-top:3px}
+.cls-row .go{margin-left:auto;color:#c6cace;font-size:16px}
+.cls-detail h4{margin:0 0 6px;font-size:13px;color:#8a9098;font-weight:400}
+.cls-detail .blk{padding:12px 14px;background:#fff;border-bottom:.5px solid var(--line)}
+.cls-detail .blk p{margin:0;font-size:14px;line-height:1.6;color:#2b2f36}
+.cls-detail .sig{display:flex;flex-wrap:wrap;gap:6px}
+.cls-detail .sig span{font-size:12px;color:#4a6b57;background:#eef6f1;border-radius:6px;padding:3px 8px}
+.cls-detail .no span{color:#8c5250;background:#fbeeee}
 </style>
 </head>
 <body>
@@ -195,14 +224,10 @@
           <div class="expand">展开分析<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></div>
         </div>
 
-        <div class="menu">
-          <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="#4a90d9" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>截图识图</div>
-          <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="#5fb37e" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>导入聊天</div>
-          <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="#d98b4a" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>图片</div>
-          <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="#a05fc9" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="10" r="1" fill="#a05fc9" stroke="none"/><circle cx="15" cy="10" r="1" fill="#a05fc9" stroke="none"/></svg>表情包</div>
-        </div>
+        
       </div>
-      <div class="inputbar"><div class="field">粘贴她刚发的消息…</div><div class="plus">＋</div></div>
+      <div class="inputbar"><div class="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v9" stroke-linecap="round"/><path d="M8.5 6.5v3M15.5 6.5v3" stroke-linecap="round"/><path d="M6.5 12a5.5 5.5 0 0011 0" stroke-linecap="round"/><path d="M12 17.5V20" stroke-linecap="round"/></svg></div><div class="field"><span>粘贴她刚发的消息…</span><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3.5" width="5.5" height="9.5" rx="2.75"/><path d="M6.5 11.5a5 5 0 0010 0" stroke-linecap="round"/><path d="M11.75 16.5V20" stroke-linecap="round"/></svg></div><div class="face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.6"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/><path d="M8.4 14.4c.9 1.2 2.1 1.8 3.6 1.8s2.7-.6 3.6-1.8" stroke-linecap="round"/></svg></div><div class="plus">＋</div></div>
+      <div class="panel"><div class="pi"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l4.6-4.6 3.2 3.2L14 10.6 21 17"/></svg></div>照片</div><div class="pi"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2"/></svg></div>拍摄</div><div class="pi"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M8 5l1.2-1.6h5.6L16 5"/></svg></div>截图识图</div><div class="pi"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></div>导入聊天</div><div class="pi"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/></svg></div>表情包</div><div class="pi"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h7l2 2.5h9V19H3z" stroke-linejoin="round"/></svg></div>文件 ZIP</div></div>
       <div class="home"></div>
     </div>
   </div>
@@ -218,7 +243,7 @@
         <div class="m"><div class="av s c4">缱</div><div class="bub">刚下班 累死了</div></div>
         <div class="m me"><div class="av s c1">我</div><div class="bub">听起来还行。</div></div>
       </div>
-      <div class="inputbar"><div class="field">粘贴她刚发的消息…</div><div class="plus">＋</div></div>
+      <div class="inputbar"><div class="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v9" stroke-linecap="round"/><path d="M8.5 6.5v3M15.5 6.5v3" stroke-linecap="round"/><path d="M6.5 12a5.5 5.5 0 0011 0" stroke-linecap="round"/><path d="M12 17.5V20" stroke-linecap="round"/></svg></div><div class="field"><span>粘贴她刚发的消息…</span><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3.5" width="5.5" height="9.5" rx="2.75"/><path d="M6.5 11.5a5 5 0 0010 0" stroke-linecap="round"/><path d="M11.75 16.5V20" stroke-linecap="round"/></svg></div><div class="face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.6"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/><path d="M8.4 14.4c.9 1.2 2.1 1.8 3.6 1.8s2.7-.6 3.6-1.8" stroke-linecap="round"/></svg></div><div class="plus">＋</div></div>
       <div class="scrim"></div>
       <div class="sheet">
         <div class="grab"></div>
@@ -248,7 +273,7 @@
           <div class="who">
             <div class="nm">阿缱</div>
             <div class="al">备注：阿缱 · 浙江宁波</div>
-            <div class="chips"><span>同事</span><span>浪漫女（八类）</span><span>我要的：长期</span><span>天蝎</span></div>
+            <div class="chips"><span>同事</span><span>浪漫女</span><span>A 明骚</span><span>S3</span><span>天蝎</span></div>
           </div>
         </div>
       </div>
@@ -270,7 +295,7 @@
       <div class="sec">手动填写（可编辑）</div>
       <div class="list">
         <div class="li"><span>八类（主分类）</span><span class="v ch">浪漫女 ›</span></div>
-        <div class="li"><span>我要的</span><span class="v ch">长期 ›</span></div>
+        <div class="li"><span>ABCD 底子</span><span class="v ch">A 明骚 ›</span></div>
         <div class="li"><span>星座 · 生日</span><span class="v ch">天蝎 · 11-08</span></div>
       </div>
       <div class="tabbar" data-tab="contacts"></div>
@@ -311,7 +336,7 @@
         </div>
       </div></div>
       </div>
-      <div class="inputbar"><div class="field">粘贴她刚发的消息…</div><div class="plus">＋</div></div>
+      <div class="inputbar"><div class="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v9" stroke-linecap="round"/><path d="M8.5 6.5v3M15.5 6.5v3" stroke-linecap="round"/><path d="M6.5 12a5.5 5.5 0 0011 0" stroke-linecap="round"/><path d="M12 17.5V20" stroke-linecap="round"/></svg></div><div class="field"><span>粘贴她刚发的消息…</span><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3.5" width="5.5" height="9.5" rx="2.75"/><path d="M6.5 11.5a5 5 0 0010 0" stroke-linecap="round"/><path d="M11.75 16.5V20" stroke-linecap="round"/></svg></div><div class="face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.6"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/><path d="M8.4 14.4c.9 1.2 2.1 1.8 3.6 1.8s2.7-.6 3.6-1.8" stroke-linecap="round"/></svg></div><div class="plus">＋</div></div>
       <div class="home"></div>
     </div>
   </div>
@@ -356,8 +381,8 @@
       <div class="sec">女生与关系</div>
       <div class="card" style="margin:0;border-radius:0">
         <div class="li"><span>默认分类</span><span class="v">八类 · 浪漫女 ›</span></div>
-        <div class="li"><span>我要的</span><span class="v">长期 ›</span></div>
-        <div class="li"><span>阶段口径</span><span class="v">S1–S5 ›</span></div>
+          <div class="li"><span>分类显示</span><span class="v">八类 + ABCD + 阶段 ›</span></div>
+      <div class="li"><span>阶段口径</span><span class="v">S1–S5 ›</span></div>
       </div>
       <div class="sec">表情包</div>
       <div class="card" style="margin:0;border-radius:0">
@@ -378,6 +403,47 @@
         <div class="li"><span>备份与导出</span><span class="v">›</span></div>
         <div class="li" style="height:26px"></div>
       </div>
+      <div class="home"></div>
+    </div>
+  </div>
+
+
+  <!-- 8 分类说明（八类） -->
+  <div class="col">
+    <p class="cap">⑧ 分类说明 · 八类各自的含义、信号、节奏（从知识库渲染，不写死）</p>
+    <div class="phone" id="s8">
+      <div class="sb"><span>16:48</span><span class="r"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="bat"></span></span></div>
+      <div class="nav"><span class="l">‹ 返回</span><span class="t">女生分类</span><span class="r"></span></div>
+      <div class="blk" style="padding:12px 14px;background:#fff;border-bottom:.5px solid var(--line)">
+        <div style="font-size:13px;color:#5a5f66;line-height:1.65">
+          三条轴各二选一，2³＝8 类。判断顺序是硬规矩：<b>先判性爱线定快慢 → 再判时间线定给不给确定 → 再判身份线定怎么给</b>。两周重判一次，她会换格。
+        </div>
+      </div>
+      <div class="cls-row"><div><div class="nm">女玩家</div><div class="ax">测试者 · 否认者 · 理想主义</div></div><div class="go">›</div></div><div class="cls-row"><div><div class="nm">交际花</div><div class="ax">测试者 · 辩解者 · 理想主义</div></div><div class="go">›</div></div><div class="cls-row"><div><div class="nm">浪漫女</div><div class="ax">投资者 · 否认者 · 理想主义</div></div><div class="go">›</div></div><div class="cls-row"><div><div class="nm">灰姑娘</div><div class="ax">投资者 · 辩解者 · 理想主义</div></div><div class="go">›</div></div><div class="cls-row"><div><div class="nm">私人舞者</div><div class="ax">测试者 · 否认者 · 现实主义</div></div><div class="go">›</div></div><div class="cls-row"><div><div class="nm">狐狸精</div><div class="ax">测试者 · 辩解者 · 现实主义</div></div><div class="go">›</div></div><div class="cls-row"><div><div class="nm">鉴赏家</div><div class="ax">投资者 · 否认者 · 现实主义</div></div><div class="go">›</div></div><div class="cls-row"><div><div class="nm">现代女性</div><div class="ax">投资者 · 辩解者 · 现实主义</div></div><div class="go">›</div></div>
+      <div class="home"></div>
+    </div>
+  </div>
+
+  <!-- 9 某一类的二级页 -->
+  <div class="col">
+    <p class="cap">⑨ 点进某一类 → 信号 / 她要什么 / 别做 / 节奏（对应 kb_classify.json 字段）</p>
+    <div class="phone" id="s9">
+      <div class="sb"><span>16:48</span><span class="r"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="bat"></span></span></div>
+      <div class="nav"><span class="l">‹ 分类</span><span class="t">浪漫女</span><span class="r"></span></div>
+      <div class="cls-detail">
+        <div class="blk">
+          <div class="sig"><span>投资者</span><span>否认者</span><span>理想主义</span></div>
+          <p style="margin-top:10px">只深入一个人，把有潜质的人往理想男友培养；对性与相关记忆用删除策略，亲密之后投入更多。</p>
+        </div>
+        <div class="blk"><h4>识别信号（至少三个不同场景同时命中才判）</h4>
+          <div class="sig"><span>只跟一个人深入</span><span>主动安排具体见面</span><span>抗拒聊性，需要完整流程</span><span>亲密后投入明显变多</span><span>用小秘密维持形象</span></div>
+        </div>
+        <div class="blk"><h4>她要什么</h4><p>被认出潜质 · 被引导 · 稳定与确定</p></div>
+        <div class="blk"><h4>别做</h4><div class="sig no"><span>敷衍</span><span>多头暧昧</span><span>跳过铺垫聊性</span><span>把亲密当谈资</span></div></div>
+        <div class="blk"><h4>节奏</h4><p>整体快，单点不跳：每一次升级都要有台阶，慢在叙事完整。</p></div>
+        <div class="blk"><h4>常见误判</h4><p>把「她说过喜欢我」当承诺——她给的是情绪，不是契约；用长期框架去测她。</p></div>
+      </div>
+      <div style="padding:14px"><div style="background:#07c160;color:#fff;text-align:center;border-radius:10px;padding:12px;font-size:15px">设为该女生的分类</div></div>
       <div class="home"></div>
     </div>
   </div>
