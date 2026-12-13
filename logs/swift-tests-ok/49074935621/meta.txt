@@ -1,0 +1,5 @@
+job=swift-tests-ok
+sha=ccef788
+run=49074935621
+ref=refs/heads/main
+time=2026-12-13T06:13:56Z
