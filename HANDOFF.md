@@ -1,7 +1,7 @@
 # HANDOFF · qg-study
 
-> **这是新对话的入口文件。** 读完这一篇就能直接干活；细节再去 `WORKLOG.md`（按时间的完整编年史，800+ 行）。
-> 最后更新：**2026-12-13**（首编通过 + 未签名 ipa 出厂；下一步是手机上的真机验收）
+> **这是新对话的入口文件。** 读完这一篇就能直接干活；细节再去 `WORKLOG.md`（按时间的完整编年史，870+ 行）。
+> 最后更新：**2026-12-13 23:15**（v1.3 微信形态界面落地并出包；下一步是拿新装真机试界面）
 
 ---
 
@@ -22,9 +22,9 @@
 | 规则引擎（Python 参考实现） | ✅ 完成 | `scripts/engine_ref.py`，五道闸全绿 |
 | skill `chat-reply-coach` | ✅ 已装 | `C:\Users\CorniceCat\.dsh\skills\chat-reply-coach.md`，本会话可直接调用 |
 | 本地推理（命令行） | ✅ 跑通并实测 | llama.cpp 1.1.0 + Qwen2.5-3B q4，按 grammar 出三键 JSON；`scripts/local_chat.py` |
-| iOS 工程 | ✅ **首编通过** | 32 文件 2487 行 Sources + 3 文件 417 行 Tests；GitHub Actions macOS 模拟器编译 + 26 项测试全绿（run 48981838944 起） |
-| 未签名 ipa | ✅ 已出厂 | `ipa` 分支 → 本机 `local/build/QGChatCoach-unsigned.ipa`（4.19MB，run 48993787874 / sha f3f0e9c） |
-| **真机验收** | ⏳ **没做** | 这是唯一还空着的一格，也是下一步唯一的重点 |
+| iOS 工程 | ✅ 首编通过，v1.3 界面已落地 | 55 文件 6918 行（含 Fixtures）；GitHub Actions 模拟器编译 + 26 项测试全绿；六道闸全 OK |
+| 未签名 ipa | ✅ 已出厂（v1.3） | `ipa` 分支 → `local\build\QGChatCoach-v1.3.ipa`，4,756,468 B，sha256 `01ba58f4…e8b58bd`（run 49123094205 / sha 058c301） |
+| **真机验收** | ⏳ **进行中** | 旧版已装过并出过三条回复；v1.3 界面待装机看形态 |
 
 **已验 / 未验要分清楚**：
 - 已验：编译、26 项单测（79 条引擎 fixtures 对拍、12 条检索金标准、提示词预算、输出校验、few-shot 开关）、
@@ -75,14 +75,21 @@ qg-study/
 ├── design/                    ← iOS 方案 spec、mockup、poc
 ├── scripts/                   ← 全部 Python 脚本（见 §4）；scratch/ 是历史一次性探针
 ├── app/QGChatCoach/           ← iOS 工程（SwiftUI + xcodegen + llama.xcframework）
-│   ├── Sources/{App,Domain,Inference,UI}
+│   ├── Sources/App/           ← ChatStore（界面唯一状态源）/ AppState / QLog
+│   ├── Sources/Domain/        ← Models / Rules / Retrieval / Prompting / Profile / Import
+│   ├── Sources/Inference/     ← LlamaCppEngine（真 llama API）/ MockEngine / ModelManager
+│   ├── Sources/UI/            ← RootView 四 tab + 消息 / 对话 / 资料 / 八类 / 发现 / 导入 / 表情包 / 设置
 │   ├── Tests/（3 个 test 文件 + Fixtures/）
 │   ├── Resources/{kb/, Info.plist}
 │   ├── project.yml             ← 工程定义的唯一真源（pgbproj 由 xcodegen 生成）
 │   └── Frameworks/             ← llama.xcframework（CI 产出，本地不提交）
-├── .github/workflows/ios.yml  ← 4 个 job：闸门 / 框架 / 单测 / ipa
+├── .github/workflows/ios.yml  ← 4 个 job：闸门 / 框架 / 单测 / ipa（ipa 只在 dispatch 或提交信息带 [ipa] 时跑）
 └── local/                     ← 全被 .gitignore 忽略：git、ssh key、模型、ipa、评测日志
 ```
+
+**v1.3 界面的四个 tab**（大王 2026-12-13 定的微信形态）：`消息`（列表 → 对话页，底部输入栏「输入框 + ＋」，
+＋ 面板挂在输入栏**下方**）· `通讯录`（= 女生档案）· `发现`（破冰与开场助手）· `设置`。
+女生分类显示成 **八类 · ABCD · 阶段** 三个字段（八类可点开二级页看含义）。分类数据在 `kb/kb_classify.json`。
 
 **哪些进仓库 / 哪些不进**：源码、知识库、提示词、CI 进；模型（2–4GB）、llama.cpp 预编译、`.xcodeproj`
 （生成物）、ipa、日志不进。`local/` 一律本机。
@@ -216,10 +223,13 @@ qg-study/
 
 | 优先级 | 任务 | 验收 |
 |---|---|---|
-| **P0** | 真机验收：装 ipa → 导入 3B gguf → 贴一句真话（**步骤照 `notes/sop-ios-sideload.md`**） | 三条回复里有能直接发的；吐不出三键 JSON 就把原始输出贴回来定位 grammar/提示词 |
-| P1 | `push` 档贴内容 0.42 → 提到 0.6+ | 全 50 条重跑，净贴率不低于 v8 的 82% |
+| **P0** | 真机验收 v1.3 界面：装 `local\build\QGChatCoach-v1.3.ipa` → 设置里确认「已加载」→ 消息页贴一句（**步骤照 `notes\sop-ios-sideload.md`**） | 界面形态对、三条回复里有能直接发的；吐不出三键 JSON 就把原始输出贴回来定位 grammar/提示词 |
+| P1 | 资料页 AI 分析卡接真数据（现在写死） | 卡里的性格/兴趣/雷区来自真实对话与朋友圈，可手动纠正 |
+| P1 | 表情包：导入界面已有，AI 自动挑还没接 | 候选里能出表情包且情绪对得上 |
+| P1 | `push` 档贴内容 0.42 → 0.6+ | 全 50 条重跑，净贴率不低于 v8 的 82% |
 | P1 | v10 提示词定稿（全 50 条复核后） | Swift/Python 两份逐字同步，`check_swift_constants` 绿 |
-| P2 | 云端 7B 档（桌面/局域网） | 独立任务，别混进手机档 |
+| P2 | 导入识别精度：拿真实截图跑一遍 | 多图拼接顺序正确、她说/我说不串 |
+| P2 | 云端 7B 档（桌面/局域网）+ 联网找表情包 | 独立任务，别混进手机档 |
 | P3 | 签名与发布化（真有账号再说） | — |
 
 ---
@@ -232,12 +242,18 @@ local/ssh/id_ed25519           GitHub 部署 key（仓库 git@github.com:Jaaa013
 local/models/qwen2.5-3b-instruct-q4_k_m.gguf   1.96GB ← 手机档用这个
 local/models/qwen2.5-7b-instruct-q4_k_m-0000{1,2}-of-00002.gguf  4.36GB
 local/models/Qwen3-4B-Q4_K_M.gguf              2.33GB（已否决，留着别用）
-local/build/QGChatCoach-unsigned.ipa           产物（从 ipa 分支取）
+local/build/QGChatCoach-v1.3.ipa            最新产物（从 ipa 分支取，4,756,468 B）
+local/build/QGChatCoach-unsigned.ipa        旧版（4.19MB，plist 缺键，别再用）
+local/gh_token.txt                          GitHub token（细粒度 + 经典，写权限都不够，留着只读用）
 local/_v10.log / local/chats/                   评测与手感记录
 ```
 
 **环境**：i5-12400F / 16GB / RTX 4060 Ti 8GB / Windows。Python 用上面那条 `.dsh` 运行时路径。
-**网络**：`api.github.com` 可通但写操作被拒，`github.com:443` 本机不通 —— 所以 CI 靠 push 触发，产物靠分支取。
+**网络/CI**：`api.github.com` 可通但写入一律 403（token 无 contents write），push 走 SSH（`git@github.com:Jaaa0131/-V2.git`）；
+触发 CI 后日志读 `ci-logs` 分支、ipa 读 `ipa` 分支。仓库自 12-13 转 public 后 Actions 才恢复（此前是账单拦截，annotations 会写明）。
+**CI 花钱口径**：macOS 按 10 倍计。`llama-xcframework` 每次跑但命中缓存只花 1–2 分钟；
+`ipa` 只在 `workflow_dispatch` 或提交信息带 `[ipa]` 时跑；`push.paths` 只认 `app/**` `scripts/**` `kb/case_index.json` `ios.yml`
+（空提交不会触发）。
 
 ---
 
