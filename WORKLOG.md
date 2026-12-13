@@ -856,3 +856,14 @@ CODE_SIGNING_ALLOWED=NO` 编 Release，`Payload/` 打包 zip，再 `scripts/ci_p
 **闸**：`check_swift_constants.py` 38 文件全一致；`check_pipeline_parity.py` 一致（不一致 0 处）；`check_budget.py` 只有既有的 17/50 方法层预算告警（与本次无关）。
 
 **下一步**：四 tab 骨架（消息/通讯录/发现/设置，图标照微信）→ 消息列表 + 对话页（输入框 + ＋，三条候选带改字/复制，右下展开分析）→ 出 ipa。
+
+## 18. v1.3 微信形态界面落地 + CI 恢复（2026-12-13 22:45）
+
+**做了什么**：按大王第三轮定稿（微信四 tab、对话页面板在输入栏下方、八类+ABCD 三字段、＋只留真有的 6 项）把界面全部重写完，共 19 个文件 / 约 2700 行。新增 SheBaseline（ABCD 四型 + 与八类交叉的注意点）、ClassifyCatalog（读 kb/kb_classify.json，三轴 2³ 拼八类码）、ChatStore（消息/候选/生成一条链）、ZipReader、ScreenshotImporter（Vision OCR + 气泡左右分她说我说 + 时间戳/文件名自然序排序）、Theme，以及 ChatView / AnalysisSheet / ClassifyView / ProfileView / ContactsView / DiscoverView / ImportView / StickerLibraryView，重写 RootView 与 SettingsView，GirlProfile 加 aseline，kb 里补 kb_classify.json。
+
+**CI 恢复**：Actions 一直被账单拦住（annotations 原文「账户还款失败或支出上限需要提高」），Mac 分钟按 10 倍计已吃穿免费额度。大王把仓库转 public 后恢复。期间把框架传递从 ctions/cache 改成 upload-artifact/download-artifact（实测同一 key 跨 job cache-hit 为空，取不到；缓存只留在 llama job 内跳重编，命中约 1-2 分钟）。ipa job 改成「手动触发或提交信息带 [ipa]」。
+
+**首编错误两轮**：①ImportView.swift:19 the compiler is unable to type-check this expression in reasonable time → 把巨大 body 拆成 sourceSection/parsedSection/
+ow/commitSection/errorSection；②Array(parsed.enumerated()) 在 ForEach 里被推成 NSArray 初始化（missing argument label '_immutableCocoaArray:'）→ 直接 ForEach(parsed)，并给 ParsedScreenshot 补 Identifiable（let id = UUID()）。
+
+**结果**：swift-tests-ok（run 49122430727，编译 + 26 项测试全绿）。ipa（run 49123094205，sha 058c301）产出 **4,756,468 B / sha256 01ba58f4dd7a80c76bb469d85da433cd878e7cfe160b8336c8b8b3ea3e8b58bd**，解包确认含 Frameworks/llama.framework/llama 与 kb/ 九份（含 kb_classify.json），UIFileSharingEnabled / LSSupportsOpeningDocumentsInPlace 都在。
