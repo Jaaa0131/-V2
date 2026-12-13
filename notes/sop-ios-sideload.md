@@ -230,22 +230,26 @@
 
 ## 7.2 装好了但打不开 / 点开闪退
 
-按这个顺序查，前两条占九成：
+**2026-12-13 真机结论（已修，v0.1.1 起）**：不是内存，也不是签名。崩溃报告（`notes/evidence/crash-2026-12-13-1445*.ips`）指向
+`qg.llama.engine → llama_sampler_chain_accept → llama_grammar_accept_token → C++ throw → abort()`。
+两处真因：① 新版 llama.cpp 的 `llama_sampler_sample()` 内部已经 accept，代码又手动 accept 一次，语法栈被走两步提前掏空；
+② 语法匹配完 root（`}`）之后只允许 EOG，而 Qwen 的收尾是 `<|im_end|>`，继续采样就是在赌。
+修法：去掉手动 accept、自己数括号闭合即停、遇到 `<|im_end|>` 就断。同类问题再出现，先看 `qg.log` 里「llama 生成 … tok/s」有没有打出来。
+
+按这个顺序查（通用）：
 
 1. **开发者模式到底开了没**
    `设置` → `隐私与安全性` → 滑到底 → `开发者模式`：开关必须是**打开**状态，而且**改完必须重启过**。
-   找不到这一项 = 还没开成（有时要 App 先装好、重启一次才出现）。
 2. **证书信任了没**
    `设置` → `通用` → `VPN与设备管理` → 看有没有 `Apple Development: <你的邮箱>` → 点进去 → `信任`。
 3. **闪一下白底就退 = 签名不完整**（最常见是 `llama.framework` 没被签）
    处理：**不要卸载**，直接用同一个 ipa 覆盖重签一次（§2.2 全流程），`Advanced Options` 里不要勾任何「移除 / 跳过」类选项。
-4. **取崩溃日志**（前三条都对还闪退，就要看日志，别猜）
-   `设置` → `隐私与安全性` → `分析与改进` → `分析数据` → 找 `QGChatCoach-2026-…ips` → 点进去 → 右上角分享 → 发给我。
-   日志里第一行 `Exception Type` 和 `Termination Reason` 就能分出：签名失败 / dyld 找不到框架 / 内存被杀。
+4. **取崩溃日志与运行日志**（别猜）
+   崩溃：`设置` → `隐私与安全性` → `分析与改进` → `分析数据` → 找 `QGChatCoach-2026-…ips`。
+   运行：`文件` App → 我的 iPhone → 聊天教练 → **`qg.log`**（v0.1.1 起，记录模型加载、tokens/s、错误）。
 
-> 判读口诀：`code signature invalid` → 重签；`Library not loaded … llama.framework` → 框架没进包或没签；
-> `Termination Reason: Namespace SPRINGBOARD, Code 0x8badf00d` → 启动超时（模型太大在启动时被读）；
-> `Killed: 9` + `JetsamEvent` → 内存。
+> 判读口诀：`code signature invalid` → 重签；`Library not loaded … llama.framework` → 框架没进包/没签；
+> `llama_grammar_accept_token` + `abort` → 采样/语法链用错（见上）；`Killed: 9` + JetsamEvent → 内存。
 
 ---
 

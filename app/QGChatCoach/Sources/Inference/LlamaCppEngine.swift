@@ -187,20 +187,48 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
         llama_sampler_chain_add(chain, llama_sampler_init_temp(Float(max(0.01, temperature))))
         llama_sampler_chain_add(chain, llama_sampler_init_dist(UInt32.random(in: 0..<UInt32.max)))
 
-        // 4. 逐 token 解码，遇 EOG 或满额停
+        // 4. 逐 token 解码，遇 EOG / 结构闭合 / 满额停
+        //
+        // 2026-12-13 真机崩溃报告（QGChatCoach-2026-12-13-144526.ips）：
+        //   qg.llama.engine → llama_sampler_chain_accept → llama_grammar_accept_token → C++ throw
+        //   → ggml_uncaught_exception → abort()
+        // 两点教训，都在这段里改掉了：
+        //   a. 新版 llama.cpp 的 llama_sampler_sample() **内部已经 accept**，再手动 accept 一次
+        //      等于让语法走两步，栈提前掏空，下一次 accept 直接抛异常把进程打死（跨 FFI 的 C++ 异常抓不住）。
+        //   b. 语法匹配完 root（`}`）之后只允许 EOG，而 Qwen 的收尾 token 是 `<|im_end|>` 不是 EOG，
+        //      再采样就是在赌 —— 所以自己数括号，闭合就停，不等 EOG。
         let started = Date()
         var produced: [llama_token] = []
         var piece = [CChar](repeating: 0, count: 512)
+        var depth = 0
+        var inString = false
+        var escaped = false
+        var closed = false
         for step in 0..<maxTokens {
-            let tok = llama_sampler_sample(chain, ctx, -1)
+            let tok = llama_sampler_sample(chain, ctx, -1)   // 内部已 accept，不要再调 accept
             if llama_vocab_is_eog(vocab, tok) { break }
-            llama_sampler_accept(chain, tok)
             produced.append(tok)
 
             let pn = llama_token_to_piece(vocab, tok, &piece, Int32(piece.count), 0, true)
             if pn > 0 {
                 let s = String(decoding: piece.prefix(Int(pn)).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+                // 模型把 chat 模板的收尾符当正文吐出来 —— 到此为止，别让 `<|im_end|>` 进 JSON
+                if s.contains("<|im_end|>") || s.contains("<|endoftext|>") { break }
                 onToken?(s)
+                for ch in s {
+                    if inString {
+                        if escaped { escaped = false }
+                        else if ch == "\\" { escaped = true }
+                        else if ch == "\"" { inString = false }
+                    } else if ch == "\"" {
+                        inString = true
+                    } else if ch == "{" {
+                        depth += 1
+                    } else if ch == "}" {
+                        depth -= 1
+                        if depth == 0 { closed = true }
+                    }
+                }
             }
 
             let rc = decode([tok], startPos: decoded + Int32(step))
@@ -208,6 +236,7 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
                 QLog.step("llama 解码失败 step=\(step) rc=\(rc) 余量=\(QLog.memGB())GB")
                 throw LlamaCppError.decode(rc)
             }
+            if closed { break }
         }
         let secs = Date().timeIntervalSince(started)
         let rate = secs > 0 ? Double(produced.count) / secs : 0
