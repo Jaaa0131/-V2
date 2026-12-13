@@ -1,0 +1,5 @@
+job=swift-tests
+sha=d600db5
+run=49121374725
+ref=refs/heads/main
+time=2026-12-13T14:29:18Z
