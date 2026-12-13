@@ -44,13 +44,16 @@
 2. **手机开信任**：数据线插上 → 手机弹「要信任此电脑吗」→ **信任** → 输锁屏密码。
 3. **装 Sideloadly**：`https://sideloadly.io` 下 Windows 版，一路下一步。
 4. **备一个 Apple ID**：主号能用，但**建议小号**（免费账号每周有调用次数限制，风控认设备不认人）。
-5. **生成 App 专用密码**（推荐，免去每次输 2FA）：
-   `appleid.apple.com` → 登录 → **登录与安全** → **App 专用密码** → 起名 `sideloadly` → 复制那串 `xxxx-xxxx-xxxx-xxxx`（只显示一次）。
+5. **准备密码**：Sideloadly **要你的 Apple ID 账号密码本身**，不是 App 专用密码
+   （0.80 的弹窗原话：`App-specific passwords are not supported.`）。
+   输完会弹 2FA，输手机上收到的六位数字；这台设备信任后，之后重签通常不用再输。
+   介意主号就别用主号 —— 免费账号的限制是「每台设备每周 10 个 App ID」，与账号大小无关。
 
 ### 2.2 签名安装（每次换版本都做）
 
 1. Sideloadly 顶部 **IPA** 栏拖入：`local/build/QGChatCoach-unsigned.ipa`
-2. **Apple account** 填 Apple ID 邮箱；密码框填**刚才那串 App 专用密码**（不是账号密码）
+2. **Apple account** 填 Apple ID（你的截图里是 `+8618356407375`，9 个 App ID 余量）；
+   密码框填**账号密码本身**，点 OK 后会弹 2FA，输手机上收到的六位码
 3. **iDevice** 选你的 iPhone（列表里能看到 `iPhone 16 Pro`）
 4. 点 **Advanced Options** 只看一项：`Bundle ID` 保持 `com.qgstudy.coach` 不要动
    （只有报「已存在」时才改成 `com.qgstudy.coach2`，改了就相当于另一个 App，旧数据不共享）
@@ -99,7 +102,42 @@
 
 ---
 
-## 5. 免费 Apple ID 的硬限制（记住这几条就不会慌）
+## 4.5 不想用电脑？两条「手机端」方案
+
+**先说清楚一件事**：装完这个 App 之后，**手机上不需要任何别的软件**。Sideloadly 走 USB 把 App 推进去，
+签名是电脑那边做的，手机只负责「信任 + 开发者模式」。下面两条是为了「不想每次插电脑续签」才需要。
+
+| 路线 | 手机上装什么 | 首次要不要电脑 | 续签在哪做 | 前提 |
+|---|---|---|---|---|
+| **D. SideStore** | SideStore | **要，一次**（生成配对文件 + 把 SideStore 推进去） | **手机上**（自带 WireGuard 回环自签） | SideStore 当前版本要支持你这台设备/系统；不支持就退回路线 A |
+| **E. 轻松签 / SignTools** | 轻松签（或 SignTools） | 不要 | 手机上 | **必须有一张证书**（p12 + 描述文件）；免费 Apple ID 在手机上也要证书，所以这条路要么买个人证书，要么继续用 A |
+
+路线 D 的最小步骤（一次性）：
+
+1. 电脑上生成配对文件（SideStore 官方文档给的 `jitterbugpair`，产物是 `*.mobiledevicepairing`）
+2. 用 Sideloadly 把 **SideStore 的 ipa** 推进手机（就是你现在这个窗口，换 ipa 而已）
+3. 手机上：SideStore 里导入配对文件 → 打开它的 LocalDevVPN → 在 SideStore 里装 `QGChatCoach-unsigned.ipa`
+4. 之后每 7 天在手机上点一次 Refresh（同一个 App 数据不丢）
+
+路线 E 的最小步骤：
+
+1. 手机浏览器装轻松签 → 导入证书与描述文件（描述文件要含本机 UDID）
+2. 导入 `QGChatCoach-unsigned.ipa` → **开「深度签名」**（否则 `llama.framework` 未签，一进推理就闪退）
+3. 安装 → 信任描述文件
+
+---
+
+## 4.6 装好之后怎么用（验收 + 日常）
+
+1. **首次启动**：可能要等 10–30 秒（SwiftUI 冷启动 + 读 kb）
+2. **导模型**：`设置` → `导入模型` → 选 `qwen2.5-3b-instruct-q4_k_m.gguf`（1.96 GiB）→ 等复制完
+   （修好的 ipa 里也能从 `文件` App 的「聊天教练」文件夹看到位置）
+3. **用**：主界面贴她发来的原话 → 补上时间/场景（如果有）→ 生成 → 出三条（稳 / 进 / 退）→ 挑一条复制发出去
+4. **判定**：只要「三条里有一条能直接发」就算通过；失败就把原始输出整段留下
+
+---
+
+
 
 | 限制 | 数值 | 撞上了怎么办 |
 |---|---|---|
