@@ -58,7 +58,8 @@ enum ScreenshotOCR {
 }
 
 /// 一张截图解析出来的东西
-struct ParsedScreenshot {
+struct ParsedScreenshot: Identifiable {
+    let id = UUID()
     let name: String
     /// 截图里出现的第一个时间戳（用于跨截图排序）；没有就是 nil
     let stamp: Date?
