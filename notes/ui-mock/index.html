@@ -1,0 +1,346 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>聊天教练 · UI 效果图 v2</title>
+<style>
+  :root{--bg:#ededed;--card:#fff;--line:#e3e3e3;--txt:#111;--sub:#8a8a8a;--green:#07c160;--red:#fa5151;--blue:#5a6b87;--dim:#8f95a0}
+  *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#f2f3f5;font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--txt)}
+  .wrap{display:flex;flex-wrap:wrap;gap:26px;padding:26px;justify-content:center;align-items:flex-start}
+  .col{display:flex;flex-direction:column}
+  .cap{font:600 12.5px/1.4 -apple-system,"PingFang SC",sans-serif;color:#6b7280;margin:0 0 8px 2px}
+  .phone{width:390px;height:844px;background:var(--bg);border-radius:40px;overflow:hidden;position:relative;
+    box-shadow:0 16px 36px rgba(16,24,40,.16);display:flex;flex-direction:column;zoom:2}
+
+  /* 状态栏 */
+  .sb{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;
+      font:600 14px/1 -apple-system;color:#0f1115}
+  .sb .r{display:flex;align-items:center;gap:6px}
+  .bars{display:flex;align-items:flex-end;gap:2px}
+  .bars i{width:3px;background:#0f1115;border-radius:1px;display:block}
+  .bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:8px}.bars i:nth-child(3){height:11px}.bars i:nth-child(4){height:14px}
+  .bat{width:24px;height:12px;border:1.5px solid #0f1115;border-radius:3px;position:relative;opacity:.9}
+  .bat::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:14px;background:#0f1115;border-radius:1px}
+
+  .nav{height:44px;flex:0 0 44px;display:flex;align-items:center;padding:0 12px;position:relative;font-size:17px;font-weight:600}
+  .nav .t{position:absolute;left:0;right:0;text-align:center}
+  .nav .l,.nav .r{position:relative;z-index:2;color:#1f2329;font-weight:500;font-size:15.5px;display:flex;align-items:center;gap:3px}
+  .nav .r{margin-left:auto;color:var(--blue)}
+  .nav .l{color:#1f2329}
+
+  .search{margin:2px 12px 8px;height:34px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;gap:5px;color:#9aa0a8;font-size:13.5px}
+  .rows{background:#fff;border-top:.5px solid var(--line);border-bottom:.5px solid var(--line);flex:1;min-height:0;overflow:hidden}
+  .row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:.5px solid var(--line);background:#fff}
+  .row:last-child{border-bottom:none}
+  .av{width:46px;height:46px;border-radius:6px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;
+     color:#fff;font-weight:600;font-size:15px;line-height:1;letter-spacing:0}
+  .av.s{width:36px;height:36px;border-radius:5px;flex-basis:36px;font-size:13px}
+  .av.k{width:56px;height:56px;border-radius:8px;flex-basis:56px;font-size:18px}
+  .av.xl{width:68px;height:68px;border-radius:10px;flex-basis:68px;font-size:22px}
+  .c1{background:#7aa7e8}.c2{background:#5fc98a}.c3{background:#d8a24b}.c4{background:#d98080}.c5{background:#8b7fd4}
+  .c0{background:#9aa4b2}
+  .main{flex:1;min-width:0}
+  .name{font-size:16.5px;font-weight:500;display:flex;align-items:center;gap:6px}
+  .name .badge{font-size:10.5px;font-weight:600;color:#fff;background:#9fb6cf;border-radius:4px;padding:1.5px 4px;letter-spacing:.2px}
+  .name .badge.g{background:#5fc98a}
+  .prev{font-size:13.5px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta{flex:0 0 auto;text-align:right;font-size:11.5px;color:#b3b3b3}
+  .dot{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;
+       font-size:11px;line-height:18px;text-align:center;margin-top:5px;padding:0 5px}
+
+  /* tab bar */
+  .tabbar{flex:0 0 auto;height:76px;background:#f8f8f8;border-top:.5px solid #dcdcdc;display:flex;padding:7px 0 0}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#83888f;font-size:10px}
+  .tab svg{width:23px;height:23px;display:block}
+  .tab.on{color:var(--green)}
+  .home{flex:0 0 auto;height:5px;width:118px;background:#0f1115;border-radius:3px;margin:4px auto 8px;opacity:.85}
+
+  /* 对话 */
+  .chat{flex:1;overflow:hidden;padding:12px 12px 0;min-height:0}
+  .m{display:flex;gap:8px;margin-bottom:11px;align-items:flex-start}
+  .m.me{flex-direction:row-reverse}
+  .bub{max-width:250px;padding:9px 12px;border-radius:5px;background:#fff;font-size:15.5px;line-height:1.42;position:relative;word-break:break-word}
+  .m.me .bub{background:var(--green);color:#fff}
+  .bub::before{content:"";position:absolute;top:11px;left:-5px;border:5px solid transparent;border-right-color:#fff;border-left:0}
+  .m.me .bub::before{left:auto;right:-5px;border-right:0;border-left:5px solid var(--green)}
+  .time{text-align:center;color:#b6b6b6;font-size:11.5px;margin:4px 0 12px}
+
+  .cands{margin:0 0 12px 44px;background:#fff;border-radius:10px;padding:11px 13px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .cands h4{margin:0 0 7px;font-size:12px;color:#9aa0a8;font-weight:500;letter-spacing:.2px}
+  .chip{display:flex;align-items:center;gap:9px;padding:6px 0;font-size:15px}
+  .tag{flex:0 0 22px;height:22px;border-radius:5px;font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;background:#eef0f2;color:#5b6b7c}
+  .tag.g{background:#e6f7ee;color:#0a9e52}.tag.b{background:#e9eff9;color:#3c62a8}
+  .an{margin-top:9px;border-top:.5px solid var(--line);padding-top:9px;font-size:13px;line-height:1.62;color:#3f4449}
+  .kv{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+  .kv b{color:#111;font-weight:600;white-space:nowrap}
+  .warn{color:#c0392b}
+
+  .inputbar{flex:0 0 60px;background:#f8f8f8;border-top:.5px solid #dcdcdc;display:flex;align-items:center;gap:9px;padding:0 12px}
+  .plus{width:29px;height:29px;border-radius:50%;border:1.4px solid #9a9a9a;color:#9a9a9a;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;flex:0 0 29px}
+  .field{flex:1;height:35px;border-radius:6px;background:#fff;display:flex;align-items:center;padding:0 10px;color:#a6a6a6;font-size:13.5px}
+  .send{color:#fff;background:var(--green);border-radius:6px;padding:8px 12px;font-size:13.5px;font-weight:600}
+
+  /* 卡片 / 详情 */
+  .card{background:#fff;border-radius:12px;margin:10px 12px;padding:14px 15px}
+  .card h3{margin:0 0 10px;font-size:14.5px;font-weight:600}
+  .prof{display:flex;gap:14px;align-items:center}
+  .who{flex:1;min-width:0}
+  .nm{font-size:19px;font-weight:600}
+  .al{font-size:12.5px;color:var(--sub);margin-top:4px}
+  .chips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .chips span{font-size:11.5px;color:#5b6b7c;background:#eef0f2;border-radius:4px;padding:2px 6px}
+  .steps{display:flex;gap:4px;margin:4px 0 12px}
+  .steps i{flex:1;height:6px;border-radius:3px;background:#e6e8ea}
+  .steps i.on{background:var(--green)}
+  .score{font-size:33px;font-weight:700;letter-spacing:-.6px;line-height:1}
+  .score small{font-size:13px;color:var(--sub);font-weight:500;margin-left:5px;letter-spacing:0}
+  .hint{font-size:12.5px;color:var(--sub);margin-top:5px}
+  .bul{font-size:13.5px;line-height:1.65;color:#333;margin:6px 0 0;padding:0;list-style:none}
+  .bul li{padding-left:13px;position:relative;margin-bottom:4px}
+  .bul li::before{content:"";position:absolute;left:3px;top:8px;width:4px;height:4px;border-radius:2px;background:#c9ccd1}
+  .list{background:#fff;margin:8px 0 0}
+  .li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:.5px solid var(--line);font-size:15px}
+  .li:last-child{border-bottom:none}
+  .li .v{color:#8a8a8a;font-size:14.5px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+  .li .v.ch::after{content:"›";color:#c4c4c4;font-size:17px;margin-left:2px}
+  .sec{font-size:12px;color:#8a8a8a;padding:12px 16px 4px}
+  .secnt{background:#ededed;font-size:12.5px;color:#8a8a8a;padding:5px 16px}
+
+  .idx{position:absolute;right:2px;top:158px;font-size:10px;color:#83888f;line-height:1.52;text-align:center;letter-spacing:.5px}
+  .idx b{color:#111}
+
+  .acts{display:flex;gap:9px;margin:10px 12px 4px}
+  .act{flex:1;background:#fff;border-radius:12px;padding:12px 6px;text-align:center;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .act svg{width:22px;height:22px}
+  .act .lb{font-size:12px;margin-top:5px;color:#2f3439}
+
+  .cap2{font-size:12px;color:#8a8a8a;padding:13px 16px 5px}
+  .sw{width:44px;height:26px;border-radius:13px;background:var(--green);position:relative;flex:0 0 44px}
+  .sw::after{content:"";position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:11px;background:#fff}
+  .sw.off{background:#e2e2e2}
+  .sw.off::after{right:auto;left:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="col">
+    <p class="cap">① 消息 · 按女生分类的会话（微信形态）</p>
+    <div class="phone" id="s1">
+      <div class="sb"><span>16:32</span><span class="r"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="bat"></span></span></div>
+      <div class="nav"><span class="t">聊天教练</span><span class="r">＋</span></div>
+      <div class="search">🔍 搜索</div>
+      <div class="rows">
+        <div class="row"><div class="av k c4">缱</div><div class="main">
+          <div class="name">阿缱 <span class="badge g">S3</span></div>
+          <div class="prev">刚下班 累死了</div></div>
+          <div class="meta">16:31<div class="dot">3</div></div></div>
+        <div class="row"><div class="av k c2">鹿</div><div class="main">
+          <div class="name">小鹿 <span class="badge g">S4</span></div>
+          <div class="prev">那家店我上周去过，还行</div></div>
+          <div class="meta">昨天</div></div>
+        <div class="row"><div class="av k c3">林</div><div class="main">
+          <div class="name">林老师 <span class="badge">S2</span></div>
+          <div class="prev">你也是宁波的吗</div></div>
+          <div class="meta">周二</div></div>
+        <div class="row"><div class="av k c1">甜</div><div class="main">
+          <div class="name">甜甜</div>
+          <div class="prev">哈哈哈你好有意思</div></div>
+          <div class="meta">11-30</div></div>
+
+
+      </div>
+      <div class="tabbar" data-tab="msg"></div>
+      <div class="home"></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">② 对话 · 左她 / 右我，输入框只贴她的消息</p>
+    <div class="phone" id="s2">
+      <div class="sb"><span>16:31</span><span class="r"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="bat"></span></span></div>
+      <div class="nav"><span class="l">‹ 消息</span><span class="t">阿缱</span><span class="r">•••</span></div>
+      <div class="chat">
+        <div class="time">今天 16:28</div>
+        <div class="m"><div class="av s c4">缱</div><div class="bub">今天好忙</div></div>
+        <div class="m me"><div class="av s c1">我</div><div class="bub">听起来还行。</div></div>
+        <div class="m"><div class="av s c4">缱</div><div class="bub">刚下班 累死了</div></div>
+
+        <div class="cands">
+          <h4>三条回复 · 点一条复制并发出 · 点右下展开分析</h4>
+          <div class="chip"><span class="tag">稳</span>听起来还行。</div>
+          <div class="chip"><span class="tag g">进</span>咱们一起走走</div>
+          <div class="chip"><span class="tag b">退</span>我刚下班，也挺累的</div>
+          <div class="an">
+            <div class="kv"><span>她这句在说什么</span><b>情绪倾诉 · 要安慰</b></div>
+            <div class="kv"><span>兴趣分</span><b>4.20 / 10 · 中</b></div>
+            <div class="kv"><span>阶段</span><b>S3 情绪升温</b></div>
+            <div style="margin-top:7px"><b>现在该做</b>：先接住状态，别给方案。</div>
+            <div><b class="warn">别做</b>：<span class="warn">问「怎么了」然后讲道理。</span></div>
+            <div style="margin-top:5px;color:#9aa0a8;font-size:12px">推进条件：她不排斥「我们」这个说法</div>
+          </div>
+        </div>
+      </div>
+      <div class="inputbar">
+        <div class="plus">＋</div>
+        <div class="field">粘贴她刚发的消息…</div>
+        <div class="send">发送</div>
+      </div>
+      <div class="home"></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">③ 点她头像 → 关系进度 + 资料 + 下一步</p>
+    <div class="phone" id="s3">
+      <div class="sb"><span>16:32</span><span class="r"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="bat"></span></span></div>
+      <div class="nav"><span class="l">‹ 返回</span><span class="t">女生资料</span><span class="r">•••</span></div>
+      <div class="card">
+        <div class="prof">
+          <div class="av xl c4">缱</div>
+          <div class="who">
+            <div class="nm">阿缱</div>
+            <div class="al">备注：阿缱 · 浙江宁波</div>
+            <div class="chips"><span>同事</span><span>长期 A</span><span>天蝎</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>关系进度</h3>
+        <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="score">4.20<small>/ 10 · 中</small></div>
+        <div class="hint">S3 · 情绪升温（她的话题）｜由规则算出</div>
+        <div style="margin-top:9px;font-size:13px;color:#4a5056">推进条件：她不排斥「我们」这种说法，或开始关心你的状态</div>
+      </div>
+      <div class="card">
+        <h3>下一步</h3>
+        <ul class="bul">
+          <li>先判她在给情绪还是给信息：「买了件衣服」是给情绪，不是让你评性价比</li>
+          <li>接情绪是接状态，不是复述事实</li>
+          <li class="warn">别做：给方案 / 问「怎么了」然后讲道理</li>
+        </ul>
+      </div>
+      <div class="sec">基础信息（可编辑）</div>
+      <div class="list">
+        <div class="li"><span>星座 · 生日</span><span class="v ch">天蝎 · 11-08</span></div>
+        <div class="li"><span>身高 / 体重</span><span class="v ch">165cm / 48kg</span></div>
+        <div class="li"><span>认识时间 · 渠道</span><span class="v ch">11-02 · 同事</span></div>
+        <div class="li"><span>分类</span><span class="v ch">短期 / A</span></div>
+      </div>
+      <div class="tabbar" data-tab="contacts"></div>
+      <div class="home"></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">④ 通讯录 · 女生档案（首字母索引）</p>
+    <div class="phone" id="s4">
+      <div class="sb"><span>16:32</span><span class="r"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="bat"></span></span></div>
+      <div class="nav"><span class="t">通讯录</span><span class="r">＋</span></div>
+      <div class="search">🔍 搜索名字 / 标签 / 城市</div>
+      <div class="secnt">最近</div>
+      <div class="rows" style="border-top:none">
+        <div class="row"><div class="av s c4">缱</div><div class="main"><div class="name">阿缱</div></div><div class="meta">S3 · 长期A</div></div>
+        <div class="row"><div class="av s c2">鹿</div><div class="main"><div class="name">小鹿</div></div><div class="meta">S4 · 短期</div></div>
+      </div>
+      <div class="secnt">A</div>
+      <div class="rows" style="border-top:none">
+        <div class="row"><div class="av s c4">缱</div><div class="main"><div class="name">阿缱</div></div><div class="meta">S3 · 长期A</div></div>
+      </div>
+      <div class="secnt">L</div>
+      <div class="rows" style="border-top:none">
+        <div class="row"><div class="av s c3">林</div><div class="main"><div class="name">林老师</div></div><div class="meta">S2 · 短期</div></div>
+      </div>
+      <div class="secnt">X</div>
+      <div class="rows" style="border-top:none">
+        <div class="row"><div class="av s c2">鹿</div><div class="main"><div class="name">小鹿</div></div><div class="meta">S4 · 短期</div></div>
+        <div class="row"><div class="av s c0">慧</div><div class="main"><div class="name">小慧</div></div><div class="meta">S1 · 已归档</div></div>
+      </div>
+      <div class="idx">A<br>B<br>C<br>D<br>E<br>F<br>G<br>H<br>J<br>L<br><br><b>X</b><br>Y<br>Z<br>#</div>
+      <div class="tabbar" data-tab="contacts"></div>
+      <div class="home"></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">⑤ 发现 · 独立助手（破冰 / 朋友圈 / 知识）</p>
+    <div class="phone" id="s5">
+      <div class="sb"><span>16:32</span><span class="r"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="bat"></span></span></div>
+      <div class="nav"><span class="l">‹ 返回</span><span class="t">助手</span><span class="r">新对话</span></div>
+      <div class="acts">
+        <div class="act"><svg viewBox="0 0 24 24" fill="none" stroke="#4a90d9" stroke-width="1.8"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke-linecap="round"/></svg><div class="lb">破冰开场</div></div>
+        <div class="act"><svg viewBox="0 0 24 24" fill="none" stroke="#d98b4a" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l4.5-4.5 3 3L15 9l6 6"/><circle cx="8.5" cy="8.5" r="1.4" fill="#d98b4a" stroke="none"/></svg><div class="lb">朋友圈分析</div></div>
+        <div class="act"><svg viewBox="0 0 24 24" fill="none" stroke="#5fb37e" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H19v3H6.5"/></svg><div class="lb">知识问答</div></div>
+      </div>
+      <div class="chat">
+        <div class="time">破冰 · 新对话</div>
+        <div class="m"><div class="av s c2">AI</div><div class="bub">把她的朋友圈截图或文字发我，我给你三条开场，并说明为什么这么开。</div></div>
+        <div class="m me"><div class="av s c1">我</div><div class="bub">她朋友圈：健身、猫、周末露营，昨天发了「今晚又一个人吃饭」</div></div>
+        <div class="m"><div class="av s c2">AI</div><div class="bub">
+          三条开场（低风险 → 高风险）：<br>
+          1「一个人吃饭最难的是点菜，你爱吃的和我能吃的总对不上」<br>
+          2「你露营是自己搭帐篷还是有人搭」<br>
+          3「猫是不是也在等你回家」<br>
+          <span style="color:#9aa0a8;font-size:12px">风险：3 容易聊成养宠科普，接住后要拉回她。</span>
+        </div></div>
+      </div>
+      <div class="inputbar">
+        <div class="plus">＋</div>
+        <div class="field">说点什么…（可贴截图）</div>
+        <div class="send">发送</div>
+      </div>
+      <div class="home"></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">⑥ 设置 · 模型 / 推理 / 知识库 / 隐私</p>
+    <div class="phone" id="s6">
+      <div class="sb"><span>16:32</span><span class="r"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="bat"></span></span></div>
+      <div class="nav"><span class="t">设置</span></div>
+      <div class="cap2">本地模型</div>
+      <div class="list">
+        <div class="li"><span>qwen2.5-3b-instruct<span style="display:block;font-size:11.5px;color:#9aa0a8;margin-top:2px">1.96 GB · 已加载 · 纯 CPU</span></span><span class="v ch">卸载</span></div>
+        <div class="li"><span>导入 .gguf</span><span class="v ch"></span></div>
+        <div class="li"><span>可用内存</span><span class="v">3.3 GB</span></div>
+      </div>
+      <div class="cap2">推理</div>
+      <div class="list" style="margin-top:0">
+        <div class="li"><span>长上下文模式</span><span class="sw off"></span></div>
+        <div class="li"><span>温度</span><span class="v ch">0.7</span></div>
+      </div>
+      <div class="cap2">知识库</div>
+      <div class="list" style="margin-top:0">
+        <div class="li"><span>知识库</span><span class="v">已加载</span></div>
+        <div class="li"><span>意图规则</span><span class="v">20 类</span></div>
+        <div class="li"><span>版本</span><span class="v ch">v10</span></div>
+      </div>
+      <div class="cap2">隐私</div>
+      <div class="list" style="margin-top:0">
+        <div class="li"><span>运行日志 qg.log</span><span class="sw"></span></div>
+        <div class="li"><span>清空历史</span><span class="v ch"></span></div>
+      </div>
+      <div class="tabbar" data-tab="settings"></div>
+      <div class="home"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const ICONS = {
+  msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5A3.5 3.5 0 017.5 3h9A3.5 3.5 0 0120 6.5v6a3.5 3.5 0 01-3.5 3.5H10l-4 4v-4H7.5A3.5 3.5 0 014 12.5z" stroke-linejoin="round"/></svg>',
+  contacts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke-linecap="round"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.2 14.6c2.4.3 4.3 2 4.3 4.4" stroke-linecap="round"/></svg>',
+  find:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M15.2 8.8l-2 4.4-4.4 2 2-4.4z" stroke-linejoin="round"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h11M18 7h3M3 17h5M12 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>'
+};
+const LABELS = {msg:'消息',contacts:'通讯录',find:'发现',settings:'设置'};
+document.querySelectorAll('.tabbar').forEach(bar => {
+  const on = bar.dataset.tab;
+  bar.innerHTML = Object.keys(LABELS).map(k =>
+    `<div class="tab ${k===on?'on':''}">${ICONS[k]}${LABELS[k]}</div>`).join('');
+});
+</script>
+</body>
+</html>
