@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -79,7 +79,8 @@
   /* 加号菜单 */
   .menu{position:absolute;left:12px;right:12px;bottom:74px;background:#fff;border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(16,24,40,.18);display:flex;gap:8px}
   .mi{flex:1;background:#f6f7f9;border-radius:10px;padding:12px 6px;text-align:center;font-size:11.5px;color:#3f4449}
-  .mi svg{width:22px;height:22px;margin-bottom:5px}
+  .mi svg{display:block;width:22px;height:22px;margin:0 auto 5px}
+.mi{white-space:nowrap}
 
   /* 抽屉 */
   .scrim{position:absolute;inset:0;background:rgba(0,0,0,.28)}
@@ -201,11 +202,7 @@
           <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="#a05fc9" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="10" r="1" fill="#a05fc9" stroke="none"/><circle cx="15" cy="10" r="1" fill="#a05fc9" stroke="none"/></svg>表情包</div>
         </div>
       </div>
-      <div class="inputbar">
-        <div class="plus">＋</div>
-        <div class="field">粘贴 / 截图她刚发的消息…</div>
-        <div class="send">发送</div>
-      </div>
+      <div class="inputbar"><div class="field">粘贴她刚发的消息…</div><div class="plus">＋</div></div>
       <div class="home"></div>
     </div>
   </div>
@@ -221,7 +218,7 @@
         <div class="m"><div class="av s c4">缱</div><div class="bub">刚下班 累死了</div></div>
         <div class="m me"><div class="av s c1">我</div><div class="bub">听起来还行。</div></div>
       </div>
-      <div class="inputbar"><div class="plus">＋</div><div class="field">粘贴 / 截图她刚发的消息…</div><div class="send">发送</div></div>
+      <div class="inputbar"><div class="field">粘贴她刚发的消息…</div><div class="plus">＋</div></div>
       <div class="scrim"></div>
       <div class="sheet">
         <div class="grab"></div>
@@ -251,7 +248,7 @@
           <div class="who">
             <div class="nm">阿缱</div>
             <div class="al">备注：阿缱 · 浙江宁波</div>
-            <div class="chips"><span>同事</span><span>A · 主攻（可得性高）</span><span>天蝎</span></div>
+            <div class="chips"><span>同事</span><span>浪漫女（八类）</span><span>我要的：长期</span><span>天蝎</span></div>
           </div>
         </div>
       </div>
@@ -272,7 +269,8 @@
       </div>
       <div class="sec">手动填写（可编辑）</div>
       <div class="list">
-        <div class="li"><span>分类</span><span class="v ch">A · 主攻</span></div>
+        <div class="li"><span>八类（主分类）</span><span class="v ch">浪漫女 ›</span></div>
+        <div class="li"><span>我要的</span><span class="v ch">长期 ›</span></div>
         <div class="li"><span>星座 · 生日</span><span class="v ch">天蝎 · 11-08</span></div>
       </div>
       <div class="tabbar" data-tab="contacts"></div>
@@ -295,19 +293,25 @@
         <div class="time">破冰 · 新对话</div>
         <div class="m me"><div class="av s c1">我</div><div class="bub stk"><div class="stkimg">🖼️</div></div></div>
         <div class="m"><div class="av s c2">AI</div><div class="bub">
-          朋友圈读到 3 个可聊点（健身 / 猫 / 露营），她昨天发「今晚又一个人吃饭」。<br>
-          三条开场（低风险 → 高）：<br>
-          1「一个人吃饭最难的是点菜」<br>
-          2「你露营自己搭帐篷还是有人搭」<br>
-          3「猫是不是也在等你回家」<br>
-          <span style="color:#9aa0a8;font-size:12px">风险：3 容易聊成养宠科普，接住后要拉回她。</span>
+          朋友圈读到 3 个可聊点（健身 / 猫 / 露营），她昨天发「今晚又一个人吃饭」。
         </div></div>
+
+        <div class="cands">
+          <h4>三条开场 · 点铅笔改字 · 点⧉复制发出 · 右下角看分析</h4>
+          <div class="cand"><span class="tag">1</span><span class="ctxt">一个人吃饭最难的是点菜</span>
+            <span class="ic pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>
+            <span class="ic cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0013.5 4H6a2 2 0 00-2 2v7.5A1.5 1.5 0 005.5 15"/></svg></span></div>
+          <div class="cand"><span class="tag g">2</span><span class="ctxt">你露营自己搭帐篷还是有人搭</span>
+            <span class="ic pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>
+            <span class="ic cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0013.5 4H6a2 2 0 00-2 2v7.5A1.5 1.5 0 005.5 15"/></svg></span></div>
+          <div class="cand"><span class="tag b">3</span><span class="ctxt">猫是不是也在等你回家</span>
+            <span class="ic pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>
+            <span class="ic cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0013.5 4H6a2 2 0 00-2 2v7.5A1.5 1.5 0 005.5 15"/></svg></span></div>
+          <div class="expand">展开分析<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></div>
+        </div>
+      </div></div>
       </div>
-      <div class="inputbar">
-        <div class="plus">＋</div>
-        <div class="field">说点什么… 或贴截图</div>
-        <div class="send">发送</div>
-      </div>
+      <div class="inputbar"><div class="field">粘贴她刚发的消息…</div><div class="plus">＋</div></div>
       <div class="home"></div>
     </div>
   </div>
@@ -321,23 +325,59 @@
       <div class="search">🔍 搜索名字 / 标签 / 城市</div>
       <div class="secnt">最近</div>
       <div class="rows" style="border-top:none">
-        <div class="row"><div class="av s c4">缱</div><div class="main"><div class="name">阿缱</div></div><div class="meta">S3 · A主攻</div></div>
-        <div class="row"><div class="av s c2">鹿</div><div class="main"><div class="name">小鹿</div></div><div class="meta">S4 · B慢养</div></div>
+        <div class="row"><div class="av s c4">缱</div><div class="main"><div class="name">阿缱</div></div><div class="meta">S3 · 浪漫女</div></div>
+        <div class="row"><div class="av s c2">鹿</div><div class="main"><div class="name">小鹿</div></div><div class="meta">S4 · 交际花</div></div>
       </div>
       <div class="secnt">A</div>
       <div class="rows" style="border-top:none">
-        <div class="row"><div class="av s c4">缱</div><div class="main"><div class="name">阿缱</div></div><div class="meta">S3 · A主攻</div></div>
+        <div class="row"><div class="av s c4">缱</div><div class="main"><div class="name">阿缱</div></div><div class="meta">S3 · 浪漫女</div></div>
       </div>
       <div class="secnt">L</div>
       <div class="rows" style="border-top:none">
-        <div class="row"><div class="av s c3">林</div><div class="main"><div class="name">林老师</div></div><div class="meta">S2 · C练手</div></div>
+        <div class="row"><div class="av s c3">林</div><div class="main"><div class="name">林老师</div></div><div class="meta">S2 · 灰姑娘</div></div>
       </div>
       <div class="secnt">X</div>
       <div class="rows" style="border-top:none">
-        <div class="row"><div class="av s c0">慧</div><div class="main"><div class="name">小慧</div></div><div class="meta">S1 · D放着</div></div>
+        <div class="row"><div class="av s c0">慧</div><div class="main"><div class="name">小慧</div></div><div class="meta">S1 · 女玩家</div></div>
       </div>
       <div class="idx">A<br>B<br>C<br>D<br>E<br>F<br>G<br>H<br>J<br>L<br><br><b>X</b><br>Y<br>Z<br>#</div>
       <div class="tabbar" data-tab="contacts"></div>
+      <div class="home"></div>
+    </div>
+  </div>
+
+
+  <!-- 7 设置 -->
+  <div class="col">
+    <p class="cap">⑦ 设置 · 表情包开放导入（你自己的图也能进库）</p>
+    <div class="phone" id="s7">
+      <div class="sb"><span>16:48</span><span class="r"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="bat"></span></span></div>
+      <div class="nav"><span class="t">设置</span><span class="r"></span></div>
+      <div class="sec">女生与关系</div>
+      <div class="card" style="margin:0;border-radius:0">
+        <div class="li"><span>默认分类</span><span class="v">八类 · 浪漫女 ›</span></div>
+        <div class="li"><span>我要的</span><span class="v">长期 ›</span></div>
+        <div class="li"><span>阶段口径</span><span class="v">S1–S5 ›</span></div>
+      </div>
+      <div class="sec">表情包</div>
+      <div class="card" style="margin:0;border-radius:0">
+        <div class="li"><span>已导入</span><span class="v">42 张</span></div>
+        <div class="li"><span>导入表情包</span><span class="v">相册 / 文件 ›</span></div>
+        <div class="li"><span>允许 AI 从库里挑</span><span class="v ch">开</span></div>
+      </div>
+      <p style="padding:8px 16px 12px;color:#8a9098;font-size:12px;line-height:1.5;background:#fff">分不清情绪的表情包不会进候选；云端档开放后，AI 会联网找表情包并直接给出建议发送。</p>
+      <div class="sec">本地模型</div>
+      <div class="card" style="margin:0;border-radius:0">
+        <div class="li"><span>qwen2.5-3b-instruct-q4_k_m</span><span class="v ch">已加载</span></div>
+        <div class="li"><span>上下文</span><span class="v">4k / 长上下文模式 · 关</span></div>
+        <div class="li"><span>候选条数</span><span class="v">3 条（稳 / 进 / 退）</span></div>
+      </div>
+      <div class="sec">数据</div>
+      <div class="card" style="margin:0;border-radius:0">
+        <div class="li"><span>导入聊天记录</span><span class="v">ZIP / 多张截图 ›</span></div>
+        <div class="li"><span>备份与导出</span><span class="v">›</span></div>
+        <div class="li" style="height:26px"></div>
+      </div>
       <div class="home"></div>
     </div>
   </div>
