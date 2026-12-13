@@ -1,0 +1,5 @@
+job=llama-ok
+sha=06fd95b
+run=49122142844
+ref=refs/heads/main
+time=2026-12-13T14:33:50Z
