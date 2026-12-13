@@ -1,0 +1,5 @@
+459:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/ImportView.swift:76:13: error: referencing initializer 'init(_:content:)' on 'ForEach' requires that 'ParsedScreenshot' conform to 'Identifiable'
+465:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/ImportView.swift:87:51: error: value of type 'ParsedScreenshot' has no member 'id'
+468:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/UI/ImportView.swift:87:62: error: value of type 'ParsedScreenshot' has no member 'id'
+537:Testing failed:
+546:The following build commands failed:
