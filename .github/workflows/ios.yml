@@ -63,6 +63,9 @@ jobs:
 
   llama-xcframework:
     name: llama.cpp 框架
+    # 编一次就进缓存，日常 push 不重编（macOS 分钟按 10 倍计，这一条能省掉每次 8–9 分钟）。
+    # 需要重编时：Actions 页面点 Run workflow，或提交信息里带 [rebuild-llama]。
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[rebuild-llama]')
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -151,21 +154,25 @@ jobs:
 
   swift-tests:
     name: Swift 单测
-    needs: [python-gates, llama-xcframework]
+    needs: [python-gates]
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/download-artifact@v4
+      # 框架直接在缓存里取，不再依赖 llama 那个 job 先跑 —— 一次 push 只花这一份 macOS 时间。
+      - uses: actions/cache/restore@v4
+        id: llama-cache
         with:
-          name: llama-xcframework
           path: app/QGChatCoach/Frameworks
+          key: llama-xcframework-master-v3-ios
 
       - name: 框架落位自检
         run: |
-          ls -la app/QGChatCoach/Frameworks
-          ls app/QGChatCoach/Frameworks/llama.xcframework
-          test -d app/QGChatCoach/Frameworks/llama.xcframework/ios-arm64
+          ls -la app/QGChatCoach/Frameworks || true
+          if [ ! -d app/QGChatCoach/Frameworks/llama.xcframework/ios-arm64 ]; then
+            echo "::error title=缺框架::缓存里没有 llama.xcframework，先在 Actions 里手动跑一次 workflow（会重编并写缓存）"
+            exit 1
+          fi
 
       # 整段构建输出（含 brew / xcodegen / xcodebuild）都进 build.log，
       # 成功或失败都上传，失败时再推回 ci-logs 分支
@@ -259,16 +266,18 @@ jobs:
   # 只做 Release 真机架构编译，不做 archive（免签名口径下 archive 会因 embed 签名前置失败）
   # ---------------------------------------------------------------------------
   ipa:
-    needs: [python-gates, llama-xcframework]
+    # 出包是「要用的时候才跑」，不跟每次 push（每次多花 5–8 分钟 macOS）
+    if: github.event_name == 'workflow_dispatch'
+    needs: [python-gates]
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
-      - name: 取 llama 框架
-        uses: actions/download-artifact@v4
+      - name: 取 llama 框架（缓存）
+        uses: actions/cache/restore@v4
         with:
-          name: llama-xcframework
           path: app/QGChatCoach/Frameworks
+          key: llama-xcframework-master-v3-ios
 
       - name: 安装 xcodegen
         run: brew install xcodegen
