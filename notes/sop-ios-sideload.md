@@ -166,6 +166,7 @@
 
 | 症状 | 原因 | 动作 |
 |---|---|---|
+| `network error reaching Apple's login server … (os error 10054)` / `-80045` | 登录 Apple 账号这一步被掐断：① Sideloadly 用的第三方 anisette 服务连不上 ② 本机网络/防火墙 reset ③ 「On-Device Anisette」开着但本机没有可用组件 | 见下方 §7.1，按 ①→④ 顺序试 |
 | `Unable to install` / `profile` 报错 | 免费账号本周 App ID 额度用完，或描述文件没含设备 | 等下周 / 换 Apple ID / 先删旧 App ID 对应的 App |
 | 装完点图标闪退 | ① 开发者模式没开 ② 框架没深度签名 | 先查开发者模式；再用 Sideloadly 重签（它默认深度签） |
 | 提示「未受信任的开发者」 | 证书没信任 | `设置 → 通用 → VPN与设备管理 → 信任` |
@@ -173,6 +174,26 @@
 | 点了「导入模型」选不到文件 | 文件不在「我的 iPhone」本地目录（在 iCloud 云盘里） | 先「下载」到本地，或换个目录 |
 | 导入后卡在加载/被杀 | 模型没拷完整 / 可用内存不够 | 删了重导；关掉其他 App 再开 |
 | 生成很慢（>40 秒） | 后台在索引或手机过热 | 插电、关闭低电量模式、等设备降温 |
+
+---
+
+## 7.1 `os error 10054` / `-80045` 专项（登录 Apple 账号这步被掐断）
+
+顺序照做，做完一道就重试一次（不必全做完）：
+
+1. **换成远程 Anisette**：Sideloadly → `Advanced Options` → 勾 **Remote Anisette** → Start。
+   新版默认是远程，但如果之前勾过「On-Device Anisette」就要去 `Settings → User Customizations` 把它**关掉**再看。
+2. **换网络**：把电脑网络换成**手机热点**（USB 或 WiFi 都行）再 Start。
+   这条是社区里最常见的解法——10054 基本都是本机网络/运营商/防火墙把连接 reset 了。
+3. **系统级代理**：Sideloadly **自身不支持代理/VPN 设置**，只能靠系统 TUN（Clash/V2rayN 的 TUN 模式、或全局 VPN）接管流量，然后重试。
+4. **放行防火墙 + 校正时间**：Windows 防火墙允许 `Sideloadly.exe` 出站；管理员命令行 `w32tm /resync` 校时（时间错会让 TLS 直接失败）。
+5. **仍失败就换工具**（同一台电脑、同一个 Apple ID）：
+   - 爱思助手（3uTools）→「IPA 签名」：国内网络路线，不吃第三方 anisette；
+   - AltServer / SideStore：社区维护更勤，anisette 端点可选；
+   - 买个人开发者证书（¥688/年）+ 轻松签：完全不碰 Apple 登录服务，1 年有效。
+
+> 背景（2026-10 起的变化）：Apple 收紧 GrandSlam 登录，公开 anisette 服务的客户端身份对不上就会被拒，
+> 表现为 `-80045` / `-22411` / 10054。所以「换 anisette 端点」和「换网络」这两条比换工具更有效。
 
 ---
 
