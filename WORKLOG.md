@@ -871,3 +871,38 @@ CODE_SIGNING_ALLOWED=NO` 编 Release，`Payload/` 打包 zip，再 `scripts/ci_p
 ow/commitSection/errorSection；②Array(parsed.enumerated()) 在 ForEach 里被推成 NSArray 初始化（missing argument label '_immutableCocoaArray:'）→ 直接 ForEach(parsed)，并给 ParsedScreenshot 补 Identifiable（let id = UUID()）。
 
 **结果**：swift-tests-ok（run 49122430727，编译 + 26 项测试全绿）。ipa（run 49123094205，sha 058c301）产出 **4,756,468 B / sha256 01ba58f4dd7a80c76bb469d85da433cd878e7cfe160b8336c8b8b3ea3e8b58bd**，解包确认含 Frameworks/llama.framework/llama 与 kb/ 九份（含 kb_classify.json），UIFileSharingEnabled / LSSupportsOpeningDocumentsInPlace 都在。
+
+## 19. 12-14：v1.4–v1.7 迭代，然后暂停（决定转云端 / 连电脑）
+
+**大王这一天反馈的三类毛病**
+1. 消息页不是微信那样「先选人、再进对话页」（而是直接一页聊天）；
+2. 发完消息键盘退不掉；聊天页打字发不出去 / 复制消息发不出去；
+3. 朋友圈只把截图 OCR 当正文发出去（绿气泡是 OCR 串、不是图）、分析词是「不难/公园」这种噪声、AI 气口像在接话不是分析；
+4. 最后一条总评：「模型能力还需优化，回复和分析能力太差」。
+
+**这一天的修复（都在 1ee8677 之前，已推 origin main）**
+- **v1.4（选人列表）**：新 `Sources/UI/ContactsView.swift`（通讯录 = 女生列表，点进 `ProfileView`）；`ChatListView.swift` 新建（消息 tab = 会话列表，点进 `ChatView`）；`RootView` 把消息 tab 的根从 `ChatView` 换成 `ChatListView`，并把 `.navigationTitle("消息")` 挂上；`NewsView` 旧占位删除。
+- **v1.5（掉引擎 + 截图气泡）**：`ModelManager` 加 `lastLoadedURL` / `reloadIfNeeded() async -> Bool`（回前台或发现 `isMock` 时按上次路径重载）；`ChatCoachApp` 的 `.active` 分支调它；`ChatStore.generateCandidates` / `draftThree` 开头若 `isMock` 先重载，仍 mock 就 toast「模型还没加载：设置 → 本地模型 点「加载」」不再出占位句；`DiscoverView` 的 `Entry` 加 `image: UIImage?`，有图时气泡渲染 `Image(uiImage:)` 而不是 OCR 文字；`MomentsAnalyzer` 加 `noiseWords`（不难/感受/置顶/月/年…）与 `clean()`。产出 ipa v1.5：`local\build\QGChatCoach-v1.5.ipa` **4,812,734 B**，sha256 `3503ebfc91ad643ffa7fef0c96858feff15247d3331fc2e7fc9ef772a2e0835c`（run 49294995738 / sha c754e47）。
+- **v1.6（短句专路）**：她的句子没有实词时（在吗 / 人呢 / 嗯）`anchor_block` 原来返回空串，提示词没给任何方向 → 3B 只会反问（「在干嘛呢？」「我们找地方坐坐吧？」）然后被 overlap 判定全毙、掉兜底。`render_prompt.anchor_block` 空词时改返回一段「三档各该做什么 + 不许提问」；`gen_pipeline` 加 `NO_WORD_MUST` / `no_word_must(band)`、`_ok_reply(..., need_overlap=False)`、`need_overlap = bool(words)`；Swift `PromptAssembler.anchorBlock` / `GenerationPipeline.noWordMust` 同步。
+- **v1.7（朋友圈分析交给模型）**：`PromptText.momentsPrompt(_:)` 出四字段 JSON 契约；`LlamaCppEngine` 加 `momentsGrammar`（含 list 数组语法），按提示词里有没有 `"mood"` 选语法；`MomentsAnalyzer.merge(model:into:)` 把模型的 mood/topics/avoid/advice 合进规则版（模型字段空/占位就保留规则版）；`ChatStore.analyzeMoments` 改 `async`，模型不可用或输出废了回退规则版；`DiscoverView.submit` 改 `await`。
+- **v1.7b（带问号的档也算不合格）**：`gen_pipeline` 的主循环判定加上 `has_q = re.search(r"[?？]", band_txt)`，Swift `GenerationPipeline` 加 `hasQuestion`，原来只有「软问句（吗/呢/吧 结尾）」才触发重写，带 `？` 的句子（3B 的主力毛病）直接放行 → 现在也触发重写。
+- 提交：`f053e85`（v1.6）→ `2e47861`（v1.7）→ `1ee8677`（v1.7b）。**v1.7b 的 ipa 没等到**：GitHub macOS runner 排队，前面一版（f053e85）的 swift-tests 与 ipa 两个 job 排队 15 分钟后被 cancel（`runner_name` 为空 ⇒ 一直没分配到机器，不是编译失败）。
+
+**实测记录：3B 的天花板（`local\_probe_natural.py` / `_probe_short.py` 输出在同名 .txt）**
+- 短句「人呢」修复前：steady「在看书呢，你最近读了什么书？」push「我们找个咖啡馆坐坐吧？」pull_back「我在整理我的书桌，一会就抽空了」。
+- 加「说人话 / 不许拿喝茶咖啡看电影凑 push」两条规则后：steady「人在看书，你呢？」push「咱们去把咖啡买来」pull_back「我在整理东西，一会儿再聊」——没本质变化。
+- 问号档加上判定后：「在吗」fixed=2 →「我在听你说话 / 咱们去喝杯茶 / 刚有事，一会我再回你」——不再是问句，但仍是平铺套话。
+- 朋友圈分析用 3B 读 OCR 串：`{"mood":"旅行和音乐的话题","topics":["王嘉尔的票","梦之蓝青奥体育公园","南京","白了"],"avoid":["别碰"],"advice":"不妨聊聊你抢到王嘉尔票的心情…"}` —— 话题读得出来，mood/avoid/advice 机械（`avoid` 常只回「别碰」，已在 merge 里滤掉）。
+- **结论**：3B 改提示词能修硬伤（问句、兜底、噪声词），但「口语感 + 话题感」撬不动，这是模型量级的上限。
+
+**大王的决定（12-14 晚，原话：「暂停任务，整理日志，记录：放弃手机本地，转公用模型或手机连电脑」）**
+- **停止方向**：手机内置本地 3B 推理（llama.cpp + gguf）不再是主路线。
+- **新方向（二选一，尚未定）**：
+  - **A 手机连电脑**：电脑（家里 Windows 机）跑 llama-server + 7B 或更大，手机同一个 wifi 发请求取三条；电脑不在线时回退现有本地 3B。要加：设置里的「电脑地址」、手机端 HTTP 客户端、超时/回落。参考：`local\bin\mingw64\bin\llama-server.exe` 已存在，`scripts\run_local_eval.py` 里的 `ask`/`ask_reply` 是现成的请求形状（`/v1/chat/completions`、`response_format: json_schema`、`max_tokens`、`temperature`）。
+  - **B 公用模型 API**：走公网服务（要 key、要联网、可能要钱）。
+- **待办清单见 HANDOFF §10；新对话先读 HANDOFF.md。**
+
+**当前仓库状态（暂停时）**
+- origin/main = `1ee8677`（v1.7b）；本地无未提交改动（`local/` 不入库）。CI：run 49326518570 排队中（sha 1ee8677），run 49325346325（sha 2e47861）也排队；API 可读（`local\gh_token.txt` 的 token 能查 `/actions/runs`，不能 cancel），但 `git fetch ipa` 才是取产物的路。
+- 手上可用 ipa：**v1.5**（`local\build\QGChatCoach-v1.5.ipa`，4,812,734 B）—— 已含选人列表、键盘修复前的问题仍在、短句/问号修复不含。
+- 新写但没用的探针：`local\_probe_moments.py`、`local\_probe_natural.py`、`local\_probe_short.py`（都留，能重跑）。
