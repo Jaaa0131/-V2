@@ -61,7 +61,7 @@ enum PromptAssembler {
         var parts = [
             sys,
             herText.isEmpty ? "" : "<her>\n\(herText)\n</her>",
-            anchors.isEmpty ? "" : anchorBlock(anchors),
+            her.isEmpty ? "" : anchorBlock(anchors),
             caseWrapped,
             "<method>\n\(method)\n</method>",
             failBlock.isEmpty ? "" : "<watch>\n\(failBlock)\n</watch>",
@@ -102,7 +102,15 @@ enum PromptAssembler {
 
     /// `<anchor>`：她这句里能直接接住的实词。三个档各要落到其中一个。
     static func anchorBlock(_ words: [String]) -> String {
-        """
+        if words.isEmpty {
+            // 短句（在吗 / 人呢 / 嗯）：没有实词可接。再叫它「落到她这句的事上」只会得到一句反问。
+            return """
+            <anchor>
+            她这句里没有能接住的实词（是叫人 / 应声 / 催一下）。三档都不许提问（不许带问号，也不许用「吗」「呢」「吧」收尾）：steady 应声并交代你此刻在做什么；push 说一个具体的下一步动作；pull_back 说你此刻抽不开身、什么时候再找她。
+            </anchor>
+            """
+        }
+        return """
         <anchor>
         她这句里能直接接住的实词：\(words.joined(separator: " / "))
         steady 必须至少用到其中一个，用她原本的意思（原词，或直接指着同一件事），不许换个说法绕开；push / pull_back 也各要有一个词落在这些词上。

@@ -42,6 +42,8 @@ enum GenerationPipeline {
         } ?? []
         let anchorResult = AnchorExtractor.anchors(her, k: max(1, anchorsK), hits: hits, index: index)
         let words = anchorResult.words
+        // 她这句没有实词（在吗 / 人呢）：没有可贴的内容，别用 overlap 卡死重写结果
+        let needOverlap = !words.isEmpty
 
         let prompt = PromptAssembler.build(report: report, record: record, snippets: snippets,
                                            her: her, anchors: words)
@@ -82,7 +84,8 @@ enum GenerationPipeline {
             }
 
             // 2) 软问句 / 没贴住内容：同一温度重写一次
-            if ReplyMetrics.isSoftQuestion(txt) || !ReplyMetrics.contentOverlap(reply: txt, her: her),
+            if ReplyMetrics.isSoftQuestion(txt)
+                || (needOverlap && !ReplyMetrics.contentOverlap(reply: txt, her: her)),
                sendsLeft > 0 {
                 let p = repairPrompt(her: her, band: band, words: words, record: record,
                                      softq: ReplyMetrics.isSoftQuestion(txt))
@@ -114,12 +117,22 @@ enum GenerationPipeline {
                      anchors: words, parsedFirstPass: parsedOpt != nil)
     }
 
+    // MARK: - 短句无实词时，三档各自该做什么（对应 gen_pipeline.NO_WORD_MUST）
+
+    static func noWordMust(_ band: String) -> String {
+        switch band {
+        case "steady": return "她这句只是叫你 / 应声，没有实事：应声并交代你此刻在做什么"
+        case "push": return "她这句只是叫你 / 应声，没有实事：说一个具体、现在就能做的下一步动作"
+        default: return "她这句只是叫你 / 应声，没有实事：说你此刻抽不开身、什么时候再找她"
+        }
+    }
+
     // MARK: - 重写提示词（对应 gen_pipeline.repair_prompt / repair_prompt_echo）
 
     static func repairPrompt(her: String, band: String, words: [String],
                              record: [String], softq: Bool) -> String {
         let must = words.isEmpty
-            ? "必须落到她这句说的那件事上"
+            ? noWordMust(band)
             : "必须出现「\(words.joined(separator: " / "))」里的至少一个词（用它的本来意思）"
         let softqLine = softq
             ? "刚才写成问句了：这一句必须是陈述句，句尾不许出现「吗」「呢」「吧」。"
@@ -140,7 +153,7 @@ enum GenerationPipeline {
                                  record: [String]) -> String {
         let cleaned = record.filter { !$0.hasPrefix("她：\(her)") }.suffix(6)
         let must = words.isEmpty
-            ? "必须落到她这句说的那件事上"
+            ? noWordMust(band)
             : "必须出现「\(words.joined(separator: " / "))」里的至少一个词（用它的本来意思，换个角度说同一件事）"
         let task = """
         <task>她刚刚说的那句用到的词是：\(words.isEmpty ? "（无明显实词）" : words.joined(separator: " / "))。写 \(band) 这一档：\(PromptText.bandBrief[band] ?? "")。\(must)。≤40 字，一句完整的话，不许提问。不要重复她那个词本身，用同一件事的另一面接住。</task>

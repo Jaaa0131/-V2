@@ -53,7 +53,7 @@ def rule_fallback(band: str, her: str, words: list[str]) -> str:
 def repair_prompt(her: str, band: str, words: list[str], record: list[str],
                   softq: bool = False) -> str:
     """带抓手重写一档：不是「再写一次」，是把必须落到的东西钉死。"""
-    must = ("必须出现「%s」里的至少一个词（用它的本来意思）" % "」或「".join(words)) if words else "必须落到她这句说的那件事上"
+    must = ("必须出现「%s」里的至少一个词（用它的本来意思）" % "」或「".join(words)) if words else no_word_must(band)
     return "\n\n".join([
         EL.REPAIR_SYSTEM,
         "<her>" + her + "</her>",
@@ -67,7 +67,7 @@ def repair_prompt(her: str, band: str, words: list[str], record: list[str],
 
 def repair_prompt_echo(her: str, band: str, words: list[str], record: list[str]) -> str:
     """复读专用重写：不把她那句原文塞回去 —— 模型看到原文就会再抄一遍。"""
-    must = ("必须落到「%s」里的至少一个词上（用它的本来意思）" % "」或「".join(words)) if words else "必须落到她这句说的那件事上"
+    must = ("必须落到「%s」里的至少一个词上（用它的本来意思）" % "」或「".join(words)) if words else no_word_must(band)
     keep = [x for x in record if x.strip().lstrip("- ").strip() != "她：" + her.strip()]
     return "\n\n".join([
         EL.REPAIR_SYSTEM,
@@ -89,11 +89,27 @@ def is_soft_question(txt: str) -> bool:
     return bool(SOFTQ.search(t)) or bool(re.search(r"可以吗|行不行|好不好|要不要|一起吧", t))
 
 
-def _ok_reply(txt: str, her: str) -> bool:
-    """重写产物的四条底线：非空、≤40 字、不带问号、贴住她且没复读、不踩失误。"""
+# 她这句没有实词（在吗 / 人呢 / 嗯）时，三档各自该做什么 —— 没有「那件事」可接，
+# 再写「必须落到她说的那件事上」只会得到一句反问。
+NO_WORD_MUST = {
+    "steady": "她这句只是叫你 / 应声，没有实事：应声并交代你此刻在做什么",
+    "push": "她这句只是叫你 / 应声，没有实事：说一个具体、现在就能做的下一步动作",
+    "pull_back": "她这句只是叫你 / 应声，没有实事：说你此刻抽不开身、什么时候再找她",
+}
+
+
+def no_word_must(band: str) -> str:
+    return NO_WORD_MUST.get(band, "她这句只是叫你 / 应声，没有实事：把这一档该有的意思说成一句陈述句")
+
+
+def _ok_reply(txt: str, her: str, need_overlap: bool = True) -> bool:
+    """重写产物的四条底线：非空、≤40 字、不带问号、贴住她且没复读、不踩失误。
+    need_overlap=False：她这句没有实词（在吗 / 人呢），没有可贴的内容，跳过这条判定。"""
     if not txt or len(EL.CJK.findall(txt)) > 40 or re.search(r"[?？]", txt):
         return False
-    if not EL.content_overlap(txt, her) or EL.echoes_her(txt, her) or EL._has_mistake(txt):
+    if need_overlap and not EL.content_overlap(txt, her):
+        return False
+    if EL.echoes_her(txt, her) or EL._has_mistake(txt):
         return False
     if is_soft_question(txt):
         return False
@@ -123,6 +139,7 @@ def generate(her: str, record: list[str], cfg, send: Callable,
     if not cfg.repair:
         return res
 
+    need_overlap = bool(words)          # 她这句没有实词 -> 没有可贴的东西，别用 overlap 卡死
     sender = send_one or send          # 重写只写一句话，必须走单键 schema
     fixed, extra = {}, 0.0
     budget = {"left": MAX_REPAIR_GENS}   # 重写总量上限：一条最坏 3 档 × 2 次 = 6 次生成，
@@ -134,7 +151,7 @@ def generate(her: str, record: list[str], cfg, send: Callable,
             continue
         echo = EL._same_as_her(band_txt, her)
         softq = is_soft_question(band_txt)
-        if EL.content_overlap(band_txt, her) and not echo and not softq:
+        if (EL.content_overlap(band_txt, her) or not need_overlap) and not echo and not softq:
             continue
         if echo:
             # 复读档：升温再写一次（低温柔性下 3B 只会再抄一遍）
@@ -148,7 +165,7 @@ def generate(her: str, record: list[str], cfg, send: Callable,
                 extra += c
                 cand = (EL.extract_json(raw) or {}).get("reply", "") if isinstance(EL.extract_json(raw), dict) else ""
                 cand = (cand or "").strip()
-                if _ok_reply(cand, her):
+                if _ok_reply(cand, her, need_overlap):
                     txt = cand
                     break
         else:
@@ -158,13 +175,13 @@ def generate(her: str, record: list[str], cfg, send: Callable,
             extra += c
             cand = (EL.extract_json(raw) or {}).get("reply", "") if isinstance(EL.extract_json(raw), dict) else ""
             cand = (cand or "").strip()
-            txt = cand if _ok_reply(cand, her) else ""
+            txt = cand if _ok_reply(cand, her, need_overlap) else ""
         if txt:
             fixed[band] = txt
 
     res["fixed"] = len(fixed)
     res["attempts"] = sum(1 for b in BANDS
-                          if not EL.content_overlap(_band_text(got, b), her)
+                          if not (EL.content_overlap(_band_text(got, b), her) or not need_overlap)
                           or EL.echoes_her(_band_text(got, b), her)
                           or is_soft_question(_band_text(got, b)))
 

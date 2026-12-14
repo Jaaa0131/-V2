@@ -76,7 +76,12 @@ def anchor_block(her_text: str, k: int = 3, hits: list | None = None) -> str:
     res = R.anchors(her_text, k=k, hits=hits)
     words = res["words"]
     if not words:
-        return ""
+        # 短句（在吗 / 人呢 / 嗯）：没有实词可接，别再叫模型「落到她这句的事上」——
+        # 它只会反问（「在干嘛呢？」）或套话。这里直接给三档各自该做的事。
+        return ("<anchor>\n她这句里没有能接住的实词（是叫人 / 应声 / 催一下）。"
+                "三档都不许提问（不许带问号，也不许用「吗」「呢」「吧」收尾）："
+                "steady 应声并交代你此刻在做什么；push 说一个具体的下一步动作；"
+                "pull_back 说你此刻抽不开身、什么时候再找她。\n</anchor>")
     return ("<anchor>\n她这句里能直接接住的实词：" + " / ".join(words) +
             "\nsteady 必须至少用到其中一个，用她原本的意思（原词，或直接指着同一件事），"
             "不许换个说法绕开；push / pull_back 也各要有一个词落在这些词上。\n</anchor>")
