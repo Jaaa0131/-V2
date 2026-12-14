@@ -253,6 +253,12 @@ final class ChatStore: ObservableObject {
         return Array(draft.replies.prefix(3))
     }
 
+    /// 朋友圈内容 → 情绪 / 可聊点 / 别碰 / 建议（纯规则，不调模型）
+    func analyzeMoments(_ text: String) -> MomentsAnalysis {
+        let anchorResult = AnchorExtractor.anchors(text, k: 6, index: pairIndex)
+        return MomentsAnalyzer.analyze(text, anchors: anchorResult.words)
+    }
+
     var catalog: ClassifyCatalog? { classify }
 }
 

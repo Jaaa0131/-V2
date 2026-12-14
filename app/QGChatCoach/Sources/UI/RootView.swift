@@ -8,10 +8,7 @@ struct RootView: View {
     var body: some View {
         TabView(selection: $tab) {
             NavigationStack {
-                ChatView()
-                    .navigationDestination(for: UUID.self) { id in
-                        ProfileView(girlID: id)
-                    }
+                MessagesListView()
             }
             .tabItem { Label("消息", systemImage: "bubble.left.fill") }
             .tag(0)

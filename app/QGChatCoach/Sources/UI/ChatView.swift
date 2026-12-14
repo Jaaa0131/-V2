@@ -11,6 +11,9 @@ struct ChatView: View {
     @FocusState private var focused: Bool
 
     private var girl: GirlProfile? { store.currentGirl }
+    private var draftEmpty: Bool {
+        store.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -49,6 +52,7 @@ struct ChatView: View {
                         withAnimation { proxy.scrollTo(last.id, anchor: .bottom) }
                     }
                 }
+                .scrollDismissesKeyboard(.interactively)
             }
             .background(Theme.bg)
 
@@ -79,6 +83,10 @@ struct ChatView: View {
                 } label: {
                     Image(systemName: "person.crop.circle")
                 }
+            }
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("完成") { focused = false }
             }
         }
         .sheet(item: $store.analysisFor) { msg in
@@ -129,12 +137,30 @@ struct ChatView: View {
                     .font(.system(size: 15))
                     .submitLabel(.send)
                     .onSubmit { submit() }
-                Button {
-                    Task { await pasteFromClipboard() }
-                } label: {
-                    Image(systemName: "doc.on.clipboard")
-                        .font(.system(size: 16))
-                        .foregroundStyle(Theme.sub)
+                    .onChange(of: store.draft) { _, new in
+                        if new.contains("\n") {
+                            store.draft = new.replacingOccurrences(of: "\n", with: "")
+                            submit()
+                        }
+                    }
+                if draftEmpty {
+                    Button {
+                        Task { await pasteFromClipboard() }
+                    } label: {
+                        Image(systemName: "doc.on.clipboard")
+                            .font(.system(size: 16))
+                            .foregroundStyle(Theme.sub)
+                    }
+                } else {
+                    Button {
+                        submit()
+                    } label: {
+                        Text("发送")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 12).padding(.vertical, 6)
+                            .background(Theme.green, in: RoundedRectangle(cornerRadius: 6))
+                    }
                 }
             }
             .padding(.horizontal, 10).padding(.vertical, 8)
@@ -163,9 +189,17 @@ struct ChatView: View {
     private func submit() {
         let text = store.draft
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
-        focused = false
+        dismissKeyboard()
         store.draft = ""
         Task { await store.receiveHerText(text) }
+    }
+
+    private func dismissKeyboard() {
+        focused = false
+        #if canImport(UIKit)
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder),
+                                        to: nil, from: nil, for: nil)
+        #endif
     }
 
     private func pasteFromClipboard() async {
@@ -236,13 +270,14 @@ struct MessageRow: View {
 
 struct Avatar: View {
     let name: String
+    var size: CGFloat = 36
     var body: some View {
         RoundedRectangle(cornerRadius: 5)
             .fill(Theme.avatarColor(name))
-            .frame(width: 36, height: 36)
+            .frame(width: size, height: size)
             .overlay(
                 Text(String(name.prefix(1)))
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.system(size: size * 0.45, weight: .semibold))
                     .foregroundStyle(.white)
             )
     }

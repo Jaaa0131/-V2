@@ -9,8 +9,8 @@ struct ContactsView: View {
     var body: some View {
         List {
             ForEach(store.profiles.sortedGirls()) { g in
-                Button {
-                    store.select(g.id)
+                NavigationLink {
+                    ProfileView(girlID: g.id)
                 } label: {
                     HStack(spacing: 12) {
                         RoundedRectangle(cornerRadius: 8)
@@ -45,7 +45,6 @@ struct ContactsView: View {
                         }
                     }
                 }
-                .buttonStyle(.plain)
                 .swipeActions {
                     Button(role: .destructive) {
                         store.profiles.removeGirl(g.id)
