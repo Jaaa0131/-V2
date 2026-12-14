@@ -1,0 +1,7 @@
+xcframework OK
+total 0
+drwxr-xr-x   3 runner  staff    96 Dec 12 11:45 .
+drwxr-xr-x  63 runner  staff  2016 Dec 14 11:29 ..
+drwxr-xr-x   5 runner  staff   160 Dec 12 11:45 llama.xcframework
+217M	/Users/runner/work/-V2/-V2/llama.cpp/build-apple
+e1d0e16 ci : add missing final newline to build-cuda-ubuntu.yml (#34682)
