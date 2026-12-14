@@ -19,7 +19,10 @@ struct ChatCoachApp: App {
             // 进后台才卸模型：jetsam 不会等你保存状态。
             // 生成中绝不卸 —— unload 会 queue.sync 等解码线程，主线程跟着卡住（看门狗直接杀）。
             if phase == .background, !store.generating { store.models.unload() }
-            if phase == .active { store.models.refresh() }
+            if phase == .active {
+                store.models.refresh()
+                Task { _ = await store.models.reloadIfNeeded() }
+            }
         }
     }
 }

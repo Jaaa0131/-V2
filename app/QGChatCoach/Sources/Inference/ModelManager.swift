@@ -26,8 +26,26 @@ final class ModelManager: ObservableObject {
     @Published var longContextMode = false
 
     private var engine: LLMEngine = MockEngine()
+    /// 上次成功加载的模型 —— 回前台自动重载，不再掉回占位引擎
+    private var lastLoadedURL: URL?
 
     var current: LLMEngine { engine }
+
+    /// 进前台 / 生成前调用：没有真引擎就把上次那个模型重新装回来。
+    /// 2026-12-14 真机教训：去微信复制一条再回来，进后台已卸模型，
+    /// 回来只 refresh 不重载 → engine 掉回 MockEngine → 三条回复全是占位模板句。
+    @discardableResult
+    func reloadIfNeeded() async -> Bool {
+        if !engine.isMock && engine.isLoaded { return true }
+        guard let url = lastLoadedURL ?? installed.first?.url,
+              let f = installed.first(where: { $0.url == url }) else {
+            QLog.step("reload 跳过：没有可用模型")
+            return false
+        }
+        QLog.step("reload 开始 \(f.id)")
+        await load(f)
+        return !engine.isMock
+    }
 
     private var modelsDir: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -84,6 +102,7 @@ final class ModelManager: ObservableObject {
             }
             engine = real
             active = file
+            lastLoadedURL = file.url
             engineStatus = "已加载 \(file.id)"
             QLog.step("load 成功 ctx=\(config.nCtx) gpu=\(config.nGpuLayers) 余量=\(QLog.memGB())GB")
 

@@ -35,21 +35,45 @@ enum MomentsAnalyzer {
          "吃的：问哪家店、什么口味，比「好吃吗」接得住"),
         (["健身", "跑步", "瑜伽", "游泳", "撸铁", "打球"],
          "运动：问她练什么、在哪练，别评价身材"),
-        (["电影", "剧", "书", "音乐", "演唱会", "展览", "话剧"],
-         "在看的东西：问她最近追的那一部，别说教"),
+        (["电影", "剧", "书", "音乐", "演唱会", "展览", "话剧", "音乐节", "巡演"],
+         "演出 / 展览：问她抢票难不难、最近还想看谁的现场"),
+        (["城市", "码头", "公园", "地标", "老街", "博物馆", "打卡"],
+         "她去过的地方：问那座城哪最好逛、吃了什么"),
         (["朋友", "闺蜜", "聚会", "生日", "约"],
          "她身边的事：顺口问那天谁去了、玩到几点"),
         (["失眠", "睡", "熬夜", "睡不着"],
          "作息：一句关心就够，别连环追问")
     ]
 
+    /// 抽出来的词里这些不算可聊点（语气词、朋友圈界面字样、时间词）
+    private static let noiseWords: Set<String> = [
+        "不难", "感受", "置顶", "月", "年", "今天", "昨天", "朋友", "自己", "感觉",
+        "真的", "一点", "还是", "已经", "因为", "所以", "但是", "然后", "这样", "那样",
+        "时候", "现在", "知道", "觉得", "有点", "其实", "这个", "那个"
+    ]
+
     static func analyze(_ text: String, anchors: [String]) -> MomentsAnalysis {
         var out = MomentsAnalysis()
-        out.keywords = anchors
+        let cleaned = clean(anchors)
+        out.keywords = cleaned
         out.mood = moodLabel(for: text)
-        out.topics = topics(for: text, anchors: anchors)
+        out.topics = topics(for: text, anchors: cleaned)
         out.avoid = avoidList(for: text)
         out.advice = advice(topics: out.topics)
+        return out
+    }
+
+    /// 截图 OCR 出来的词一半是界面字和时间，先脏：
+    /// 单字、数字/字母混杂、语气词一律不算可聊点。
+    private static func clean(_ anchors: [String]) -> [String] {
+        var out: [String] = []
+        for w in anchors {
+            if w.count < 2 { continue }
+            if noiseWords.contains(w) { continue }
+            if w.contains(where: { $0.isNumber || $0.isASCII }) { continue }
+            if out.contains(w) { continue }
+            out.append(w)
+        }
         return out
     }
 

@@ -37,6 +37,8 @@ struct DiscoverView: View {
         let id = UUID()
         let side: MessageSide
         let text: String
+        /// 截图原图 —— 气泡里显示这张图本身，OCR 文字只拿来分析
+        var image: UIImage? = nil
         var lines: [String] = []
         var note: String = ""
         var analysis: MomentsAnalysis? = nil
@@ -150,12 +152,21 @@ struct DiscoverView: View {
                     .background(Theme.green, in: RoundedRectangle(cornerRadius: 5))
             }
             VStack(alignment: .leading, spacing: 8) {
-                Text(e.text)
-                    .font(.system(size: 15))
-                    .foregroundStyle(e.side == .me ? .white : Theme.text)
-                    .padding(.horizontal, 10).padding(.vertical, 8)
-                    .background(e.side == .me ? Theme.bubbleMe : Theme.cell,
-                                in: RoundedRectangle(cornerRadius: 8))
+                if let img = e.image {
+                    Image(uiImage: img)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: 170, maxHeight: 260)
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.line, lineWidth: 0.5))
+                } else {
+                    Text(e.text)
+                        .font(.system(size: 15))
+                        .foregroundStyle(e.side == .me ? .white : Theme.text)
+                        .padding(.horizontal, 10).padding(.vertical, 8)
+                        .background(e.side == .me ? Theme.bubbleMe : Theme.cell,
+                                    in: RoundedRectangle(cornerRadius: 8))
+                }
 
                 if let a = e.analysis {
                     analysisCard(a)
@@ -268,16 +279,24 @@ struct DiscoverView: View {
     private func loadImageText(_ img: UIImage) async throws {
         let lines = try await ScreenshotOCR.lines(in: img)
         let text = lines.map(\.text).joined(separator: " ")
-        await MainActor.run {
-            if !text.isEmpty { input = text }
-        }
+        await submit(text: text, image: img)
     }
 
     private func send() async {
         let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, !busy else { return }
+        guard !text.isEmpty else { return }
         input = ""
-        log.append(Entry(side: .me, text: text))
+        await submit(text: text, image: nil)
+    }
+
+    /// 文字与截图走同一条路：气泡里是原图（有图时），分析用的是 OCR 文字。
+    private func submit(text: String, image: UIImage?) async {
+        guard !busy else { return }
+        log.append(Entry(side: .me, text: text, image: image))
+        if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            log.append(Entry(side: .her, text: "这张截图没读出文字，换一张清晰点的再试。"))
+            return
+        }
         busy = true
         defer { busy = false }
 

@@ -134,6 +134,11 @@ final class ChatStore: ObservableObject {
 
     func generateCandidates(for message: ChatMessage?) async {
         guard let kb, let message, let girlID = currentGirlID else { return }
+        if models.current.isMock { _ = await models.reloadIfNeeded() }
+        guard !models.current.isMock else {
+            toast = "模型还没加载：设置 → 本地模型 点「加载」"
+            return
+        }
         generating = true
         defer { generating = false }
 
@@ -235,6 +240,11 @@ final class ChatStore: ObservableObject {
 
     /// 给定报告，只做「三条回复」这一步（发现页复用同一条生成链）
     func draftThree(her: String, report: CoachReport) async -> [String] {
+        if models.current.isMock { _ = await models.reloadIfNeeded() }
+        guard !models.current.isMock else {
+            toast = "模型还没加载：设置 → 本地模型 点「加载」"
+            return []
+        }
         let snippets = retriever?.retrieve(her) ?? []
         let config = models.longContextMode ? GenerationConfig.profileB : .profileA
         let index = pairIndex
