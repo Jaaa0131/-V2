@@ -121,4 +121,49 @@ enum MomentsAnalyzer {
         }
         return "先挑一个你最熟的聊点问一句具体的；聊得动再往下，别一条朋友圈连开三个话题。"
     }
+
+    /// 模型给出的四字段接进规则版：模型非空就用它，空/占位的字段保留规则版。
+    /// 3B 的 mood 偶尔写成话题名、avoid 偶尔只回「别碰」，这些都不收。
+    static func merge(model obj: [String: Any], into rule: MomentsAnalysis) -> MomentsAnalysis? {
+        var out = rule
+        var used = false
+        func text(_ v: Any?) -> String {
+            (v as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        }
+        func list(_ v: Any?, max: Int, limit: Int) -> [String] {
+            let arr = (v as? [Any])?.compactMap { $0 as? String } ?? []
+            var res: [String] = []
+            for raw in arr {
+                let s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+                if s.isEmpty || s.count > max { continue }
+                if s == "别碰" || s == "无" || s == "暂无" { continue }
+                if res.contains(s) { continue }
+                res.append(s)
+                if res.count >= limit { break }
+            }
+            return res
+        }
+
+        let mood = text(obj["mood"])
+        if mood.count <= 14 && !mood.isEmpty && !["别碰", "无", "中性"].contains(mood) {
+            out.mood = mood
+            used = true
+        }
+        let topics = list(obj["topics"], max: 26, limit: 3)
+        if !topics.isEmpty {
+            out.topics = topics
+            used = true
+        }
+        let avoid = list(obj["avoid"], max: 30, limit: 2)
+        if !avoid.isEmpty {
+            out.avoid = avoid
+            used = true
+        }
+        let adv = text(obj["advice"])
+        if adv.count >= 4 && adv.count <= 60 {
+            out.advice = adv
+            used = true
+        }
+        return used ? out : nil
+    }
 }

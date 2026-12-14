@@ -308,7 +308,7 @@ struct DiscoverView: View {
                 log.append(Entry(side: .her, text: "知识库里没找到这一段，换个说法再问一次。"))
             }
         case .moments:
-            let a = store.analyzeMoments(text)
+            let a = await store.analyzeMoments(text)
             log.append(Entry(side: .her, text: "读完了。", analysis: a))
         case .icebreak:
             guard let rep = store.analyze(text) else {

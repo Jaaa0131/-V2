@@ -178,7 +178,14 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
         // 锁错就会互相打架（Python 侧 2026-12-12 就是这么废掉 119 次重写的：
         // 提示词要单键、解码器逼三键，输出变成 `她委屈哭了呢。'}ofirefoxuserchema={`)。
         // 判据就是提示词里的 JSON 契约本身，比传一个额外开关更不容易接错。
-        let grammar = prompt.contains(#"{"reply""#) ? Self.replyGrammar : Self.jsonGrammar
+        let grammar: String
+        if prompt.contains(#"{"reply""#) {
+            grammar = Self.replyGrammar
+        } else if prompt.contains(#""mood""#) {
+            grammar = Self.momentsGrammar
+        } else {
+            grammar = Self.jsonGrammar
+        }
         grammar.withCString { g in
             llama_sampler_chain_add(chain, llama_sampler_init_grammar(vocab, g, "root"))
         }
@@ -273,6 +280,16 @@ final class LlamaCppEngine: LLMEngine, @unchecked Sendable {
     /// 只认三个键、固定顺序、值必须是字符串 —— 与 run_local_eval.py 的 json_schema 等价。
     private static let jsonGrammar = #"""
     root ::= "{" ws dq "steady" dq ws ":" ws str ws "," ws dq "push" dq ws ":" ws str ws "," ws dq "pull_back" dq ws ":" ws str ws "}"
+    ws ::= [ \t\n]*
+    dq ::= "\""
+    str ::= "\"" char* "\""
+    char ::= [^"\\\x00-\x1F\x7F] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F])
+    """#
+
+    /// 朋友圈分析：{"mood","topics":[],"avoid":[],"advice"} —— 提示词里出现 "mood" 键时用它。
+    private static let momentsGrammar = #"""
+    root ::= "{" ws dq "mood" dq ws ":" ws str ws "," ws dq "topics" dq ws ":" ws list ws "," ws dq "avoid" dq ws ":" ws list ws "," ws dq "advice" dq ws ":" ws str ws "}"
+    list ::= "[" ws "]" | "[" ws str (ws "," ws str)* ws "]"
     ws ::= [ \t\n]*
     dq ::= "\""
     str ::= "\"" char* "\""

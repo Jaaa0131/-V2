@@ -263,10 +263,27 @@ final class ChatStore: ObservableObject {
         return Array(draft.replies.prefix(3))
     }
 
-    /// 朋友圈内容 → 情绪 / 可聊点 / 别碰 / 建议（纯规则，不调模型）
-    func analyzeMoments(_ text: String) -> MomentsAnalysis {
+    /// 朋友圈内容 → 情绪 / 可聊点 / 别碰 / 建议。
+    /// 有模型就由模型读（比关键词表准一截），模型没加载或输出不可用就落回规则版。
+    func analyzeMoments(_ text: String) async -> MomentsAnalysis {
         let anchorResult = AnchorExtractor.anchors(text, k: 6, index: pairIndex)
-        return MomentsAnalyzer.analyze(text, anchors: anchorResult.words)
+        let rule = MomentsAnalyzer.analyze(text, anchors: anchorResult.words)
+        if models.current.isMock {
+            _ = await models.reloadIfNeeded()
+        }
+        let engine = models.current
+        guard !engine.isMock else { return rule }
+        do {
+            let raw = try await engine.generate(prompt: PromptText.momentsPrompt(text),
+                                                maxTokens: 180, temperature: 0.3, onToken: nil)
+            if let obj = ReplyMetrics.extractObject(raw),
+               let merged = MomentsAnalyzer.merge(model: obj, into: rule) {
+                return merged
+            }
+        } catch {
+            // 模型这一步失败不回退整条链路，规则版照样给出结果
+        }
+        return rule
     }
 
     var catalog: ClassifyCatalog? { classify }
