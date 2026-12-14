@@ -151,7 +151,8 @@ def generate(her: str, record: list[str], cfg, send: Callable,
             continue
         echo = EL._same_as_her(band_txt, her)
         softq = is_soft_question(band_txt)
-        if (EL.content_overlap(band_txt, her) or not need_overlap) and not echo and not softq:
+        has_q = bool(re.search(r"[?？]", band_txt))     # 带问号的句子不算能发出去的回复
+        if (EL.content_overlap(band_txt, her) or not need_overlap) and not echo and not softq and not has_q:
             continue
         if echo:
             # 复读档：升温再写一次（低温柔性下 3B 只会再抄一遍）

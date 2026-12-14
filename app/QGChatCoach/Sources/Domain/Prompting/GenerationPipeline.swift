@@ -83,16 +83,18 @@ enum GenerationPipeline {
                 }
             }
 
-            // 2) 软问句 / 没贴住内容：同一温度重写一次
-            if ReplyMetrics.isSoftQuestion(txt)
+            // 2) 软问句 / 带问号 / 没贴住内容：同一温度重写一次
+            let hasQuestion = txt.contains("?") || txt.contains("？")
+            if hasQuestion || ReplyMetrics.isSoftQuestion(txt)
                 || (needOverlap && !ReplyMetrics.contentOverlap(reply: txt, her: her)),
                sendsLeft > 0 {
+                let wroteQuestion = hasQuestion || ReplyMetrics.isSoftQuestion(txt)
                 let p = repairPrompt(her: her, band: band, words: words, record: record,
-                                     softq: ReplyMetrics.isSoftQuestion(txt))
+                                     softq: wroteQuestion)
                 let out = await call(p, repairTokens, config.temperature)
                 if let obj = ReplyMetrics.extractObject(out),
                    let cand = ReplyMetrics.vals(obj["reply"]).first, !cand.isEmpty {
-                    let why = ReplyMetrics.isSoftQuestion(txt) ? "写成了问句" : "没贴住她那句"
+                    let why = wroteQuestion ? "写成了问句" : "没贴住她那句"
                     txt = cand
                     repairs.append("\(band)：\(why)，重写一次")
                 }
