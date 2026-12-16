@@ -1,0 +1,5 @@
+389:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/App/ChatStore.swift:175:50: error: cannot convert value of type 'UUID' to expected argument type 'String'
+392:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/App/ChatStore.swift:192:54: error: cannot convert value of type 'UUID' to expected argument type 'String'
+395:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/App/ChatStore.swift:208:38: error: cannot convert value of type 'String' to expected argument type 'UUID'
+799:Testing failed:
+809:The following build commands failed:
