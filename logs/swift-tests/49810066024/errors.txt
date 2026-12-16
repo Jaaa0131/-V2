@@ -1,0 +1,3 @@
+605:/Users/runner/work/-V2/-V2/app/QGChatCoach/Sources/Domain/Prompting/PromptAssembler.swift:64:13: error: value of optional type 'String?' must be unwrapped to refer to member 'isEmpty' of wrapped base type 'String'
+701:Testing failed:
+708:The following build commands failed:
