@@ -197,7 +197,7 @@ final class ChatStore: ObservableObject {
     }
 
     /// 生成完的收尾：回写档案、建三条候选、挂表情包。
-    private func finish(_ replies: [String], to rep: CoachReport, girlID: String,
+    private func finish(_ replies: [String], to rep: CoachReport, girlID: UUID,
                         message: ChatMessage, engineName: String) {
         var rep = rep
         rep.lines = replies
