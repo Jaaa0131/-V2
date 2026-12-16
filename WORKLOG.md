@@ -906,3 +906,17 @@ ow/commitSection/errorSection；②Array(parsed.enumerated()) 在 ForEach 里被
 - origin/main = `1ee8677`（v1.7b）；本地无未提交改动（`local/` 不入库）。CI：run 49326518570 排队中（sha 1ee8677），run 49325346325（sha 2e47861）也排队；API 可读（`local\gh_token.txt` 的 token 能查 `/actions/runs`，不能 cancel），但 `git fetch ipa` 才是取产物的路。
 - 手上可用 ipa：**v1.5**（`local\build\QGChatCoach-v1.5.ipa`，4,812,734 B）—— 已含选人列表、键盘修复前的问题仍在、短句/问号修复不含。
 - 新写但没用的探针：`local\_probe_moments.py`、`local\_probe_natural.py`、`local\_probe_short.py`（都留，能重跑）。
+
+## 20. 云端模型接入（2026-12-16）
+
+大王定方向：**放弃手机本地推理，走云端 API**（B 方案）。给了 DeepSeek key（存 `local/deepseek_key.txt`，不入库）。实测 `POST https://api.deepseek.com/chat/completions`（model `deepseek-chat`）返回正常。
+
+**改了什么**
+- 新 `Sources/Inference/RemoteEngine.swift`：`struct RemoteConfig{enabled, baseURL, apiKey, model, isUsable, load/save}`（UserDefaults key `qg.remote.config`）；`final class RemoteEngine: LLMEngine`（`name="云端 · <model>"`、直接 POST `/chat/completions`、Bearer key、给提示词就返回文本、HTTP 非 200 把服务端消息带进错误）。
+- `ModelManager`：`@Published var remote`、`init()` 里若 `remote.isUsable` 直接换 RemoteEngine、`applyRemote(_:)` 保存并切换；`load(_ file:)` 在云端启用时跳过；`unload()` 对云端直接返回（后台不卸，回前台 `reloadIfNeeded` 也不会掉回 Mock）。
+- `SettingsView`：新「云端模型（推荐）」区 —— 服务地址 / API Key（SecureField）/ 模型名 / 启用开关 / 保存并切换 / 当前引擎行。`onAppear` 把 store 里的 remote 拷进 draft。
+- `scripts/lint_swift_symbols.py`：`strip_noise` 改成字符级扫描（原来的正则把 `https://` 里的 `//` 当行注释，括号计数平白多 1）；白名单加 `SecureField`。
+- 坑：workflow `on.push.paths` 过滤 —— **空提交（无文件改动）不会触发 CI**，所以带 `[ipa]` 的空提交白推了一次；要出包必须真的改一个 app/ 或 scripts/ 下的文件。
+
+**怎么用（大王）**
+设置 → 云端模型 → API Key 粘 `sk-…`（地址 `https://api.deepseek.com`、模型 `deepseek-chat`）→ 开「启用云端模型」→ 点「保存并切换」→ 当前引擎显示「云端 · deepseek-chat」即可。

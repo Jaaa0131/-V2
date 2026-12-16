@@ -61,7 +61,7 @@ enum PromptAssembler {
         var parts = [
             sys,
             herText.isEmpty ? "" : "<her>\n\(herText)\n</her>",
-            her.isEmpty ? "" : anchorBlock(anchors),
+            anchorBlock(anchors),
             caseWrapped,
             "<method>\n\(method)\n</method>",
             failBlock.isEmpty ? "" : "<watch>\n\(failBlock)\n</watch>",
