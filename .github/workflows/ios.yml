@@ -65,7 +65,7 @@ jobs:
     name: llama.cpp 框架
     # 每次都跑，但命中缓存就不重编（约 1–2 分钟）—— 比缓存跨 job 取值可靠，
     # 之后 swift-tests 直接从本次 run 的 artifact 取框架。
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
         with:
@@ -154,7 +154,7 @@ jobs:
   swift-tests:
     name: Swift 单测
     needs: [python-gates, llama-xcframework]
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
 
@@ -276,7 +276,7 @@ jobs:
     # 手动触发，或提交信息里带 [ipa] —— 平时 push 不出包，省 macOS 分钟
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ipa]')
     needs: [python-gates, llama-xcframework]
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
 
