@@ -182,6 +182,42 @@ enum PromptAssembler {
         return out.joined(separator: "\n")
     }
 
+    /// 云端提示词（DeepSeek 等）：自然口语三条，不套本地 3B 的判定 / 重写链。
+    static func cloudPrompt(her: String, record: [String], report: CoachReport?) -> String {
+        let ctx = record.suffix(8).joined(separator: "\n")
+        var hints: [String] = []
+        if let r = report {
+            if let i = r.intents.first { hints.append("\(i.name)：\(i.wants)") }
+            hints.append("阶段 \(r.stage.id) \(r.stage.name)")
+            if let a = r.stage.actions.first { hints.append(a) }
+        }
+        let hintText = hints.isEmpty ? "（无）" : hints.joined(separator: "｜")
+        return """
+        你是中文恋爱聊天教练。看 <context> 里最近的对话，回她刚发的那一句，给三条能直接复制发出去的中文回复。
+
+        <context>
+        \(ctx)
+        </context>
+
+        她刚发：<her>\(her)</her>
+
+        参考判断：\(hintText)
+
+        要求：
+        1. 三条各有分工，真的不一样：
+           - steady：接住她这句（具体回应她说的事，不推进、不掉分）
+           - push：往前半步（具体邀约、调侃、撩她，要自然，不油腻不突兀）
+           - pull_back：降一档热度（说自己的一件事、轻微后撤，但不冷淡、不结束对话）
+        2. 每条 30 字以内，口语，像真人微信会发的话；不要解释，不要引号，不要编号。
+        3. 必须用上她这句里的具体信息（时间/地点/人/事）；她没说过的事实一律不许编。
+        4. 不追问、不查户口、不说教、不用客服腔（不许「我理解」「抱抱」「别难过」「加油」）。
+        5. 更早的话只是背景，只回她最后这句。
+        6. 三条开头不许相同，也不要用「行，」「好，」「嗯，」这类应声词开头；语气是关系里的真人，不是客服，也不是段子手。
+
+        只输出 JSON：{"steady":"...","push":"...","pull_back":"..."}
+        """
+    }
+
     static func clip(_ s: String, _ n: Int) -> String {
         n <= 0 ? "" : (s.count <= n ? s : String(s.prefix(n)) + "…")
     }

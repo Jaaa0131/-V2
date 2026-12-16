@@ -156,6 +156,31 @@ final class ChatStore: ObservableObject {
         let index = pairIndex
         let engineImpl = models.current
 
+        // 云端模型：走自然口语提示词，不套本地 3B 那套硬判定与重写。
+        if models.isRemoteActive {
+            let prompt = PromptAssembler.cloudPrompt(her: rep.lastHer, record: record, report: rep)
+            do {
+                let raw = try await engineImpl.generate(prompt: prompt, maxTokens: 320,
+                                                        temperature: 0.7, onToken: nil)
+                let norm = ReplyMetrics.normKeys(ReplyMetrics.extractObject(raw) ?? [:])
+                let replies = ["steady", "push", "pull_back"].compactMap { k -> String? in
+                    guard let s = norm[k] as? String else { return nil }
+                    let t = s.trimmingCharacters(in: .whitespacesAndNewlines)
+                    return t.isEmpty ? nil : t
+                }
+                guard replies.count == 3 else {
+                    toast = "云端返回缺档：\(raw.prefix(50))"
+                    return
+                }
+                finish(replies, to: rep, girlID: girlID, message: message, engineName: engineImpl.name)
+                return
+            } catch {
+                QLog.step("remote 失败：\(error.localizedDescription)")
+                toast = "云端失败：\(error.localizedDescription)"
+                return
+            }
+        }
+
         let draftResult = await GenerationPipeline.generate(
             her: rep.lastHer, record: record, report: rep, snippets: snippets,
             config: config, index: index,
@@ -164,8 +189,19 @@ final class ChatStore: ObservableObject {
                                               temperature: temperature, onToken: nil)
             })
 
-        rep.lines = draftResult.replies
-        rep.engineName = engineImpl.name
+        finish(draftResult.replies, to: rep, girlID: girlID, message: message,
+               engineName: engineImpl.name)
+        if !draftResult.repairs.isEmpty {
+            toast = draftResult.repairs.joined(separator: "；")
+        }
+    }
+
+    /// 生成完的收尾：回写档案、建三条候选、挂表情包。
+    private func finish(_ replies: [String], to rep: CoachReport, girlID: String,
+                        message: ChatMessage, engineName: String) {
+        var rep = rep
+        rep.lines = replies
+        rep.engineName = engineName
         lastReport = rep
 
         // 分类与阶段回写到档案：这两个是规则算的，不是手填
@@ -178,7 +214,7 @@ final class ChatStore: ObservableObject {
 
         let tones = ["稳", "进", "退"]
         var list: [ReplyCandidate] = []
-        for (i, line) in draftResult.replies.prefix(3).enumerated() {
+        for (i, line) in replies.prefix(3).enumerated() {
             var cand = ReplyCandidate(tone: tones[min(i, 2)], text: line)
             if profiles.settings.allowStickerPick,
                let s = plausibleSticker(stage: rep.stage.id, emotion: rep.intents.first?.code) {
@@ -187,9 +223,6 @@ final class ChatStore: ObservableObject {
             list.append(cand)
         }
         profiles.setCandidates(list, for: message.id)
-        if !draftResult.repairs.isEmpty {
-            toast = draftResult.repairs.joined(separator: "；")
-        }
     }
 
     /// 表情包只在「情绪明确、阶段对得上」时才挂上去；拿不准就不挂，比挂错强
