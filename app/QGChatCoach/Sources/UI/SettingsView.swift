@@ -6,6 +6,7 @@ struct SettingsView: View {
     @EnvironmentObject private var store: ChatStore
     @State private var showingImport = false
     @State private var showingStickers = false
+    @State private var remoteDraft = RemoteConfig()
 
     var body: some View {
         List {
@@ -31,6 +32,23 @@ struct SettingsView: View {
                 Text("分不清情绪的表情包不会进候选；云端档开放后，AI 会联网找表情包并直接给出建议发送。")
             }
 
+            Section {
+                TextField("服务地址", text: $remoteDraft.baseURL)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                SecureField("API Key", text: $remoteDraft.apiKey)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                TextField("模型名", text: $remoteDraft.model)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                Toggle("启用云端模型", isOn: $remoteDraft.enabled)
+                Button("保存并切换") { store.models.applyRemote(remoteDraft) }
+                row("当前引擎", store.models.current.name)
+            } header: {
+                Text("云端模型（推荐）")
+            } footer: {
+                Text("DeepSeek：地址 api.deepseek.com，模型 deepseek-chat。同一套格式兼容其它 OpenAI 接口。")
+                    .font(.system(size: 12))
+            }
+
             Section("本地模型") {
                 if let m = store.models.installed.first {
                     row(m.url.lastPathComponent, store.models.current.name)
@@ -51,6 +69,7 @@ struct SettingsView: View {
             }
         }
         .navigationTitle("设置")
+        .onAppear { remoteDraft = store.models.remote }
         .sheet(isPresented: $showingImport) { ImportView() }
         .sheet(isPresented: $showingStickers) { StickerLibraryView() }
     }

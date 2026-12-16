@@ -29,7 +29,35 @@ final class ModelManager: ObservableObject {
     /// 上次成功加载的模型 —— 回前台自动重载，不再掉回占位引擎
     private var lastLoadedURL: URL?
 
+    /// 云端（OpenAI 兼容）配置；启用后直接取代本地引擎。
+    @Published var remote: RemoteConfig = RemoteConfig.load()
+
     var current: LLMEngine { engine }
+    var isRemoteActive: Bool { engine is RemoteEngine }
+
+    init() {
+        if remote.isUsable {
+            let e = RemoteEngine(cfg: remote)
+            engine = e
+            engineStatus = "云端已启用 \(remote.model)"
+        }
+    }
+
+    /// 保存并立即切换云端/本地。
+    func applyRemote(_ cfg: RemoteConfig) {
+        remote = cfg
+        cfg.save()
+        if cfg.isUsable {
+            engine = RemoteEngine(cfg: cfg)
+            active = nil
+            engineStatus = "云端已启用 \(cfg.model)"
+            QLog.step("remote 启用 \(cfg.baseURL) \(cfg.model)")
+        } else if engine is RemoteEngine {
+            engine = MockEngine()
+            engineStatus = "未加载"
+            QLog.step("remote 关闭")
+        }
+    }
 
     /// 进前台 / 生成前调用：没有真引擎就把上次那个模型重新装回来。
     /// 2026-12-14 真机教训：去微信复制一条再回来，进后台已卸模型，
@@ -70,6 +98,11 @@ final class ModelManager: ObservableObject {
     /// 后台加载。UI 全程可动，失败原因写进 engineStatus（不再静默）。
     func load(_ file: ModelFile) async {
         guard !isLoading else { return }
+        if remote.isUsable {
+            engineStatus = "云端已启用（要跑本地先在设置里关掉云端）"
+            QLog.step("load 跳过：云端已启用")
+            return
+        }
         let need = file.sizeGB * 1.45        // 1.35 是权重+KV，1.45 再留计算缓冲余量
         let have = availableMemoryGB()
         QLog.step("load 请求 \(file.id) size=\(String(format: "%.2f", file.sizeGB))GB need=\(String(format: "%.2f", need))GB have=\(String(format: "%.2f", have))GB")
@@ -128,6 +161,10 @@ final class ModelManager: ObservableObject {
     }
 
     func unload() {
+        if engine is RemoteEngine {
+            QLog.step("unload 跳过：云端引擎无需卸载")
+            return
+        }
         engine.unload()
         active = nil
         engine = MockEngine()

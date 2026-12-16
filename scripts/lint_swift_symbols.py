@@ -40,7 +40,7 @@ SYSTEM_TYPES = {
     "Environment", "Form", "ForEach", "Group", "HStack", "Image", "Label", "LabeledContent",
     "List", "NavigationLink", "NavigationStack", "NavigationTitle", "ObservedObject",
     "ProgressView", "ScrollView", "Section", "Spacer", "State", "StateObject", "Text",
-    "TextField", "TextEditor", "Toggle", "VStack", "View", "WindowGroup", "ZStack",
+    "TextField", "TextEditor", "Toggle", "VStack", "View", "WindowGroup", "ZStack", "SecureField", "LabeledContent",
     "TabView", "ToolbarItem", "ToolbarItemGroup", "LazyVStack", "LazyVGrid", "LazyHStack",
     "GridItem", "GridItemSize", "ScrollViewReader", "PhotosPicker", "PhotosPickerItem",
     "PhotosPickerSelectionBehavior", "PhotosPickerFilter", "PhotosPickerMatch", "PhotosUI",
@@ -87,12 +87,35 @@ USE_RE = re.compile(r"\b([A-Z][A-Za-z0-9_]{1,40})\s*[.(\[]")
 
 
 def strip_noise(src: str) -> str:
-    """去掉行注释、块注释、字符串字面量（保留长度结构无所谓，只求不误报）。"""
-    src = re.sub(r"/\*.*?\*/", " ", src, flags=re.S)
-    src = re.sub(r"//[^\n]*", " ", src)
-    src = re.sub(r'"""(?:.|\n)*?"""', '""', src)
-    src = re.sub(r'"(?:[^"\\\n]|\\.)*"', '""', src)
-    return src
+    """去掉行注释、块注释、字符串字面量（保留长度结构无所谓，只求不误报）。
+
+    注意：字符串里的 `https://…` 不算行注释 —— 先做字符级扫描，否则括号计数会错。
+    """
+    out: list[str] = []
+    i, n = 0, len(src)
+    while i < n:
+        if src.startswith('"""', i):
+            j = src.find('"""', i + 3)
+            i = n if j < 0 else j + 3
+            out.append('""')
+        elif src[i] == '"':
+            i += 1
+            while i < n and src[i] != '"':
+                i += 2 if src[i] == '\\' else 1
+            i += 1
+            out.append('""')
+        elif src.startswith("/*", i):
+            j = src.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            out.append(" ")
+        elif src.startswith("//", i):
+            j = src.find("\n", i)
+            i = n if j < 0 else j
+            out.append(" ")
+        else:
+            out.append(src[i])
+            i += 1
+    return "".join(out)
 
 
 def main() -> int:
